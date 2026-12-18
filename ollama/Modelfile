@@ -1,0 +1,5 @@
+# Japan, decided. router (Qwen3-4B-Base + Adaption LoRA, 4-bit GGUF).
+# Put japan_decided_q4_k_m.gguf in the models folder, then: ollama create japan-decided -f ollama/Modelfile
+FROM ../models/japan_decided_q4_k_m.gguf
+PARAMETER temperature 0
+PARAMETER num_predict 120

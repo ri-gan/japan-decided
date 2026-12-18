@@ -1,0 +1,5 @@
+# Mac only, once: build the 4-bit model from the f16 GGUF (models/japan_decided_f16.gguf).
+# The chat template is embedded in the GGUF and always adds the empty think block the router was trained with.
+FROM ../models/japan_decided_f16.gguf
+PARAMETER temperature 0
+PARAMETER num_predict 120

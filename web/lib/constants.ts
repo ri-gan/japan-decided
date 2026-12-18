@@ -7,7 +7,8 @@ export const PHONE = {
 } as const;
 
 // Router must answer within this time; otherwise the UI shows category chips (design doc 7.4).
-export const ROUTER_TIMEOUT_MS = 2500;
+// 2.5 s by default (design doc). A PC without a GPU may need more: set ROUTER_TIMEOUT_MS in web/.env.local.
+export const ROUTER_TIMEOUT_MS = Number(process.env.ROUTER_TIMEOUT_MS) || 2500;
 
 export const CATEGORIES: { id: string; label: string }[] = [
   { id: "arrival", label: "Arrival" },
