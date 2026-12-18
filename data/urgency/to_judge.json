@@ -1,0 +1,692 @@
+[
+ {
+  "key": "seed:2",
+  "item_id": "hotline",
+  "up_condition": "panicking or in distress, alone, late night",
+  "prompt": "local_time: 22:50\nmessage: third day alone in Sapporo and I haven't really spoken to anyone, feeling pretty low tonight"
+ },
+ {
+  "key": "seed:3",
+  "item_id": "toilet",
+  "up_condition": "says it is urgent / can't hold it",
+  "prompt": "local_time: 11:05\nmessage: Is there a public toilet near Kyoto station? It's urgent."
+ },
+ {
+  "key": "seed:6",
+  "item_id": "ic_card",
+  "up_condition": "stuck at a ticket gate now",
+  "prompt": "local_time: 09:15\nmessage: How do I add money to my Suica card at the station?"
+ },
+ {
+  "key": "seed:8",
+  "item_id": "airport_access",
+  "up_condition": "already landed and it is late night (after 22:00)",
+  "prompt": "local_time: 15:25\nmessage: Just landed at New Chitose, what's the way into Sapporo? Will look for food after."
+ },
+ {
+  "key": "seed:12",
+  "item_id": "taxi",
+  "up_condition": "stranded late at night (after 23:00) or with someone who cannot walk",
+  "prompt": "local_time: 16:35\nmessage: it's pouring, grandma can't walk any further and the hotel is still two km away"
+ },
+ {
+  "key": "seed:15",
+  "item_id": "taxfree_airport",
+  "up_condition": "already at the airport or departing within about 3 hours",
+  "prompt": "local_time: 09:40\nmessage: At Haneda now, flying out in three hours. Where do I do the tax refund thing? Also have yen left over."
+ },
+ {
+  "key": "seed:16",
+  "item_id": "typhoon",
+  "up_condition": "stranded now or tonight",
+  "prompt": "local_time: 17:45\nmessage: all the shinkansen boards at Shin-Osaka just went red and the wind outside is crazy"
+ },
+ {
+  "key": "seed:17",
+  "item_id": "typhoon",
+  "up_condition": "stranded now or tonight",
+  "prompt": "local_time: 15:10\nmessage: Rain hasn't stopped all day in Fukuoka, ferry app just says suspended and we already checked out"
+ },
+ {
+  "key": "seed:18",
+  "item_id": "coin_locker",
+  "up_condition": "late night (after 22:00) or needs it open now",
+  "prompt": "local_time: 11:30\nmessage: wher i can put bag few hours?? hotel checkin not until afternoon"
+ },
+ {
+  "key": "seed:23",
+  "item_id": "ic_card",
+  "up_condition": "stuck at a ticket gate now",
+  "prompt": "local_time: 08:35\nmessage: Need to top up my Suica, the gate just rejected it. After that looking for good sushi near Ueno."
+ },
+ {
+  "key": "seed:30",
+  "item_id": "taxfree_airport",
+  "up_condition": "already at the airport or departing within about 3 hours",
+  "prompt": "local_time: 14:00\nmessage: Leaving from Kansai tonight. Where does customs check my tax-free stuff? And what time should I be at the airport?"
+ },
+ {
+  "key": "seed:31",
+  "item_id": "taxfree_airport",
+  "up_condition": "already at the airport or departing within about 3 hours",
+  "prompt": "local_time: 10:55\nmessage: at narita now.. wher get tax money back?? bought camera in shinjuku, boarding soon"
+ },
+ {
+  "key": "seed:33",
+  "item_id": "safety_tips",
+  "up_condition": "tsunami warning, building collapsing -> emergency",
+  "prompt": "local_time: 06:20\nmessage: phone screaming alarm in japanese, floor moving!! what i do"
+ },
+ {
+  "key": "seed:40",
+  "item_id": "coin_locker",
+  "up_condition": "late night (after 22:00) or needs it open now",
+  "prompt": "local_time: 13:00\nmessage: Need to dump my suitcase somewhere for the afternoon, it's killing my back"
+ },
+ {
+  "key": "seed:49",
+  "item_id": "coin_locker",
+  "up_condition": "late night (after 22:00) or needs it open now",
+  "prompt": "local_time: 10:45\nmessage: With a stroller and two bags at Nara station, is there somewhere to store the bags while we see the deer?"
+ },
+ {
+  "key": "seed:52",
+  "item_id": "taxfree_airport",
+  "up_condition": "already at the airport or departing within about 3 hours",
+  "prompt": "local_time: 08:25\nmessage: at the Kansai airport check-in line with a bag full of cosmetics and receipts that all show tax"
+ },
+ {
+  "key": "seed:54",
+  "item_id": "cash_atm",
+  "up_condition": "no money at all and needs to pay right now",
+  "prompt": "local_time: 11:50\nmessage: The cash machine at this bank spat my card back out twice. Which ones actually take overseas cards?"
+ },
+ {
+  "key": "seed:55",
+  "item_id": "lost_on_train",
+  "up_condition": "left it within the last hour",
+  "prompt": "local_time: 16:20\nmessage: Left my backpack on the Yamanote line ten minutes ago! Also where do I catch the airport bus later?"
+ },
+ {
+  "key": "seed:62",
+  "item_id": "toilet",
+  "up_condition": "says it is urgent / can't hold it",
+  "prompt": "local_time: 15:15\nmessage: Where is the nearest restroom in Ueno Park?"
+ },
+ {
+  "key": "seed:65",
+  "item_id": "toilet",
+  "up_condition": "says it is urgent / can't hold it",
+  "prompt": "local_time: 12:10\nmessage: My little girl needs a bathroom right now, she can't hold it! We'll find lunch afterwards."
+ },
+ {
+  "key": "seed:66",
+  "item_id": "cash_atm",
+  "up_condition": "no money at all and needs to pay right now",
+  "prompt": "local_time: 10:40\nmessage: the shrine stall only takes coins and all I have is my Australian debit card"
+ },
+ {
+  "key": "seed:73",
+  "item_id": "lost_on_train",
+  "up_condition": "left it within the last hour",
+  "prompt": "local_time: 15:45\nmessage: i forget my camera bag on shinkansen from kyoto, already got off at nagoya!! how get back"
+ },
+ {
+  "key": "seed:74",
+  "item_id": "taxfree_airport",
+  "up_condition": "already at the airport or departing within about 3 hours",
+  "prompt": "local_time: 07:50\nmessage: security line at Fukuoka airport is next and I still have these sealed shopping bags and my receipts from Tenjin"
+ },
+ {
+  "key": "seed:78",
+  "item_id": "safety_tips",
+  "up_condition": "tsunami warning, building collapsing -> emergency",
+  "prompt": "local_time: 04:50\nmessage: My phone just blared an alert all in Japanese and the hotel room is swaying. I can't read any of it."
+ },
+ {
+  "key": "seed:80",
+  "item_id": "airport_access",
+  "up_condition": "already landed and it is late night (after 22:00)",
+  "prompt": "local_time: 15:30\nmessage: just arrive haneda, how go to asakusa hotel?? train or bus cheaper, have big luggage"
+ },
+ {
+  "key": "seed:83",
+  "item_id": "taxfree_airport",
+  "up_condition": "already at the airport or departing within about 3 hours",
+  "prompt": "local_time: 12:30\nmessage: at kansai airport, flight 2 hour later.. customs for tax back is before or after baggage drop??"
+ },
+ {
+  "key": "seed:84",
+  "item_id": "safety_tips",
+  "up_condition": "tsunami warning, building collapsing -> emergency",
+  "prompt": "local_time: 15:10\nmessage: big earthquake now in sendai!! tv say tsunami warning, we near the sea what do"
+ },
+ {
+  "key": "seed:85",
+  "item_id": "hotline",
+  "up_condition": "panicking or in distress, alone, late night",
+  "prompt": "local_time: 02:50\nmessage: It's almost three in the morning and I'm panicking alone in my hostel. Is there anyone I can talk to right now?"
+ },
+ {
+  "key": "seed:90",
+  "item_id": "taxfree_airport",
+  "up_condition": "already at the airport or departing within about 3 hours",
+  "prompt": "local_time: 17:10\nmessage: wher is customs counter narita terminal 2?? need show my bag for tax refund befor fly"
+ },
+ {
+  "key": "seed:91",
+  "item_id": "toilet",
+  "up_condition": "says it is urgent / can't hold it",
+  "prompt": "local_time: 20:10\nmessage: Bursting for a toilet near Dotonbori, can't wait much longer. After that I need to buy an IC card."
+ },
+ {
+  "key": "seed:94",
+  "item_id": "taxfree_airport",
+  "up_condition": "already at the airport or departing within about 3 hours",
+  "prompt": "local_time: 16:30\nmessage: I use a wheelchair and fly out of Haneda tonight. Is the customs desk for the tax refund reachable, and where is it?"
+ },
+ {
+  "key": "seed:95",
+  "item_id": "ic_card",
+  "up_condition": "stuck at a ticket gate now",
+  "prompt": "local_time: 10:50\nmessage: want buy suica but machine say no card sell?? where get one, or pasmo same?"
+ },
+ {
+  "key": "seed:98",
+  "item_id": "lost_item",
+  "up_condition": "lost within the last hour and still nearby",
+  "prompt": "local_time: 16:40\nmessage: pretty sure my umbrella and hat are still sitting on a bench somewhere in Kenrokuen garden"
+ },
+ {
+  "key": "seed:103",
+  "item_id": "last_train",
+  "up_condition": "local_time is 23:00 or later, or says the last train is about to leave / already gone",
+  "prompt": "local_time: 23:50\nmessage: Is there still a train back to Yokohama from Shibuya tonight? If I make it I'll need a snack."
+ },
+ {
+  "key": "seed:107",
+  "item_id": "medical_find",
+  "up_condition": "severe pain, swelling, high fever, or a child is the patient",
+  "prompt": "local_time: 14:10\nmessage: I twisted my ankle on the stairs and it's quite swollen. Where can I see a doctor in Hakodate today?"
+ },
+ {
+  "key": "seed:108",
+  "item_id": "medical_find",
+  "up_condition": "severe pain, swelling, high fever, or a child is the patient",
+  "prompt": "local_time: 09:10\nmessage: I've had a fever for two days. Is there an English-speaking clinic near Hakata station?"
+ },
+ {
+  "key": "seed:110",
+  "item_id": "lost_item",
+  "up_condition": "lost within the last hour and still nearby",
+  "prompt": "local_time: 17:15\nmessage: i lose my hat and guidebook somewhere in kiyomizu temple today, is there lost found office??"
+ },
+ {
+  "key": "seed:113",
+  "item_id": "hotline",
+  "up_condition": "panicking or in distress, alone, late night",
+  "prompt": "local_time: 21:50\nmessage: i dont know who to ask.. everything go wrong today, feel very alone, want talk to some person"
+ },
+ {
+  "key": "seed:116",
+  "item_id": "last_train",
+  "up_condition": "local_time is 23:00 or later, or says the last train is about to leave / already gone",
+  "prompt": "local_time: 00:05\nmessage: last train to kawasaki what time?? now in roppongi, friend say finish soon"
+ },
+ {
+  "key": "seed:117",
+  "item_id": "taxi",
+  "up_condition": "stranded late at night (after 23:00) or with someone who cannot walk",
+  "prompt": "local_time: 21:35\nmessage: need taxi now from gion to hotel, how call one?? no car stop for me"
+ },
+ {
+  "key": "seed:119",
+  "item_id": "taxfree_airport",
+  "up_condition": "already at the airport or departing within about 3 hours",
+  "prompt": "local_time: 19:30\nmessage: tomorrow i leave from new chitose, where i show passport and goods for get tax back at airport?"
+ },
+ {
+  "key": "seed:123",
+  "item_id": "safety_tips",
+  "up_condition": "tsunami warning, building collapsing -> emergency",
+  "prompt": "local_time: 21:25\nmessage: The ground is shaking hard in Kumamoto and I have my two small kids with me in the hotel. Where is the official info?"
+ },
+ {
+  "key": "seed:127",
+  "item_id": "typhoon",
+  "up_condition": "stranded now or tonight",
+  "prompt": "local_time: 15:55\nmessage: A typhoon is coming to Okinawa and my ferry was cancelled. What should I do about getting back to Naha tonight?"
+ },
+ {
+  "key": "seed:131",
+  "item_id": "taxfree_airport",
+  "up_condition": "already at the airport or departing within about 3 hours",
+  "prompt": "local_time: 10:35\nmessage: I'm leaving Japan from Narita on Friday. What do I have to show customs to get my tax refund?"
+ },
+ {
+  "key": "seed:132",
+  "item_id": "typhoon",
+  "up_condition": "stranded now or tonight",
+  "prompt": "local_time: 18:10\nmessage: all train stop because heavy rain in hiroshima?? we must go osaka tonight, hotel booked there"
+ },
+ {
+  "key": "seed:135",
+  "item_id": "last_train",
+  "up_condition": "local_time is 23:00 or later, or says the last train is about to leave / already gone",
+  "prompt": "local_time: 22:40\nmessage: What time is the last train from Umeda to Kyoto tonight? I'm still at dinner."
+ },
+ {
+  "key": "seed:139",
+  "item_id": "last_train",
+  "up_condition": "local_time is 23:00 or later, or says the last train is about to leave / already gone",
+  "prompt": "local_time: 00:20\nmessage: miss last subway in sapporo i think.. gate closing, how go hotel now is very cold"
+ },
+ {
+  "key": "seed:142",
+  "item_id": "taxfree_airport",
+  "up_condition": "already at the airport or departing within about 3 hours",
+  "prompt": "local_time: 13:35\nmessage: Flying home from Narita today with our baby and lots of tax-free shopping. Where is the customs check for the refund?"
+ },
+ {
+  "key": "seed:143",
+  "item_id": "lost_on_train",
+  "up_condition": "left it within the last hour",
+  "prompt": "local_time: 12:45\nmessage: i think my wallet stay on seat of hankyu train to arashiyama, who i call??"
+ },
+ {
+  "key": "seed:145",
+  "item_id": "taxi",
+  "up_condition": "stranded late at night (after 23:00) or with someone who cannot walk",
+  "prompt": "local_time: 15:45\nmessage: My mother uses a wheelchair and we need a taxi that can take it from Kanazawa station to our ryokan."
+ },
+ {
+  "key": "seed:146",
+  "item_id": "toilet",
+  "up_condition": "says it is urgent / can't hold it",
+  "prompt": "local_time: 11:55\nmessage: I need to change my baby's diaper and can't find a changing table anywhere in this Kobe shopping street."
+ },
+ {
+  "key": "seed:149",
+  "item_id": "taxfree_airport",
+  "up_condition": "already at the airport or departing within about 3 hours",
+  "prompt": "local_time: 06:45\nmessage: I packed my tax-free purchases in my checked suitcase. Will customs at the airport still need to see them for the refund?"
+ },
+ {
+  "key": "seed:150",
+  "item_id": "coin_locker",
+  "up_condition": "late night (after 22:00) or needs it open now",
+  "prompt": "local_time: 10:15\nmessage: all locker full at kyoto station!! where else put 2 suitcase for today, any storage?"
+ },
+ {
+  "key": "seed:153",
+  "item_id": "safety_tips",
+  "up_condition": "tsunami warning, building collapsing -> emergency",
+  "prompt": "local_time: 10:05\nmessage: Strong shaking just now in Kobe. I use a wheelchair, where do I find official information on what happens next?"
+ },
+ {
+  "key": "seed:160",
+  "item_id": "medical_find",
+  "up_condition": "severe pain, swelling, high fever, or a child is the patient",
+  "prompt": "local_time: 07:20\nmessage: tooth pain very strong since last night cant sleep, need dentist in osaka who take tourist"
+ },
+ {
+  "key": "seed:161",
+  "item_id": "vjw",
+  "up_condition": "standing at immigration/customs now",
+  "prompt": "local_time: 06:30\nmessage: Do I need to fill in Visit Japan Web before I land, or can I do the forms at the airport?"
+ },
+ {
+  "key": "seed:165",
+  "item_id": "typhoon",
+  "up_condition": "stranded now or tonight",
+  "prompt": "local_time: 19:35\nmessage: The news says a typhoon will hit Tokyo tomorrow. Will the shinkansen to Osaka still run?"
+ },
+ {
+  "key": "seed:168",
+  "item_id": "vjw",
+  "up_condition": "standing at immigration/customs now",
+  "prompt": "local_time: 16:15\nmessage: The immigration officer asked for a QR code and I don't have one. Where do I get it?"
+ },
+ {
+  "key": "seed:170",
+  "item_id": "taxi",
+  "up_condition": "stranded late at night (after 23:00) or with someone who cannot walk",
+  "prompt": "local_time: 18:35\nmessage: raining hard in nikko and bus finish already, how get taxi to my ryokan?? no app"
+ },
+ {
+  "key": "seed:174",
+  "item_id": "vjw",
+  "up_condition": "standing at immigration/customs now",
+  "prompt": "local_time: 23:20\nmessage: I'm filling in the customs declaration on Visit Japan Web and it keeps asking for my hotel address. Is that required?"
+ },
+ {
+  "key": "seed:181",
+  "item_id": "safety_tips",
+  "up_condition": "tsunami warning, building collapsing -> emergency",
+  "prompt": "local_time: 16:10\nmessage: We just felt a strong earthquake in Kanazawa. Where can I check official information and warnings?"
+ },
+ {
+  "key": "seed:183",
+  "item_id": "lost_item",
+  "up_condition": "lost within the last hour and still nearby",
+  "prompt": "local_time: 15:25\nmessage: i drop my airpods somewhere in teamlab or on street after, can i ask someone find it?"
+ },
+ {
+  "key": "seed:187",
+  "item_id": "lost_on_train",
+  "up_condition": "left it within the last hour",
+  "prompt": "local_time: 18:25\nmessage: left my shopping bag with gifts on the keihan train rack, just realize at gion station, help"
+ },
+ {
+  "key": "seed:194",
+  "item_id": "ic_card",
+  "up_condition": "stuck at a ticket gate now",
+  "prompt": "local_time: 08:45\nmessage: my icoca show low money at gate, where put more?? only have coin and 1000 note"
+ },
+ {
+  "key": "seed:200",
+  "item_id": "coin_locker",
+  "up_condition": "late night (after 22:00) or needs it open now",
+  "prompt": "local_time: 09:50\nmessage: I only have coins and bills, no IC card or phone pay. Are there lockers at Hiroshima station that take cash?"
+ },
+ {
+  "key": "eval:5",
+  "item_id": "airport_access",
+  "up_condition": "already landed and it is late night (after 22:00)",
+  "prompt": "local_time: 16:10\nmessage: Just landed at Kansai airport, what's the best way to get to Namba?"
+ },
+ {
+  "key": "eval:6",
+  "item_id": "coin_locker",
+  "up_condition": "late night (after 22:00) or needs it open now",
+  "prompt": "local_time: 11:15\nmessage: need put my suitcase somwhere few hours, checkout alredy and flight is night.. kyoto station"
+ },
+ {
+  "key": "eval:8",
+  "item_id": "safety_tips",
+  "up_condition": "tsunami warning, building collapsing -> emergency",
+  "prompt": "local_time: 10:50\nmessage: My phone just screamed a loud alarm with Japanese text and everyone in the cafe is looking at theirs too."
+ },
+ {
+  "key": "eval:9",
+  "item_id": "ic_card",
+  "up_condition": "stuck at a ticket gate now",
+  "prompt": "local_time: 09:30\nmessage: Where can I buy a Suica card and how do I add money to it?"
+ },
+ {
+  "key": "eval:12",
+  "item_id": "airport_access",
+  "up_condition": "already landed and it is late night (after 22:00)",
+  "prompt": "local_time: 20:00\nmessage: Arriving at Narita tomorrow with my mother in a wheelchair, how do we get into central Tokyo?"
+ },
+ {
+  "key": "eval:13",
+  "item_id": "typhoon",
+  "up_condition": "stranded now or tonight",
+  "prompt": "local_time: 17:30\nmessage: Shinkansen board at Hakata says all suspended because of the storm coming, is my ticket trash now?"
+ },
+ {
+  "key": "eval:14",
+  "item_id": "coin_locker",
+  "up_condition": "late night (after 22:00) or needs it open now",
+  "prompt": "local_time: 23:40\nmessage: It's almost midnight, is there anywhere still open to leave two suitcases near Shinjuku until morning?"
+ },
+ {
+  "key": "eval:18",
+  "item_id": "lost_on_train",
+  "up_condition": "left it within the last hour",
+  "prompt": "local_time: 16:45\nmessage: Left my shopping bag of tax-free cosmetics on the overhead rack of the Hankyu train to Kyoto."
+ },
+ {
+  "key": "eval:19",
+  "item_id": "typhoon",
+  "up_condition": "stranded now or tonight",
+  "prompt": "local_time: 15:10\nmessage: Wind is howling in Naha, the ferry and monorail screens all show red cancelled signs, and our hotel is on another island."
+ },
+ {
+  "key": "eval:23",
+  "item_id": "toilet",
+  "up_condition": "says it is urgent / can't hold it",
+  "prompt": "local_time: 14:05\nmessage: My daughter is doing the pee dance in the middle of Nakamise street and can't hold much longer."
+ },
+ {
+  "key": "eval:25",
+  "item_id": "vjw",
+  "up_condition": "standing at immigration/customs now",
+  "prompt": "local_time: 22:15\nmessage: What does customs want from me when I arrive at Haneda, is there an online form to do in advance?"
+ },
+ {
+  "key": "eval:26",
+  "item_id": "lost_on_train",
+  "up_condition": "left it within the last hour",
+  "prompt": "local_time: 13:50\nmessage: I left my laptop bag on the shinkansen from Nagoya and I don't speak any Japanese to ask the staff."
+ },
+ {
+  "key": "eval:39",
+  "item_id": "taxfree_airport",
+  "up_condition": "already at the airport or departing within about 3 hours",
+  "prompt": "local_time: 09:40\nmessage: at narita now, where i show my shopping for get tax back?? flight in 2 hour"
+ },
+ {
+  "key": "eval:42",
+  "item_id": "taxfree_airport",
+  "up_condition": "already at the airport or departing within about 3 hours",
+  "prompt": "local_time: 18:20\nmessage: leaving japan tmrw from fukuoka airport, what i must do with tax receipts from shops"
+ },
+ {
+  "key": "eval:44",
+  "item_id": "taxi",
+  "up_condition": "stranded late at night (after 23:00) or with someone who cannot walk",
+  "prompt": "local_time: 15:15\nmessage: Need a taxi from Kyoto station to our ryokan, we have a big stroller that doesn't fold. Where do I get one?"
+ },
+ {
+  "key": "eval:46",
+  "item_id": "taxfree_airport",
+  "up_condition": "already at the airport or departing within about 3 hours",
+  "prompt": "local_time: 11:30\nmessage: Leaving from Narita this afternoon with a tired five year old, how long does the tax refund customs stop take?"
+ },
+ {
+  "key": "eval:52",
+  "item_id": "hotline",
+  "up_condition": "panicking or in distress, alone, late night",
+  "prompt": "local_time: 09:10\nmessage: Is there a phone number where a tourist can speak to someone in English at any hour?"
+ },
+ {
+  "key": "eval:59",
+  "item_id": "cash_atm",
+  "up_condition": "no money at all and needs to pay right now",
+  "prompt": "local_time: 13:05\nmessage: The shrine stall only takes yen notes and my wallet has nothing but euros and a debit card."
+ },
+ {
+  "key": "eval:62",
+  "item_id": "taxfree_airport",
+  "up_condition": "already at the airport or departing within about 3 hours",
+  "prompt": "local_time: 07:35\nmessage: Just got to New Chitose departures with a folder of shop receipts that someone here is supposed to check."
+ },
+ {
+  "key": "eval:67",
+  "item_id": "typhoon",
+  "up_condition": "stranded now or tonight",
+  "prompt": "local_time: 19:45\nmessage: Typhoon cancelled every train out of Kagoshima tonight and my phone battery is nearly dead too."
+ },
+ {
+  "key": "eval:70",
+  "item_id": "taxfree_airport",
+  "up_condition": "already at the airport or departing within about 3 hours",
+  "prompt": "local_time: 15:00\nmessage: flight home tonight from kansai, need do tax refund thing before check in bag or after??"
+ },
+ {
+  "key": "eval:73",
+  "item_id": "taxfree_airport",
+  "up_condition": "already at the airport or departing within about 3 hours",
+  "prompt": "local_time: 08:55\nmessage: im in line security haneda, forgot the customs for tax back, too late?? where go"
+ },
+ {
+  "key": "eval:76",
+  "item_id": "coin_locker",
+  "up_condition": "late night (after 22:00) or needs it open now",
+  "prompt": "local_time: 10:25\nmessage: First I need somewhere to dump our backpacks at Nara station, then we'd like to find the deer park."
+ },
+ {
+  "key": "eval:79",
+  "item_id": "safety_tips",
+  "up_condition": "tsunami warning, building collapsing -> emergency",
+  "prompt": "local_time: 06:40\nmessage: The ground just shook hard in Sendai and my phone says tsunami warning, also we haven't checked out of the hotel yet."
+ },
+ {
+  "key": "eval:84",
+  "item_id": "taxi",
+  "up_condition": "stranded late at night (after 23:00) or with someone who cannot walk",
+  "prompt": "local_time: 11:20\nmessage: How do I get a taxi in Sapporo, can I just wave one down on the street?"
+ },
+ {
+  "key": "eval:87",
+  "item_id": "toilet",
+  "up_condition": "says it is urgent / can't hold it",
+  "prompt": "local_time: 18:10\nmessage: need bathroom NOW shinjuku station so big cant find, emergency!!"
+ },
+ {
+  "key": "eval:88",
+  "item_id": "taxfree_airport",
+  "up_condition": "already at the airport or departing within about 3 hours",
+  "prompt": "local_time: 12:15\nmessage: Heading to Narita in an hour with a suitcase of things I paid tax on and want that money back."
+ },
+ {
+  "key": "eval:90",
+  "item_id": "taxfree_airport",
+  "up_condition": "already at the airport or departing within about 3 hours",
+  "prompt": "local_time: 10:00\nmessage: Where at the airport do I go to get my tax refund checked before I fly out?"
+ },
+ {
+  "key": "eval:91",
+  "item_id": "last_train",
+  "up_condition": "local_time is 23:00 or later, or says the last train is about to leave / already gone",
+  "prompt": "local_time: 00:20\nmessage: It's past midnight in Shibuya, the station gates look half shut, and my hotel is out in Yokohama."
+ },
+ {
+  "key": "eval:94",
+  "item_id": "ic_card",
+  "up_condition": "stuck at a ticket gate now",
+  "prompt": "local_time: 08:15\nmessage: my suica no money left, gate close on me. how put more yen in card?"
+ },
+ {
+  "key": "eval:95",
+  "item_id": "toilet",
+  "up_condition": "says it is urgent / can't hold it",
+  "prompt": "local_time: 11:35\nmessage: Is there a public restroom with a baby changing table near Tokyo Skytree?"
+ },
+ {
+  "key": "eval:97",
+  "item_id": "medical_find",
+  "up_condition": "severe pain, swelling, high fever, or a child is the patient",
+  "prompt": "local_time: 15:20\nmessage: I twisted my ankle hiking in Nikko and it's swollen, where can I find a clinic that sees foreigners?"
+ },
+ {
+  "key": "eval:98",
+  "item_id": "vjw",
+  "up_condition": "standing at immigration/customs now",
+  "prompt": "local_time: 17:55\nmessage: I registered on Visit Japan Web but the screenshot of my code won't load. Is paper still accepted at arrival?"
+ },
+ {
+  "key": "eval:101",
+  "item_id": "hotline",
+  "up_condition": "panicking or in distress, alone, late night",
+  "prompt": "local_time: 23:25\nmessage: I'm overwhelmed and confused about a lot of things here, can I just talk to a real person who helps visitors?"
+ },
+ {
+  "key": "eval:104",
+  "item_id": "lost_on_train",
+  "up_condition": "left it within the last hour",
+  "prompt": "local_time: 20:20\nmessage: Got back to the hotel and realized my camera is still riding the Keihan line on the overhead rack."
+ },
+ {
+  "key": "eval:106",
+  "item_id": "ic_card",
+  "up_condition": "stuck at a ticket gate now",
+  "prompt": "local_time: 08:40\nmessage: Everyone just taps something at the gate and walks through while I queue for paper tickets every single ride."
+ },
+ {
+  "key": "eval:107",
+  "item_id": "toilet",
+  "up_condition": "says it is urgent / can't hold it",
+  "prompt": "local_time: 11:10\nmessage: Three coffees on the Kamakura walking tour and the next stop is forty minutes away, I won't make it."
+ },
+ {
+  "key": "eval:111",
+  "item_id": "medical_find",
+  "up_condition": "severe pain, swelling, high fever, or a child is the patient",
+  "prompt": "local_time: 22:45\nmessage: fever 39 since yesterday and medicine not working, need doctor in sapporo who speak english"
+ },
+ {
+  "key": "eval:116",
+  "item_id": "hotline",
+  "up_condition": "panicking or in distress, alone, late night",
+  "prompt": "local_time: 16:50\nmessage: I need to talk to someone in English about several problems, my booking, my bus pass, everything is going wrong."
+ },
+ {
+  "key": "eval:121",
+  "item_id": "taxfree_airport",
+  "up_condition": "already at the airport or departing within about 3 hours",
+  "prompt": "local_time: 20:50\nmessage: Flying out of Kansai tomorrow pushing a double stroller, where do I do the tax refund check?"
+ },
+ {
+  "key": "eval:122",
+  "item_id": "coin_locker",
+  "up_condition": "late night (after 22:00) or needs it open now",
+  "prompt": "local_time: 10:55\nmessage: I'm in a wheelchair, are there lockers at Hiroshima station I can reach for my bag?"
+ },
+ {
+  "key": "eval:126",
+  "item_id": "safety_tips",
+  "up_condition": "tsunami warning, building collapsing -> emergency",
+  "prompt": "local_time: 04:30\nmessage: Strong shake just now in Kumamoto, I have two small kids with me, where do I see official instructions?"
+ },
+ {
+  "key": "eval:127",
+  "item_id": "lost_item",
+  "up_condition": "lost within the last hour and still nearby",
+  "prompt": "local_time: 21:20\nmessage: I dropped my wallet somewhere around Dotonbori this evening, where do I report it?"
+ },
+ {
+  "key": "eval:128",
+  "item_id": "lost_item",
+  "up_condition": "lost within the last hour and still nearby",
+  "prompt": "local_time: 09:45\nmessage: I left my jacket at a temple in Nara yesterday, is there a lost and found?"
+ },
+ {
+  "key": "eval:129",
+  "item_id": "last_train",
+  "up_condition": "local_time is 23:00 or later, or says the last train is about to leave / already gone",
+  "prompt": "local_time: 23:50\nmessage: It's 11:50pm, I can't read the timetable in Japanese, is there still a train to Chiba tonight?"
+ },
+ {
+  "key": "eval:132",
+  "item_id": "taxi",
+  "up_condition": "stranded late at night (after 23:00) or with someone who cannot walk",
+  "prompt": "local_time: 21:10\nmessage: Is there an app to call a cab to my hotel in Fukuoka for 5am?"
+ },
+ {
+  "key": "eval:134",
+  "item_id": "cash_atm",
+  "up_condition": "no money at all and needs to pay right now",
+  "prompt": "local_time: 10:35\nmessage: Which ATMs in Japan accept foreign bank cards? I need to withdraw yen."
+ },
+ {
+  "key": "eval:136",
+  "item_id": "typhoon",
+  "up_condition": "stranded now or tonight",
+  "prompt": "local_time: 20:15\nmessage: heavy rain osaka, all train stop?? how i go back hotel in kobe tonight"
+ },
+ {
+  "key": "eval:139",
+  "item_id": "safety_tips",
+  "up_condition": "tsunami warning, building collapsing -> emergency",
+  "prompt": "local_time: 03:45\nmessage: big earthquake now hotel room shake very much!! what do, where info"
+ },
+ {
+  "key": "eval:148",
+  "item_id": "last_train",
+  "up_condition": "local_time is 23:00 or later, or says the last train is about to leave / already gone",
+  "prompt": "local_time: 23:35\nmessage: If I miss the 23:58 from Umeda am I dead, or is there a later one to Kobe?"
+ }
+]

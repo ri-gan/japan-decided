@@ -1,0 +1,4 @@
+slot	style	message	ours_id	gemini_id	ours_urg	gemini_urg	kind
+1117	plain	My train from Tokyo to Yokohama was cancelled because of the typhoon. How do I check when service resumes?	typhoon	typhoon	medium	high	URG
+1300	indirect	buses in Nara stopped an hour ago, it's freezing, and the guesthouse is six kilometres up the hill	taxi	last_train	high	high	ID
+1699	indirect	buses in Dazaifu stopped an hour ago, it's dark, and my hotel in Tenjin is too far to walk	taxi	last_train	high	high	ID

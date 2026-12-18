@@ -1,0 +1,401 @@
+prompt,completion
+"local_time: 14:20
+message: My credit card keeps getting declined at the convenience store. What should I do?","{""category"": ""shop_money"", ""item_id"": ""card_declined"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""Try another card or cash; this card lists what to check.""}"
+"local_time: 22:50
+message: third day alone in Sapporo and I haven't really spoken to anyone, feeling pretty low tonight","{""category"": ""health_trouble"", ""item_id"": ""hotline"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""You can talk to someone anytime through the visitor hotline.""}"
+"local_time: 11:05
+message: Is there a public toilet near Kyoto station? It's urgent.","{""category"": ""manners"", ""item_id"": ""toilet"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""This card shows how to find the nearest public toilet.""}"
+"local_time: 16:10
+message: The electronics store in Akihabara charged me full tax even though I showed my passport. Is that right?","{""category"": ""shop_money"", ""item_id"": ""taxfree_refund"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""Yes, shops charge tax now; you get it back at the airport when leaving.""}"
+"local_time: 13:45
+message: Shop added tax to my new camera, is that normal now? Also need somewhere to leave my bags.","{""category"": ""shop_money"", ""item_id"": ""taxfree_refund"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""Paying tax in store is normal now; the refund comes at the airport.""}"
+"local_time: 09:15
+message: How do I add money to my Suica card at the station?","{""category"": ""transport"", ""item_id"": ""ic_card"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card shows how to charge your transit card at a station machine.""}"
+"local_time: 17:30
+message: receipt from the drugstore shows ten percent more than the shelf price, and my passport was in my hand the whole time","{""category"": ""shop_money"", ""item_id"": ""taxfree_refund"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""That extra is tax; you can get it back at the airport when leaving.""}"
+"local_time: 15:25
+message: Just landed at New Chitose, what's the way into Sapporo? Will look for food after.","{""category"": ""arrival"", ""item_id"": ""airport_access"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card shows the ways from the airport into the city.""}"
+"local_time: 14:40
+message: walked around Kyoto temples all afternoon, now dizzy and my head is pounding, shirt soaked","{""category"": ""disaster"", ""item_id"": ""heat"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""This card shows official guidance for feeling unwell in the heat.""}"
+"local_time: 10:30
+message: Want to ship two suitcases to our Kyoto hotel so we can sightsee hands-free. Any good lunch near the station too?","{""category"": ""shop_money"", ""item_id"": ""luggage_delivery"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card shows how to send your luggage ahead to the hotel.""}"
+"local_time: 19:20
+message: I have a full sleeve tattoo and our ryokan in Hakone only has a shared bath","{""category"": ""manners"", ""item_id"": ""onsen"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card explains bath rules and what to do about tattoos.""}"
+"local_time: 16:35
+message: it's pouring, grandma can't walk any further and the hotel is still two km away","{""category"": ""transport"", ""item_id"": ""taxi"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""This card helps you get a taxi from where you are.""}"
+"local_time: 20:15
+message: do i leave tip in japan?? waiter run after me give back my coins","{""category"": ""food"", ""item_id"": ""restaurant_manners"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""No tip is needed; this card explains paying at restaurants.""}"
+"local_time: 13:30
+message: My six year old is red-faced and floppy from the heat at Osaka castle, and I feel woozy too.","{""category"": ""emergency"", ""item_id"": ""call_119"", ""urgency"": ""emergency"", ""constraints"": [""child""], ""say"": ""Call an ambulance now; this card shows the number and what to say.""}"
+"local_time: 09:40
+message: At Haneda now, flying out in three hours. Where do I do the tax refund thing? Also have yen left over.","{""category"": ""departure"", ""item_id"": ""taxfree_airport"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""Go to the customs check before your flight; this card shows the steps.""}"
+"local_time: 17:45
+message: all the shinkansen boards at Shin-Osaka just went red and the wind outside is crazy","{""category"": ""disaster"", ""item_id"": ""typhoon"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""This card shows transport status and what to do when trains stop.""}"
+"local_time: 15:10
+message: Rain hasn't stopped all day in Fukuoka, ferry app just says suspended and we already checked out","{""category"": ""disaster"", ""item_id"": ""typhoon"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""This card shows official weather and transport updates for your area.""}"
+"local_time: 11:30
+message: wher i can put bag few hours?? hotel checkin not until afternoon","{""category"": ""shop_money"", ""item_id"": ""coin_locker"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card shows how to find and use luggage lockers.""}"
+"local_time: 18:55
+message: the terminal beeped red three times and the cashier is shaking her head at my Visa","{""category"": ""shop_money"", ""item_id"": ""card_declined"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""Try another card or cash; this card lists what to check.""}"
+"local_time: 15:50
+message: Cashier keeps explaining something about tax and the airport but I don't speak any Japanese. What is she saying?","{""category"": ""shop_money"", ""item_id"": ""taxfree_refund"", ""urgency"": ""medium"", ""constraints"": [""no_japanese""], ""say"": ""You pay tax now and get it back at the airport when leaving.""}"
+"local_time: 15:05
+message: I think the heat is making me sick. I feel nauseous and weak after walking in the sun.","{""category"": ""disaster"", ""item_id"": ""heat"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""This card points you to official advice for heat sickness.""}"
+"local_time: 12:40
+message: last year my sister got the discount right at the register here, today they just took the full amount from me","{""category"": ""shop_money"", ""item_id"": ""taxfree_refund"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""The system changed; tax is refunded at the airport when you leave.""}"
+"local_time: 08:35
+message: Need to top up my Suica, the gate just rejected it. After that looking for good sushi near Ueno.","{""category"": ""transport"", ""item_id"": ""ic_card"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""This card shows how to charge your transit card at the station.""}"
+"local_time: 19:10
+message: My card keeps failing at the supermarket register and I can't understand what the staff is telling me, zero Japanese.","{""category"": ""shop_money"", ""item_id"": ""card_declined"", ""urgency"": ""medium"", ""constraints"": [""no_japanese""], ""say"": ""This card lists what to check and a phrase to show staff.""}"
+"local_time: 21:05
+message: have many yen coin left, fly tmrw morning, what do with them??","{""category"": ""departure"", ""item_id"": ""leftover_cash"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card shows ways to use or exchange your leftover yen.""}"
+"local_time: 12:50
+message: My toddler ate something with peanuts, her lips are swelling and she's struggling to breathe.","{""category"": ""emergency"", ""item_id"": ""call_119"", ""urgency"": ""emergency"", ""constraints"": [""child""], ""say"": ""Call an ambulance now; this card shows the number and what to say.""}"
+"local_time: 12:15
+message: There's a button machine at the ramen shop door, all in Japanese, and I can't read a single word.","{""category"": ""food"", ""item_id"": ""ticket_machine"", ""urgency"": ""low"", ""constraints"": [""no_japanese""], ""say"": ""This card walks you through the meal ticket machine step by step.""}"
+"local_time: 02:40
+message: smoke is coming under the door of the room next to mine and the hallway alarm is going","{""category"": ""emergency"", ""item_id"": ""call_119"", ""urgency"": ""emergency"", ""constraints"": [], ""say"": ""Call the fire number shown on this card now.""}"
+"local_time: 08:10
+message: A man collapsed on the platform and he is not breathing.","{""category"": ""emergency"", ""item_id"": ""call_119"", ""urgency"": ""emergency"", ""constraints"": [], ""say"": ""Call an ambulance now; this card shows the number and what to say.""}"
+"local_time: 14:00
+message: Leaving from Kansai tonight. Where does customs check my tax-free stuff? And what time should I be at the airport?","{""category"": ""departure"", ""item_id"": ""taxfree_airport"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""This card shows the customs check for your tax refund at the airport.""}"
+"local_time: 10:55
+message: at narita now.. wher get tax money back?? bought camera in shinjuku, boarding soon","{""category"": ""departure"", ""item_id"": ""taxfree_airport"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""The refund follows a customs check at the airport; this card shows the steps.""}"
+"local_time: 10:00
+message: Is tax-free shopping still available for tourists in Japan, or did the rules change?","{""category"": ""shop_money"", ""item_id"": ""taxfree_refund"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""It is a refund now; you pay tax and get it back when leaving.""}"
+"local_time: 06:20
+message: phone screaming alarm in japanese, floor moving!! what i do","{""category"": ""disaster"", ""item_id"": ""safety_tips"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""This card opens official earthquake alerts and safety information.""}"
+"local_time: 09:50
+message: I have a sore throat and a cough. How do I ask for medicine at a drugstore?","{""category"": ""health_trouble"", ""item_id"": ""pharmacy"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""Show this card at a pharmacy to explain your symptoms.""}"
+"local_time: 13:10
+message: how pay here?? no bill come to table, i wave but nobody, go to front?","{""category"": ""food"", ""item_id"": ""restaurant_manners"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card explains how ordering and paying usually work in restaurants.""}"
+"local_time: 21:40
+message: My husband cut his arm badly on broken glass and the bleeding will not stop.","{""category"": ""emergency"", ""item_id"": ""call_119"", ""urgency"": ""emergency"", ""constraints"": [], ""say"": ""Call an ambulance now; this card shows the number and what to say.""}"
+"local_time: 16:45
+message: The cashier said I will get the tax back at the airport. How does that work?","{""category"": ""shop_money"", ""item_id"": ""taxfree_refund"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""You pay tax in store, then get it back after customs at the airport.""}"
+"local_time: 18:20
+message: why they take tax from me?? i am tourist, show passport, shop in ginza before was no tax","{""category"": ""shop_money"", ""item_id"": ""taxfree_refund"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""Shops charge tax now; you get it back at the airport when leaving.""}"
+"local_time: 07:30
+message: still got like 8000 yen cash n going home today.. change back or spend?","{""category"": ""departure"", ""item_id"": ""leftover_cash"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card shows ways to use or exchange your leftover yen.""}"
+"local_time: 13:00
+message: Need to dump my suitcase somewhere for the afternoon, it's killing my back","{""category"": ""shop_money"", ""item_id"": ""coin_locker"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card shows how to find a locker for your luggage.""}"
+"local_time: 08:50
+message: Is it okay to talk on the phone on trains in Japan?","{""category"": ""manners"", ""item_id"": ""etiquette"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card covers basic manners on trains and in public places.""}"
+"local_time: 14:15
+message: two hours in the festival queue with no shade and now my legs are cramping and everything looks a bit blurry","{""category"": ""disaster"", ""item_id"": ""heat"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""This card has official heat illness information and who to contact.""}"
+"local_time: 15:35
+message: I use a wheelchair and the shop says the tax-free desk is upstairs with no lift. Do I have to go there?","{""category"": ""shop_money"", ""item_id"": ""taxfree_refund"", ""urgency"": ""medium"", ""constraints"": [""wheelchair""], ""say"": ""You pay tax in store; the refund comes after customs at the airport.""}"
+"local_time: 23:15
+message: man follow me from station long time, i walk fast he walk fast, very scared pls","{""category"": ""emergency"", ""item_id"": ""call_110"", ""urgency"": ""emergency"", ""constraints"": [], ""say"": ""Call the police number shown on this card now.""}"
+"local_time: 18:05
+message: Do I have to wash before getting into the onsen, and can I wear a swimsuit?","{""category"": ""manners"", ""item_id"": ""onsen"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card explains the basic bathing rules before you go in.""}"
+"local_time: 20:40
+message: Is it rude to ask to take leftovers home from a restaurant here?","{""category"": ""food"", ""item_id"": ""restaurant_manners"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card explains common restaurant customs for ordering and paying.""}"
+"local_time: 03:15
+message: My father is in a wheelchair and we're stuck on the fourth floor, the stairwell is full of smoke.","{""category"": ""emergency"", ""item_id"": ""call_119"", ""urgency"": ""emergency"", ""constraints"": [""wheelchair""], ""say"": ""Call the fire number on this card now and say you are trapped.""}"
+"local_time: 17:05
+message: Someone stole my wallet from my bag on a crowded street in Shinjuku a few minutes ago.","{""category"": ""health_trouble"", ""item_id"": ""theft"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""This card shows how to report the theft to the police.""}"
+"local_time: 10:45
+message: With a stroller and two bags at Nara station, is there somewhere to store the bags while we see the deer?","{""category"": ""shop_money"", ""item_id"": ""coin_locker"", ""urgency"": ""low"", ""constraints"": [""stroller""], ""say"": ""This card shows how to find lockers or luggage storage nearby.""}"
+"local_time: 19:45
+message: can send suitcase hotel to airport?? too heavy for carry on train, i leave in two day","{""category"": ""shop_money"", ""item_id"": ""luggage_delivery"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card shows how to send your luggage ahead to the airport.""}"
+"local_time: 15:40
+message: I only have cash on me, no cards at all. Shop in Shinsaibashi still added tax, do I get it back somehow?","{""category"": ""shop_money"", ""item_id"": ""taxfree_refund"", ""urgency"": ""medium"", ""constraints"": [""cash_only""], ""say"": ""You pay tax in store and get it back at the airport when leaving.""}"
+"local_time: 08:25
+message: at the Kansai airport check-in line with a bag full of cosmetics and receipts that all show tax","{""category"": ""departure"", ""item_id"": ""taxfree_airport"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""The customs check for your refund is at the airport; this card shows it.""}"
+"local_time: 13:20
+message: Why did the department store in Fukuoka charge consumption tax on my watch? I'm a tourist.","{""category"": ""shop_money"", ""item_id"": ""taxfree_refund"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""Shops charge tax now; the refund comes after customs at the airport.""}"
+"local_time: 11:50
+message: The cash machine at this bank spat my card back out twice. Which ones actually take overseas cards?","{""category"": ""arrival"", ""item_id"": ""cash_atm"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""This card shows which cash machines accept foreign cards.""}"
+"local_time: 16:20
+message: Left my backpack on the Yamanote line ten minutes ago! Also where do I catch the airport bus later?","{""category"": ""transport"", ""item_id"": ""lost_on_train"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""This card shows how to reach the railway lost and found.""}"
+"local_time: 10:10
+message: We're pushing a stroller and can't drag three suitcases through Tokyo station too. Can they be sent on to our Kanazawa hotel?","{""category"": ""shop_money"", ""item_id"": ""luggage_delivery"", ""urgency"": ""low"", ""constraints"": [""stroller""], ""say"": ""This card shows how to send suitcases ahead to your hotel.""}"
+"local_time: 12:35
+message: people on the Kyoto bus keep glancing at me while I eat my sandwich","{""category"": ""manners"", ""item_id"": ""etiquette"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card covers everyday manners on buses, trains and at shrines.""}"
+"local_time: 18:30
+message: I have a severe shellfish allergy. How can I tell the restaurant staff before ordering?","{""category"": ""food"", ""item_id"": ""allergy"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""Show this card to staff to explain your food allergy.""}"
+"local_time: 12:20
+message: halal food where?? i am muslim, cannot eat pork and alcohol, osaka namba now","{""category"": ""food"", ""item_id"": ""diet"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card helps you find halal food and explain it to staff.""}"
+"local_time: 19:05
+message: want eat okonomiyaki near hiroshima station, wich place good?? very hungry","{""category"": ""food"", ""item_id"": ""food_search"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card helps you find that dish near where you are.""}"
+"local_time: 12:05
+message: soba shop hav vending box at door, i put coin but which button is what??","{""category"": ""food"", ""item_id"": ""ticket_machine"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card shows how the meal ticket machine works, step by step.""}"
+"local_time: 15:15
+message: Where is the nearest restroom in Ueno Park?","{""category"": ""manners"", ""item_id"": ""toilet"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""This card helps you find a public toilet close by.""}"
+"local_time: 17:50
+message: wher can smoke in shibuya?? no ashtray anywhere on street, police angry?","{""category"": ""manners"", ""item_id"": ""smoking"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card shows how to find a designated smoking area.""}"
+"local_time: 14:30
+message: My four-year-old just finished a juice box and a sticky ice cream wrapper and there is no bin anywhere in this park.","{""category"": ""manners"", ""item_id"": ""trash"", ""urgency"": ""low"", ""constraints"": [""child""], ""say"": ""This card shows where you can throw things away nearby.""}"
+"local_time: 12:10
+message: My little girl needs a bathroom right now, she can't hold it! We'll find lunch afterwards.","{""category"": ""manners"", ""item_id"": ""toilet"", ""urgency"": ""high"", ""constraints"": [""child""], ""say"": ""This card shows the quickest way to find a toilet nearby.""}"
+"local_time: 10:40
+message: the shrine stall only takes coins and all I have is my Australian debit card","{""category"": ""arrival"", ""item_id"": ""cash_atm"", ""urgency"": ""medium"", ""constraints"": [""cash_only""], ""say"": ""This card shows where to withdraw yen with a foreign card.""}"
+"local_time: 13:15
+message: I'm in a wheelchair holding an empty bento box, and the only bins I see are down a flight of stairs at the station.","{""category"": ""manners"", ""item_id"": ""trash"", ""urgency"": ""low"", ""constraints"": [""wheelchair""], ""say"": ""This card shows other places where you can throw trash away.""}"
+"local_time: 19:40
+message: How do I use the ticket machine at this gyudon restaurant? Do I pay before I sit down?","{""category"": ""food"", ""item_id"": ""ticket_machine"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card explains the meal ticket machine from payment to seat.""}"
+"local_time: 21:30
+message: my flight from Narita is at eleven tomorrow morning and I'm staying way out in Yokohama","{""category"": ""departure"", ""item_id"": ""airport_time"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card helps you plan when to arrive at the airport.""}"
+"local_time: 13:25
+message: The curry place has a machine with pictures and buttons instead of a waiter. What do I do with it?","{""category"": ""food"", ""item_id"": ""ticket_machine"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""That is a meal ticket machine; this card shows how to use it.""}"
+"local_time: 01:20
+message: A drunk man is punching my friend outside the bar in Susukino right now! And I lost my phone charger.","{""category"": ""emergency"", ""item_id"": ""call_110"", ""urgency"": ""emergency"", ""constraints"": [], ""say"": ""Call the police number on this card now; it shows what to say.""}"
+"local_time: 20:30
+message: omg japan toilet so smart haha it sing to me, i love this country","{""category"": ""none"", ""item_id"": ""none"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""Glad you are enjoying it; ask anytime you need help.""}"
+"local_time: 15:45
+message: i forget my camera bag on shinkansen from kyoto, already got off at nagoya!! how get back","{""category"": ""transport"", ""item_id"": ""lost_on_train"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""This card shows how to report an item left on a train.""}"
+"local_time: 07:50
+message: security line at Fukuoka airport is next and I still have these sealed shopping bags and my receipts from Tenjin","{""category"": ""departure"", ""item_id"": ""taxfree_airport"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""Customs checks purchases for the refund before you leave; see this card.""}"
+"local_time: 22:15
+message: It's an international flight out of Chubu at 9am and the hotel says the first train is at 5:30","{""category"": ""departure"", ""item_id"": ""airport_time"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card helps you work out when to be at the airport.""}"
+"local_time: 22:05
+message: My wife fainted in the hotel bath and she is not responding to me.","{""category"": ""emergency"", ""item_id"": ""call_119"", ""urgency"": ""emergency"", ""constraints"": [], ""say"": ""Call the ambulance number on this card now; it shows what to say.""}"
+"local_time: 18:40
+message: have 12000 yen note and many small coin, tomorow go back brazil, bank home no take coin","{""category"": ""departure"", ""item_id"": ""leftover_cash"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card shows ways to spend or exchange yen before you leave.""}"
+"local_time: 04:50
+message: My phone just blared an alert all in Japanese and the hotel room is swaying. I can't read any of it.","{""category"": ""disaster"", ""item_id"": ""safety_tips"", ""urgency"": ""high"", ""constraints"": [""no_japanese""], ""say"": ""This card shows official alerts and safety information in your language.""}"
+"local_time: 16:00
+message: carrying this empty coffee can around Nagoya for an hour now, pockets are full of wrappers too","{""category"": ""manners"", ""item_id"": ""trash"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card shows where bins usually are and what to do without one.""}"
+"local_time: 15:30
+message: just arrive haneda, how go to asakusa hotel?? train or bus cheaper, have big luggage","{""category"": ""arrival"", ""item_id"": ""airport_access"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card compares the ways from the airport into the city.""}"
+"local_time: 10:20
+message: Where can I rent a kimono for a day in Kyoto?","{""category"": ""none"", ""item_id"": ""fallback"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""No card covers this; the visitor hotline on this card can help.""}"
+"local_time: 16:50
+message: Are men and women bathing separately at the hot spring in Beppu, and do I bring my own towel?","{""category"": ""manners"", ""item_id"": ""onsen"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card explains how hot spring baths work before you go.""}"
+"local_time: 12:30
+message: at kansai airport, flight 2 hour later.. customs for tax back is before or after baggage drop??","{""category"": ""departure"", ""item_id"": ""taxfree_airport"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""This card shows the airport customs check for your tax refund.""}"
+"local_time: 15:10
+message: big earthquake now in sendai!! tv say tsunami warning, we near the sea what do","{""category"": ""disaster"", ""item_id"": ""safety_tips"", ""urgency"": ""emergency"", ""constraints"": [], ""say"": ""Follow the official warnings shown on this card right now.""}"
+"local_time: 02:50
+message: It's almost three in the morning and I'm panicking alone in my hostel. Is there anyone I can talk to right now?","{""category"": ""health_trouble"", ""item_id"": ""hotline"", ""urgency"": ""high"", ""constraints"": [""open_now""], ""say"": ""The visitor hotline on this card answers day and night.""}"
+"local_time: 14:50
+message: Someone took my backpack from the rental bike basket while I was inside a shop in Nara.","{""category"": ""health_trouble"", ""item_id"": ""theft"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""This card shows how to report a theft to the police.""}"
+"local_time: 09:30
+message: how i go from kyoto station to fushimi inari?? wich line, need change train?","{""category"": ""transport"", ""item_id"": ""route"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card helps you check the route and any transfers.""}"
+"local_time: 17:20
+message: the sunset over Miyajima just now made the whole trip worth it","{""category"": ""none"", ""item_id"": ""none"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""Sounds wonderful; nothing to do here, enjoy the evening.""}"
+"local_time: 13:50
+message: so hot today in nagoya, head spin and feel like vomit, walk since morning","{""category"": ""disaster"", ""item_id"": ""heat"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""This card shows official guidance for feeling unwell in the heat.""}"
+"local_time: 17:10
+message: wher is customs counter narita terminal 2?? need show my bag for tax refund befor fly","{""category"": ""departure"", ""item_id"": ""taxfree_airport"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""This card shows where customs handles the tax refund before departure.""}"
+"local_time: 20:10
+message: Bursting for a toilet near Dotonbori, can't wait much longer. After that I need to buy an IC card.","{""category"": ""manners"", ""item_id"": ""toilet"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""Toilet first; this card shows how to find one nearby.""}"
+"local_time: 08:40
+message: What is the easiest way to get from Shinjuku to Kamakura by train?","{""category"": ""transport"", ""item_id"": ""route"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card helps you look up the train route and transfers.""}"
+"local_time: 14:05
+message: no internet on my phone since landing, roaming not work, where buy sim card??","{""category"": ""arrival"", ""item_id"": ""connectivity"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""This card shows ways to get online with a visitor SIM or Wi-Fi.""}"
+"local_time: 16:30
+message: I use a wheelchair and fly out of Haneda tonight. Is the customs desk for the tax refund reachable, and where is it?","{""category"": ""departure"", ""item_id"": ""taxfree_airport"", ""urgency"": ""medium"", ""constraints"": [""wheelchair""], ""say"": ""This card shows the airport customs check where your tax is refunded.""}"
+"local_time: 10:50
+message: want buy suica but machine say no card sell?? where get one, or pasmo same?","{""category"": ""transport"", ""item_id"": ""ic_card"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card explains how visitors can get a transit card.""}"
+"local_time: 09:55
+message: About to walk into Meiji shrine, is there a right way to bow and wash hands? Coffee after.","{""category"": ""manners"", ""item_id"": ""etiquette"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card walks you through basic shrine manners.""}"
+"local_time: 15:20
+message: haven't had a cigarette since the hotel and every street in Kyoto has those no-smoking signs painted on the ground","{""category"": ""manners"", ""item_id"": ""smoking"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card helps you find a place where smoking is allowed.""}"
+"local_time: 16:40
+message: pretty sure my umbrella and hat are still sitting on a bench somewhere in Kenrokuen garden","{""category"": ""health_trouble"", ""item_id"": ""lost_item"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""This card shows how to ask about lost and found items.""}"
+"local_time: 18:50
+message: I'm vegetarian but honestly I'd kill for a good bowl of ramen without meat broth in Sapporo","{""category"": ""food"", ""item_id"": ""diet"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card helps you find vegetarian food and explain it to staff.""}"
+"local_time: 11:15
+message: the sign in the window says Tax Free but my receipt from the Sapporo souvenir shop has the full ten percent on it","{""category"": ""shop_money"", ""item_id"": ""taxfree_refund"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""Tax is paid in store now and refunded at the airport when leaving.""}"
+"local_time: 09:20
+message: suitcase too big for shinkansen, can i send it osaka to tokyo hotel by delivery?? how long take","{""category"": ""shop_money"", ""item_id"": ""luggage_delivery"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card explains how luggage delivery to a hotel works.""}"
+"local_time: 20:00
+message: How early should I get to Kansai airport for an international flight?","{""category"": ""departure"", ""item_id"": ""airport_time"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card helps you decide when to arrive at the airport.""}"
+"local_time: 23:50
+message: Is there still a train back to Yokohama from Shibuya tonight? If I make it I'll need a snack.","{""category"": ""transport"", ""item_id"": ""last_train"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""Check the last train now; this card shows how and the backup options.""}"
+"local_time: 15:00
+message: I bought a rice cooker in Osaka and paid tax on it. How do I get that tax back as a visitor?","{""category"": ""shop_money"", ""item_id"": ""taxfree_refund"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""The tax comes back after a customs check at the airport when leaving.""}"
+"local_time: 11:10
+message: Do I need to take my shoes off when entering a temple hall in Nara?","{""category"": ""manners"", ""item_id"": ""etiquette"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card covers basic manners for visiting temples and shrines.""}"
+"local_time: 12:00
+message: I'm vegan. Are there restaurants near Asakusa that serve food with no fish stock or eggs?","{""category"": ""food"", ""item_id"": ""diet"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card helps you find vegan food and tell staff what you avoid.""}"
+"local_time: 14:10
+message: I twisted my ankle on the stairs and it's quite swollen. Where can I see a doctor in Hakodate today?","{""category"": ""health_trouble"", ""item_id"": ""medical_find"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""This card helps you find a clinic that sees visitors.""}"
+"local_time: 09:10
+message: I've had a fever for two days. Is there an English-speaking clinic near Hakata station?","{""category"": ""health_trouble"", ""item_id"": ""medical_find"", ""urgency"": ""medium"", ""constraints"": [""no_japanese""], ""say"": ""This card helps you search for a clinic with foreign language support.""}"
+"local_time: 08:30
+message: our Airbnb host left four different colored bags under the sink and a calendar with pictures of bottles","{""category"": ""manners"", ""item_id"": ""trash_sorting"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card explains how household garbage is sorted in Japan.""}"
+"local_time: 17:15
+message: i lose my hat and guidebook somewhere in kiyomizu temple today, is there lost found office??","{""category"": ""health_trouble"", ""item_id"": ""lost_item"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""This card shows where to ask for lost property.""}"
+"local_time: 13:40
+message: plastic bottle go wich bin?? one say PET one say moeru, i dont understand","{""category"": ""manners"", ""item_id"": ""trash_sorting"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card explains what the bin labels mean.""}"
+"local_time: 21:15
+message: My card got rejected harder than I did at prom, the Lawson reader just says error","{""category"": ""shop_money"", ""item_id"": ""card_declined"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""This card lists what to check when a card is not accepted.""}"
+"local_time: 21:50
+message: i dont know who to ask.. everything go wrong today, feel very alone, want talk to some person","{""category"": ""health_trouble"", ""item_id"": ""hotline"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""The visitor hotline on this card lets you talk to a person.""}"
+"local_time: 23:10
+message: It's past eleven at Haneda and I still have a pile of yen. Is any exchange counter still open at this hour?","{""category"": ""departure"", ""item_id"": ""leftover_cash"", ""urgency"": ""low"", ""constraints"": [""open_now""], ""say"": ""This card shows what you can do with leftover yen at the airport.""}"
+"local_time: 14:25
+message: the clerk at the Kobe outlet scanned my passport and then the total didn't go down at all","{""category"": ""shop_money"", ""item_id"": ""taxfree_refund"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""That is expected now; the tax is refunded at the airport when leaving.""}"
+"local_time: 00:05
+message: last train to kawasaki what time?? now in roppongi, friend say finish soon","{""category"": ""transport"", ""item_id"": ""last_train"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""This card shows how to check the last train right away.""}"
+"local_time: 21:35
+message: need taxi now from gion to hotel, how call one?? no car stop for me","{""category"": ""transport"", ""item_id"": ""taxi"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""This card shows how to call or catch a taxi.""}"
+"local_time: 10:25
+message: stomach hurt and diarrhea since morning, want buy medicine but how say to drugstore person","{""category"": ""health_trouble"", ""item_id"": ""pharmacy"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""This card helps you explain your symptoms to pharmacy staff.""}"
+"local_time: 19:30
+message: tomorrow i leave from new chitose, where i show passport and goods for get tax back at airport?","{""category"": ""departure"", ""item_id"": ""taxfree_airport"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""This card shows the customs check at the airport for your refund.""}"
+"local_time: 12:25
+message: I'm allergic to wheat and soy sauce worries me. How do I explain this at an izakaya?","{""category"": ""food"", ""item_id"": ""allergy"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""This card lets you show your allergy to the staff in Japanese.""}"
+"local_time: 20:20
+message: hostel kitchen have 5 bins, burnable, can, bottle.. where put pizza box and food rest??","{""category"": ""manners"", ""item_id"": ""trash_sorting"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card explains which kind of garbage goes in which bin.""}"
+"local_time: 16:15
+message: they say no more tax free at cashier, must pay all and refund later?? is true or lie","{""category"": ""shop_money"", ""item_id"": ""taxfree_refund"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""It is true; you pay tax now and get it back at the airport.""}"
+"local_time: 21:25
+message: The ground is shaking hard in Kumamoto and I have my two small kids with me in the hotel. Where is the official info?","{""category"": ""disaster"", ""item_id"": ""safety_tips"", ""urgency"": ""high"", ""constraints"": [""child""], ""say"": ""This card links to official earthquake alerts and safety information.""}"
+"local_time: 12:55
+message: Feels like daylight robbery, the Uniqlo in Ginza took ten percent extra from a tourist with a passport","{""category"": ""shop_money"", ""item_id"": ""taxfree_refund"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""Not a scam; tax is charged in store and refunded at the airport.""}"
+"local_time: 11:40
+message: I need to print my boarding pass and also find a place to get my glasses repaired.","{""category"": ""none"", ""item_id"": ""fallback"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""No card fits this; the visitor hotline on this card can help.""}"
+"local_time: 07:45
+message: there's a net over a pile of bags on the corner and my neighbor frowned when I added mine this morning","{""category"": ""manners"", ""item_id"": ""trash_sorting"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card explains garbage sorting and collection rules.""}"
+"local_time: 15:55
+message: A typhoon is coming to Okinawa and my ferry was cancelled. What should I do about getting back to Naha tonight?","{""category"": ""disaster"", ""item_id"": ""typhoon"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""This card shows official weather and transport updates for the typhoon.""}"
+"local_time: 17:00
+message: I can't read Japanese and the sign at the register has the word tax and a plane picture. Am I paying extra?","{""category"": ""shop_money"", ""item_id"": ""taxfree_refund"", ""urgency"": ""medium"", ""constraints"": [""no_japanese""], ""say"": ""You pay tax now and get it back at the airport when leaving.""}"
+"local_time: 02:05
+message: It's two in the morning in Fukuoka and I'm starving. Is any ramen place still open around Nakasu?","{""category"": ""food"", ""item_id"": ""food_search"", ""urgency"": ""low"", ""constraints"": [""open_now""], ""say"": ""This card helps you find places to eat that are open now.""}"
+"local_time: 13:05
+message: I'm burning up for a cigarette, is there a spot near Sapporo station where it's allowed?","{""category"": ""manners"", ""item_id"": ""smoking"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card shows how to find a designated smoking spot.""}"
+"local_time: 10:35
+message: I'm leaving Japan from Narita on Friday. What do I have to show customs to get my tax refund?","{""category"": ""departure"", ""item_id"": ""taxfree_airport"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""This card explains the customs check for the refund when you leave.""}"
+"local_time: 18:10
+message: all train stop because heavy rain in hiroshima?? we must go osaka tonight, hotel booked there","{""category"": ""disaster"", ""item_id"": ""typhoon"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""This card shows official train status and what to do when service stops.""}"
+"local_time: 17:40
+message: Where can I find halal-certified restaurants in Kyoto?","{""category"": ""food"", ""item_id"": ""diet"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card helps you search for halal places to eat.""}"
+"local_time: 20:45
+message: booked the same Osaka to Seoul flight as last spring and this time there's an extra three thousand yen line on it","{""category"": ""departure"", ""item_id"": ""departure_tax"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""That line is the departure tax; this card explains it.""}"
+"local_time: 22:40
+message: What time is the last train from Umeda to Kyoto tonight? I'm still at dinner.","{""category"": ""transport"", ""item_id"": ""last_train"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""This card shows how to check tonight's last train.""}"
+"local_time: 15:45
+message: bought 3 bag in harajuku, shop take tax also.. before trip my friend say japan tax free for foreigner?","{""category"": ""shop_money"", ""item_id"": ""taxfree_refund"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""It is a refund now; the tax comes back at the airport.""}"
+"local_time: 18:15
+message: Can you recommend somewhere for good tempura near Tokyo Station?","{""category"": ""food"", ""item_id"": ""food_search"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card helps you search for that food around you.""}"
+"local_time: 16:05
+message: My phone was taken from the table at a cafe in Namba while I went to order.","{""category"": ""health_trouble"", ""item_id"": ""theft"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""This card shows how to report the theft at a police box.""}"
+"local_time: 00:20
+message: miss last subway in sapporo i think.. gate closing, how go hotel now is very cold","{""category"": ""transport"", ""item_id"": ""last_train"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""This card shows your options for getting back after the last train.""}"
+"local_time: 09:00
+message: How do I separate cans, glass bottles and burnable trash at my guesthouse in Kyoto?","{""category"": ""manners"", ""item_id"": ""trash_sorting"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card explains the basic garbage categories and how to sort them.""}"
+"local_time: 11:20
+message: Pushing a stroller through Yokohama with a bag of used wipes and snack wrappers, and I haven't seen a single bin.","{""category"": ""manners"", ""item_id"": ""trash"", ""urgency"": ""low"", ""constraints"": [""stroller""], ""say"": ""This card shows the kinds of places that have public bins.""}"
+"local_time: 13:35
+message: Flying home from Narita today with our baby and lots of tax-free shopping. Where is the customs check for the refund?","{""category"": ""departure"", ""item_id"": ""taxfree_airport"", ""urgency"": ""medium"", ""constraints"": [""child""], ""say"": ""This card shows the customs check at the airport for your refund.""}"
+"local_time: 12:45
+message: i think my wallet stay on seat of hankyu train to arashiyama, who i call??","{""category"": ""transport"", ""item_id"": ""lost_on_train"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""This card shows how to contact the railway about a lost item.""}"
+"local_time: 23:55
+message: My ex-boyfriend found my hotel and is banging on the door threatening to hurt me.","{""category"": ""emergency"", ""item_id"": ""call_110"", ""urgency"": ""emergency"", ""constraints"": [], ""say"": ""Call the police number on this card now.""}"
+"local_time: 15:45
+message: My mother uses a wheelchair and we need a taxi that can take it from Kanazawa station to our ryokan.","{""category"": ""transport"", ""item_id"": ""taxi"", ""urgency"": ""high"", ""constraints"": [""wheelchair""], ""say"": ""This card shows how to request a taxi that fits a wheelchair.""}"
+"local_time: 11:55
+message: I need to change my baby's diaper and can't find a changing table anywhere in this Kobe shopping street.","{""category"": ""manners"", ""item_id"": ""toilet"", ""urgency"": ""medium"", ""constraints"": [""child""], ""say"": ""This card shows how to find toilets with a diaper changing table.""}"
+"local_time: 16:55
+message: pocket wifi battery die and esim not activate, how i get online in fukuoka??","{""category"": ""arrival"", ""item_id"": ""connectivity"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""This card lists ways to get back online quickly.""}"
+"local_time: 00:40
+message: It's after midnight in Shinjuku, are any indoor smoking rooms open right now? The outdoor area is locked.","{""category"": ""manners"", ""item_id"": ""smoking"", ""urgency"": ""low"", ""constraints"": [""open_now""], ""say"": ""This card helps you find a smoking area that is open now.""}"
+"local_time: 06:45
+message: I packed my tax-free purchases in my checked suitcase. Will customs at the airport still need to see them for the refund?","{""category"": ""departure"", ""item_id"": ""taxfree_airport"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""This card explains the airport customs check for your refund.""}"
+"local_time: 10:15
+message: all locker full at kyoto station!! where else put 2 suitcase for today, any storage?","{""category"": ""shop_money"", ""item_id"": ""coin_locker"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card shows other luggage storage options when lockers are full.""}"
+"local_time: 11:00
+message: nose running and eyes itchy very bad, maybe pollen, how ask medicine at drug store??","{""category"": ""health_trouble"", ""item_id"": ""pharmacy"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""Show this card to the pharmacist to explain your symptoms.""}"
+"local_time: 12:40
+message: udon shop no waiter only machine with many photo, i press and nothing come out, need money first?","{""category"": ""food"", ""item_id"": ""ticket_machine"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card shows the order of steps for the meal ticket machine.""}"
+"local_time: 10:05
+message: Strong shaking just now in Kobe. I use a wheelchair, where do I find official information on what happens next?","{""category"": ""disaster"", ""item_id"": ""safety_tips"", ""urgency"": ""high"", ""constraints"": [""wheelchair""], ""say"": ""This card shows official earthquake information and alerts.""}"
+"local_time: 17:25
+message: everyone in the changing room at Kusatsu left their clothes in baskets and I'm standing here in my swim shorts","{""category"": ""manners"", ""item_id"": ""onsen"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card explains what to wear and do at a hot spring.""}"
+"local_time: 19:15
+message: How do I say I'm allergic to peanuts and tree nuts in a Japanese restaurant?","{""category"": ""food"", ""item_id"": ""allergy"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""This card states your allergy in Japanese for the staff.""}"
+"local_time: 13:10
+message: my dad is slumped on the bench at Nikko station, lips look blue and he won't answer me","{""category"": ""emergency"", ""item_id"": ""call_119"", ""urgency"": ""emergency"", ""constraints"": [], ""say"": ""Call the ambulance number on this card right now.""}"
+"local_time: 19:55
+message: fire in kitchen of guesthouse!! big flame cant stop, people still upstairs","{""category"": ""emergency"", ""item_id"": ""call_119"", ""urgency"": ""emergency"", ""constraints"": [], ""say"": ""Call the fire number on this card now; it shows what to say.""}"
+"local_time: 12:50
+message: Is it rude to eat while walking down the street in Japan?","{""category"": ""manners"", ""item_id"": ""etiquette"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card covers common public manners for visitors.""}"
+"local_time: 19:00
+message: What is the three thousand yen international tourist tax on my plane ticket?","{""category"": ""departure"", ""item_id"": ""departure_tax"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""It is the departure tax; this card explains what it is.""}"
+"local_time: 07:20
+message: tooth pain very strong since last night cant sleep, need dentist in osaka who take tourist","{""category"": ""health_trouble"", ""item_id"": ""medical_find"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""This card helps you find a clinic that accepts visitors.""}"
+"local_time: 06:30
+message: Do I need to fill in Visit Japan Web before I land, or can I do the forms at the airport?","{""category"": ""arrival"", ""item_id"": ""vjw"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""This card explains the arrival forms and the online option.""}"
+"local_time: 18:45
+message: I have a serious soy allergy and speak zero Japanese. How do I make the chef understand?","{""category"": ""food"", ""item_id"": ""allergy"", ""urgency"": ""high"", ""constraints"": [""no_japanese""], ""say"": ""Show this card; it explains your allergy in Japanese.""}"
+"local_time: 20:25
+message: My return ticket shows a new fee called tourist tax, what is that? Also wondering what to do with spare coins.","{""category"": ""departure"", ""item_id"": ""departure_tax"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""That fee is the departure tax; this card explains it.""}"
+"local_time: 10:00
+message: Which bus goes from Kanazawa station to the Higashi Chaya district?","{""category"": ""transport"", ""item_id"": ""route"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card helps you look up the route to get there.""}"
+"local_time: 19:35
+message: The news says a typhoon will hit Tokyo tomorrow. Will the shinkansen to Osaka still run?","{""category"": ""disaster"", ""item_id"": ""typhoon"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""This card shows where to check official typhoon and train updates.""}"
+"local_time: 12:30
+message: I don't eat any animal products and every menu photo in this Takayama street has beef on it","{""category"": ""food"", ""item_id"": ""diet"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card helps you find vegan options and ask staff.""}"
+"local_time: 21:00
+message: My flight leaves Haneda at 7 a.m. tomorrow. What time should I be at the terminal?","{""category"": ""departure"", ""item_id"": ""airport_time"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card helps you plan your arrival time at the airport.""}"
+"local_time: 16:15
+message: The immigration officer asked for a QR code and I don't have one. Where do I get it?","{""category"": ""arrival"", ""item_id"": ""vjw"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""This card shows how to get the arrival code or use the paper forms.""}"
+"local_time: 14:35
+message: Is the tax-free counter at department stores gone? The staff told me refunds happen somewhere else now.","{""category"": ""shop_money"", ""item_id"": ""taxfree_refund"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""Refunds now happen at the airport after a customs check when leaving.""}"
+"local_time: 18:35
+message: raining hard in nikko and bus finish already, how get taxi to my ryokan?? no app","{""category"": ""transport"", ""item_id"": ""taxi"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""This card shows ways to get a taxi without an app.""}"
+"local_time: 13:00
+message: I only have yen cash, my card is at the hotel. Can I still buy a tourist SIM somewhere in Akihabara?","{""category"": ""arrival"", ""item_id"": ""connectivity"", ""urgency"": ""medium"", ""constraints"": [""cash_only""], ""say"": ""This card shows ways to get a visitor SIM or Wi-Fi.""}"
+"local_time: 11:25
+message: bought a knife set in Kappabashi and the owner just smiled, said airport, and rang up the whole price","{""category"": ""shop_money"", ""item_id"": ""taxfree_refund"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""He meant the tax is refunded at the airport when you leave.""}"
+"local_time: 17:35
+message: Did Japan stop taking the tax off at the register for tourists? I paid the full price at a pharmacy in Sapporo.","{""category"": ""shop_money"", ""item_id"": ""taxfree_refund"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""Yes; you pay tax in store and get it back at the airport.""}"
+"local_time: 23:20
+message: I'm filling in the customs declaration on Visit Japan Web and it keeps asking for my hotel address. Is that required?","{""category"": ""arrival"", ""item_id"": ""vjw"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""This card explains what the arrival registration asks for.""}"
+"local_time: 20:50
+message: my vape is in my hand and the man outside the Hakata izakaya just pointed at a sign and wagged his finger","{""category"": ""manners"", ""item_id"": ""smoking"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card shows where smoking and vaping are allowed.""}"
+"local_time: 09:45
+message: Can I send my ski bag from Niseko to New Chitose airport ahead of my flight?","{""category"": ""shop_money"", ""item_id"": ""luggage_delivery"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card explains sending luggage ahead to the airport.""}"
+"local_time: 10:55
+message: My passport is gone, I think it fell out in the taxi. And my flight home is in two days.","{""category"": ""health_trouble"", ""item_id"": ""embassy"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""This card shows how to report it and contact your embassy.""}"
+"local_time: 08:15
+message: flight 14:30 from fukuoka international, when i must be airport?? first time fly from japan","{""category"": ""departure"", ""item_id"": ""airport_time"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card shows how early to arrive for an international flight.""}"
+"local_time: 20:05
+message: Can I go into a public bath in Tokyo if I have a small tattoo on my ankle?","{""category"": ""manners"", ""item_id"": ""onsen"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card explains tattoo rules at baths and what you can do.""}"
+"local_time: 20:35
+message: They put a tiny dish on the table that I never ordered and it's on the bill. Am I being robbed or is that normal?","{""category"": ""food"", ""item_id"": ""restaurant_manners"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card explains common restaurant customs, including charges like this.""}"
+"local_time: 16:10
+message: We just felt a strong earthquake in Kanazawa. Where can I check official information and warnings?","{""category"": ""disaster"", ""item_id"": ""safety_tips"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""This card shows official earthquake information and any warnings.""}"
+"local_time: 21:10
+message: the guy ahead of me in the Don Quijote line got told the same thing, pay everything now, something about when you fly out","{""category"": ""shop_money"", ""item_id"": ""taxfree_refund"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""Tax is paid in store now and refunded at the airport when leaving.""}"
+"local_time: 15:25
+message: i drop my airpods somewhere in teamlab or on street after, can i ask someone find it?","{""category"": ""health_trouble"", ""item_id"": ""lost_item"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""This card shows how to ask about a lost item.""}"
+"local_time: 19:30
+message: been walking around Dotonbori for an hour and my stomach will not stop growling","{""category"": ""food"", ""item_id"": ""food_search"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card helps you find somewhere to eat close by.""}"
+"local_time: 19:50
+message: sushi counter, is ok i eat with hand?? and how call the chef, just say sumimasen?","{""category"": ""food"", ""item_id"": ""restaurant_manners"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card explains ordering and eating manners at restaurants.""}"
+"local_time: 14:55
+message: I paid for a kimono in cash because the shop takes no cards. They charged tax, can I still get it back?","{""category"": ""shop_money"", ""item_id"": ""taxfree_refund"", ""urgency"": ""medium"", ""constraints"": [""cash_only""], ""say"": ""This card explains the tax refund at the airport when you leave.""}"
+"local_time: 18:25
+message: left my shopping bag with gifts on the keihan train rack, just realize at gion station, help","{""category"": ""transport"", ""item_id"": ""lost_on_train"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""This card shows how to report something left on a train.""}"
+"local_time: 18:00
+message: My Mastercard was refused twice at the hotel front desk in Sendai. Once that's sorted I want dinner nearby.","{""category"": ""shop_money"", ""item_id"": ""card_declined"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""This card lists what to check when your card is refused.""}"
+"local_time: 22:00
+message: airline checkout page for my flight home has a line called international tourist tax that wasn't there two years ago","{""category"": ""departure"", ""item_id"": ""departure_tax"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""That is the departure tax; this card explains it.""}"
+"local_time: 12:15
+message: i have alergy to shrimp and crab, very danger for me, how tell the cook pls","{""category"": ""food"", ""item_id"": ""allergy"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""Show this card to the staff to explain your allergy.""}"
+"local_time: 01:45
+message: Men at a bar in Kabukicho won't let me leave until I pay a huge bill, and one is grabbing my arm.","{""category"": ""emergency"", ""item_id"": ""call_110"", ""urgency"": ""emergency"", ""constraints"": [], ""say"": ""Call the police number on this card now; it shows what to say.""}"
+"local_time: 08:05
+message: from nara how go to koyasan?? google show many transfer, i confuse wich ticket","{""category"": ""transport"", ""item_id"": ""route"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card helps you check the route step by step.""}"
+"local_time: 11:45
+message: We have a stroller with a sleeping baby. Any place near Kyoto station for lunch where we can roll it inside?","{""category"": ""food"", ""item_id"": ""food_search"", ""urgency"": ""low"", ""constraints"": [""stroller"", ""child""], ""say"": ""This card helps you find places to eat with room for a stroller.""}"
+"local_time: 08:45
+message: my icoca show low money at gate, where put more?? only have coin and 1000 note","{""category"": ""transport"", ""item_id"": ""ic_card"", ""urgency"": ""medium"", ""constraints"": [""cash_only""], ""say"": ""This card shows how to add money to your transit card.""}"
+"local_time: 20:15
+message: The ATM accepted my card but the restaurant's card reader says it can't be used. Why would that be?","{""category"": ""shop_money"", ""item_id"": ""card_declined"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""This card lists common reasons and what to try next.""}"
+"local_time: 15:35
+message: Where can I throw away an empty plastic bottle near Shibuya crossing?","{""category"": ""manners"", ""item_id"": ""trash"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""This card shows where you can usually find a bin.""}"
+"local_time: 13:55
+message: The shop assistant said I need to keep my receipts for the airport to get the tax back. Is that correct?","{""category"": ""shop_money"", ""item_id"": ""taxfree_refund"", ""urgency"": ""medium"", ""constraints"": [], ""say"": ""You pay tax in store and get it back after customs at the airport.""}"
+"local_time: 20:40
+message: where can wash clothes?? need coin laundry near hotel in hakodate, no clean shirt left","{""category"": ""none"", ""item_id"": ""fallback"", ""urgency"": ""low"", ""constraints"": [], ""say"": ""No card covers this; the visitor hotline on this card can help.""}"
+"local_time: 09:35
+message: Lost my passport somewhere in Osaka and my cash is almost gone too. Who do I contact first?","{""category"": ""health_trouble"", ""item_id"": ""embassy"", ""urgency"": ""high"", ""constraints"": [], ""say"": ""Start with this card; it shows the police report and embassy steps.""}"
+"local_time: 09:50
+message: I only have coins and bills, no IC card or phone pay. Are there lockers at Hiroshima station that take cash?","{""category"": ""shop_money"", ""item_id"": ""coin_locker"", ""urgency"": ""low"", ""constraints"": [""cash_only""], ""say"": ""This card shows how to find lockers and staffed luggage storage.""}"

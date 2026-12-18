@@ -1,0 +1,31 @@
+slot	style	message	ours_id	gemini_id	ours_urg	gemini_urg	kind
+1	conditional	Got a stroller hung with empty bottles and snack wrappers, no bin anywhere in Nara park. Where can it all go?	trash	trash	low	medium	URG
+2	conditional	Staff at the tonkatsu shop waved me back to a kiosk by the entrance, I don't speak Japanese. What am I supposed to press?	ticket_machine	ticket_machine	low	medium	URG
+12	conditional	Arriving at Narita tomorrow with my mother in a wheelchair, how do we get into central Tokyo?	airport_access	airport_access	low	medium	URG
+14	conditional	It's almost midnight, is there anywhere still open to leave two suitcases near Shinjuku until morning?	coin_locker	coin_locker	medium	high	URG
+15	multi	I'm vegan and can't tell which dishes have fish stock. After that I want to find a souvenir shop.	diet	diet	low	medium	URG
+16	plain	Finished my bento on the platform, where do I throw away the box?	trash	trash	low	medium	URG
+24	broken	hungry now, want okonomiyaki close to hiroshima station, wher is good	food_search	food_search	low	medium	URG
+29	plain	I think the heat is getting to me, headache and weak legs after hours at the Gion festival.	heat	heat	medium	high	URG
+34	conditional	The meal ticket machine at this soba stand only takes cash and I can't figure out which button after putting coins in.	ticket_machine	ticket_machine	low	medium	URG
+44	conditional	Need a taxi from Kyoto station to our ryokan, we have a big stroller that doesn't fold. Where do I get one?	taxi	taxi	low	medium	URG
+45	indirect	I don't eat pork or drink alcohol for religious reasons and every menu here seems to have both.	diet	diet	low	medium	URG
+53	broken	my son alergy egg, how i tell the restaurant no egg in his food	allergy	allergy	medium	high	URG
+56	plain	I was told I'd get the tax back later instead of a discount at the counter. Is that the new rule since November?	taxfree_refund	taxfree_refund	medium	low	URG
+58	plain	I'm at Hakata station and want to visit Dazaifu shrine, which line do I take and where do I change?	route	route	low	medium	URG
+63	multi	We're vegetarian and need somewhere for dinner in Takayama, and afterwards I should top up my train card.	diet	diet	low	medium	URG
+76	multi	First I need somewhere to dump our backpacks at Nara station, then we'd like to find the deer park.	coin_locker	coin_locker	low	medium	URG
+77	broken	shellfish allergy very strong, need card or something to show izakaya, i cant explain japanese	allergy	allergy	medium	high	URG
+80	indirect	Walked into a curry place, no one takes orders, just a box with lit-up buttons and pictures by the entrance.	ticket_machine	ticket_machine	low	medium	URG
+82	indirect	I've worn the same three shirts for nine days and they are starting to smell.	fallback	fallback	low	medium	URG
+88	indirect	Heading to Narita in an hour with a suitcase of things I paid tax on and want that money back.	taxfree_airport	taxfree_airport	medium	high	URG
+90	plain	Where at the airport do I go to get my tax refund checked before I fly out?	taxfree_airport	taxfree_airport	low	medium	URG
+92	multi	I'm allergic to buckwheat and need to tell the noodle shop, then I want to know how to pay the bill.	allergy	allergy	medium	high	URG
+95	plain	Is there a public restroom with a baby changing table near Tokyo Skytree?	toilet	toilet	low	medium	URG
+97	plain	I twisted my ankle hiking in Nikko and it's swollen, where can I find a clinic that sees foreigners?	medical_find	medical_find	medium	high	URG
+101	plain	I'm overwhelmed and confused about a lot of things here, can I just talk to a real person who helps visitors?	hotline	hotline	low	medium	URG
+117	indirect	Last night in Tokyo and there's still a thick stack of thousand yen notes in my wallet.	leftover_cash	leftover_cash	low	medium	URG
+122	conditional	I'm in a wheelchair, are there lockers at Hiroshima station I can reach for my bag?	coin_locker	coin_locker	low	medium	URG
+127	plain	I dropped my wallet somewhere around Dotonbori this evening, where do I report it?	lost_item	lost_item	medium	high	URG
+132	plain	Is there an app to call a cab to my hotel in Fukuoka for 5am?	taxi	taxi	low	medium	URG
+146	broken	i cant eat nuts very danger, menu no english, how ask if dish have peanut	allergy	allergy	medium	high	URG

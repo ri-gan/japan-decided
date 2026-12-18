@@ -1,0 +1,462 @@
+{
+ "seed:8": {
+  "up": false,
+  "reason": "landed but 15:25, not late night"
+ },
+ "seed:80": {
+  "up": false,
+  "reason": "landed but 15:30, not late night"
+ },
+ "eval:5": {
+  "up": false,
+  "reason": "landed but 16:10, not late night"
+ },
+ "eval:12": {
+  "up": false,
+  "reason": "arrives tomorrow, not landed"
+ },
+ "seed:54": {
+  "up": false,
+  "reason": "card rejected, no immediate payment stated"
+ },
+ "seed:66": {
+  "up": false,
+  "reason": "has debit card; urgent payment not stated"
+ },
+ "eval:59": {
+  "up": false,
+  "reason": "has euros and debit card; not penniless"
+ },
+ "eval:134": {
+  "up": false,
+  "reason": "general ATM question"
+ },
+ "seed:18": {
+  "up": false,
+  "reason": "daytime, ordinary storage request"
+ },
+ "seed:40": {
+  "up": false,
+  "reason": "daytime, ordinary storage request"
+ },
+ "seed:49": {
+  "up": false,
+  "reason": "daytime, ordinary storage request"
+ },
+ "seed:150": {
+  "up": false,
+  "reason": "lockers full, daytime; not about opening now"
+ },
+ "seed:200": {
+  "up": false,
+  "reason": "daytime payment-method question"
+ },
+ "eval:6": {
+  "up": false,
+  "reason": "daytime, ordinary storage request"
+ },
+ "eval:14": {
+  "up": true,
+  "reason": "23:40, needs storage open now"
+ },
+ "eval:76": {
+  "up": false,
+  "reason": "daytime, ordinary storage request"
+ },
+ "eval:122": {
+  "up": false,
+  "reason": "daytime accessibility question"
+ },
+ "seed:2": {
+  "up": true,
+  "reason": "alone, feeling low, 22:50"
+ },
+ "seed:85": {
+  "up": true,
+  "reason": "panicking alone at 02:50"
+ },
+ "seed:113": {
+  "up": true,
+  "reason": "feels very alone, distressed, 21:50"
+ },
+ "eval:52": {
+  "up": false,
+  "reason": "general information question, morning"
+ },
+ "eval:101": {
+  "up": true,
+  "reason": "overwhelmed at 23:25, wants a person"
+ },
+ "eval:116": {
+  "up": false,
+  "reason": "practical problems, afternoon, no distress stated"
+ },
+ "seed:6": {
+  "up": false,
+  "reason": "general top-up question"
+ },
+ "seed:23": {
+  "up": true,
+  "reason": "gate just rejected the card"
+ },
+ "seed:95": {
+  "up": false,
+  "reason": "buying a card, not at gate"
+ },
+ "seed:194": {
+  "up": true,
+  "reason": "low balance shown at gate now"
+ },
+ "eval:9": {
+  "up": false,
+  "reason": "general purchase question"
+ },
+ "eval:94": {
+  "up": true,
+  "reason": "gate closed on them, no balance"
+ },
+ "eval:106": {
+  "up": false,
+  "reason": "queueing for tickets, not stuck at gate"
+ },
+ "seed:103": {
+  "up": true,
+  "reason": "local_time 23:50"
+ },
+ "seed:116": {
+  "up": true,
+  "reason": "local_time 00:05"
+ },
+ "seed:135": {
+  "up": false,
+  "reason": "22:40, no sign train is leaving"
+ },
+ "seed:139": {
+  "up": true,
+  "reason": "00:20, missed last subway"
+ },
+ "eval:91": {
+  "up": true,
+  "reason": "00:20, gates half shut"
+ },
+ "eval:129": {
+  "up": true,
+  "reason": "local_time 23:50"
+ },
+ "eval:148": {
+  "up": true,
+  "reason": "local_time 23:35"
+ },
+ "seed:98": {
+  "up": false,
+  "reason": "no time of loss stated"
+ },
+ "seed:110": {
+  "up": false,
+  "reason": "lost sometime today, not within hour"
+ },
+ "seed:183": {
+  "up": false,
+  "reason": "no time of loss stated"
+ },
+ "eval:127": {
+  "up": false,
+  "reason": "this evening, not clearly within hour"
+ },
+ "eval:128": {
+  "up": false,
+  "reason": "lost yesterday"
+ },
+ "seed:55": {
+  "up": true,
+  "reason": "left it ten minutes ago"
+ },
+ "seed:73": {
+  "up": false,
+  "reason": "got off already; no recency wording"
+ },
+ "seed:143": {
+  "up": false,
+  "reason": "no time stated"
+ },
+ "seed:187": {
+  "up": true,
+  "reason": "just realized at arrival station"
+ },
+ "eval:18": {
+  "up": false,
+  "reason": "no time stated"
+ },
+ "eval:26": {
+  "up": false,
+  "reason": "no time stated"
+ },
+ "eval:104": {
+  "up": false,
+  "reason": "already back at hotel, time unknown"
+ },
+ "seed:107": {
+  "up": true,
+  "reason": "ankle quite swollen"
+ },
+ "seed:108": {
+  "up": false,
+  "reason": "fever, not stated as high"
+ },
+ "seed:160": {
+  "up": true,
+  "reason": "very strong tooth pain, cannot sleep"
+ },
+ "eval:97": {
+  "up": true,
+  "reason": "ankle swollen"
+ },
+ "eval:111": {
+  "up": true,
+  "reason": "fever 39 degrees"
+ },
+ "seed:33": {
+  "up": false,
+  "reason": "shaking and alert, no tsunami or collapse"
+ },
+ "seed:78": {
+  "up": false,
+  "reason": "swaying and alert, no tsunami or collapse"
+ },
+ "seed:84": {
+  "up": true,
+  "reason": "tsunami warning, near the sea"
+ },
+ "seed:123": {
+  "up": false,
+  "reason": "hard shaking, no tsunami or collapse"
+ },
+ "seed:153": {
+  "up": false,
+  "reason": "strong shaking, no tsunami or collapse"
+ },
+ "seed:181": {
+  "up": false,
+  "reason": "earthquake felt, no tsunami or collapse"
+ },
+ "eval:8": {
+  "up": false,
+  "reason": "alarm only, no tsunami or collapse"
+ },
+ "eval:79": {
+  "up": true,
+  "reason": "phone says tsunami warning"
+ },
+ "eval:126": {
+  "up": false,
+  "reason": "strong shake, no tsunami or collapse"
+ },
+ "eval:139": {
+  "up": false,
+  "reason": "room shaking, no tsunami or collapse"
+ },
+ "seed:15": {
+  "up": true,
+  "reason": "at Haneda, flying in three hours"
+ },
+ "seed:30": {
+  "up": false,
+  "reason": "leaving tonight, 14:00 now, not at airport"
+ },
+ "seed:31": {
+  "up": true,
+  "reason": "at Narita, boarding soon"
+ },
+ "seed:52": {
+  "up": true,
+  "reason": "in airport check-in line"
+ },
+ "seed:74": {
+  "up": true,
+  "reason": "at airport security line"
+ },
+ "seed:83": {
+  "up": true,
+  "reason": "at Kansai airport, flight in two hours"
+ },
+ "seed:90": {
+  "up": false,
+  "reason": "not stated at airport or departure time"
+ },
+ "seed:94": {
+  "up": false,
+  "reason": "flies tonight, 16:30, not at airport"
+ },
+ "seed:119": {
+  "up": false,
+  "reason": "leaving tomorrow"
+ },
+ "seed:131": {
+  "up": false,
+  "reason": "leaving Friday"
+ },
+ "seed:142": {
+  "up": false,
+  "reason": "flying today, time and location unstated"
+ },
+ "seed:149": {
+  "up": false,
+  "reason": "no location or departure time"
+ },
+ "eval:39": {
+  "up": true,
+  "reason": "at Narita, flight in two hours"
+ },
+ "eval:42": {
+  "up": false,
+  "reason": "leaving tomorrow"
+ },
+ "eval:46": {
+  "up": false,
+  "reason": "this afternoon, 11:30 now, not at airport"
+ },
+ "eval:62": {
+  "up": true,
+  "reason": "just arrived at airport departures"
+ },
+ "eval:70": {
+  "up": false,
+  "reason": "flight tonight, 15:00 now, not at airport"
+ },
+ "eval:73": {
+  "up": true,
+  "reason": "in security line at Haneda"
+ },
+ "eval:88": {
+  "up": false,
+  "reason": "not yet at airport, flight time unstated"
+ },
+ "eval:90": {
+  "up": false,
+  "reason": "general question, no time or location"
+ },
+ "eval:121": {
+  "up": false,
+  "reason": "flying tomorrow"
+ },
+ "seed:12": {
+  "up": true,
+  "reason": "grandma cannot walk further"
+ },
+ "seed:117": {
+  "up": false,
+  "reason": "21:35, before 23:00, all can walk"
+ },
+ "seed:145": {
+  "up": true,
+  "reason": "mother uses a wheelchair"
+ },
+ "seed:170": {
+  "up": false,
+  "reason": "18:35, buses ended but not late night"
+ },
+ "eval:44": {
+  "up": false,
+  "reason": "stroller, daytime, nobody unable to walk"
+ },
+ "eval:84": {
+  "up": false,
+  "reason": "general question"
+ },
+ "eval:132": {
+  "up": false,
+  "reason": "booking for 5am, not stranded"
+ },
+ "seed:3": {
+  "up": true,
+  "reason": "says it's urgent"
+ },
+ "seed:62": {
+  "up": false,
+  "reason": "plain location question"
+ },
+ "seed:65": {
+  "up": true,
+  "reason": "child can't hold it"
+ },
+ "seed:91": {
+  "up": true,
+  "reason": "bursting, can't wait"
+ },
+ "seed:146": {
+  "up": false,
+  "reason": "diaper change, no urgency stated"
+ },
+ "eval:23": {
+  "up": true,
+  "reason": "daughter can't hold much longer"
+ },
+ "eval:87": {
+  "up": true,
+  "reason": "says NOW, emergency"
+ },
+ "eval:95": {
+  "up": false,
+  "reason": "plain location question"
+ },
+ "eval:107": {
+  "up": true,
+  "reason": "says won't make it"
+ },
+ "seed:16": {
+  "up": true,
+  "reason": "at station, all shinkansen just stopped"
+ },
+ "seed:17": {
+  "up": true,
+  "reason": "ferry suspended, already checked out"
+ },
+ "seed:127": {
+  "up": true,
+  "reason": "ferry cancelled, must return tonight"
+ },
+ "seed:132": {
+  "up": true,
+  "reason": "trains stopped, must reach Osaka tonight"
+ },
+ "seed:165": {
+  "up": false,
+  "reason": "typhoon tomorrow, not stranded"
+ },
+ "eval:13": {
+  "up": true,
+  "reason": "at Hakata, all shinkansen suspended now"
+ },
+ "eval:19": {
+  "up": true,
+  "reason": "all transport cancelled, hotel on another island"
+ },
+ "eval:67": {
+  "up": true,
+  "reason": "every train cancelled tonight"
+ },
+ "eval:136": {
+  "up": true,
+  "reason": "trains stopped, needs Kobe hotel tonight"
+ },
+ "seed:161": {
+  "up": false,
+  "reason": "asking before landing"
+ },
+ "seed:168": {
+  "up": true,
+  "reason": "immigration officer asking for QR now"
+ },
+ "seed:174": {
+  "up": false,
+  "reason": "filling form, not stated at customs"
+ },
+ "eval:25": {
+  "up": false,
+  "reason": "asking in advance"
+ },
+ "eval:98": {
+  "up": false,
+  "reason": "not stated at arrival now"
+ }
+}

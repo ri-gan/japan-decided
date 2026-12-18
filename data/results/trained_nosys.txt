@@ -1,0 +1,9 @@
+trained_nosys: model=models/japan_decided_merged system=off rows=151
+JSON valid            90%   (target 99%)
+item_id accuracy      84%   (target 85%)
+category accuracy     85%   (target 92%)
+emergency recall      8/10   (target all)
+low -> emergency      0/61   (target <=5%)
+2026-rule item acc    30/30   (target 90%)
+say with digits       0/136   (target 0)
+latency median / p90  3.68s / 4.05s   (target 2.5s)

@@ -1,0 +1,63 @@
+{
+  "arrival": {
+    "vjw": "Immigration/customs procedures, Visit Japan Web QR code",
+    "connectivity": "No internet, SIM / eSIM / Wi-Fi",
+    "airport_access": "Getting from the airport into the city",
+    "cash_atm": "No cash, ATM that accepts foreign cards"
+  },
+  "transport": {
+    "route": "How to get somewhere, transfers",
+    "ic_card": "Buying / charging a transit IC card (Suica etc.)",
+    "last_train": "Last train, moving late at night",
+    "taxi": "Want to call / catch a taxi",
+    "lost_on_train": "Left something on a train"
+  },
+  "food": {
+    "food_search": "Want to eat X nearby",
+    "ticket_machine": "How to use a meal ticket machine",
+    "allergy": "Need to communicate a food allergy",
+    "diet": "Vegetarian, vegan, halal",
+    "restaurant_manners": "Tipping, ordering, paying etiquette"
+  },
+  "shop_money": {
+    "taxfree_refund": "Tax-free shopping / being charged tax in a store (refund system since Nov 2026)",
+    "card_declined": "Card not working / declined",
+    "coin_locker": "Want to store luggage",
+    "luggage_delivery": "Send luggage to hotel / airport"
+  },
+  "manners": {
+    "trash": "Want to throw something away, can't find a bin",
+    "trash_sorting": "Don't know how to sort garbage",
+    "toilet": "Toilet, diaper changing",
+    "onsen": "Onsen bathing rules, tattoos",
+    "smoking": "Where to smoke",
+    "etiquette": "Shrine/temple/train manners"
+  },
+  "health_trouble": {
+    "hotline": "Want to talk to someone (24h visitor hotline)",
+    "medical_find": "Want to find a hospital/clinic (not life-threatening)",
+    "pharmacy": "Explain symptoms at a pharmacy",
+    "lost_item": "Lost something / lost and found (not on train)",
+    "theft": "Something was stolen",
+    "embassy": "Lost passport"
+  },
+  "disaster": {
+    "safety_tips": "Earthquake, alerts, evacuation info",
+    "typhoon": "Typhoon/heavy rain stopped transport",
+    "heat": "Feeling unwell from heat (not life-threatening)"
+  },
+  "departure": {
+    "taxfree_airport": "Tax-free procedure at the airport when leaving",
+    "airport_time": "When to arrive at the airport",
+    "departure_tax": "What is the departure tax / why ticket is more expensive",
+    "leftover_cash": "Leftover yen"
+  },
+  "emergency": {
+    "call_119": "Unconscious, not breathing, heavy bleeding, fire, trapped, severe allergic reaction",
+    "call_110": "Ongoing violence, being followed, threats"
+  },
+  "none": {
+    "fallback": "A real need that matches no catalog item -> JNTO hotline card",
+    "none": "Not a request for help (metaphor, chit-chat, praise)"
+  }
+}

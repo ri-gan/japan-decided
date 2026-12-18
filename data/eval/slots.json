@@ -1,0 +1,757 @@
+[
+{
+"slot": 1,
+"item_id": "trash",
+"style": "conditional"
+},
+{
+"slot": 2,
+"item_id": "ticket_machine",
+"style": "conditional"
+},
+{
+"slot": 3,
+"item_id": "theft",
+"style": "tricky"
+},
+{
+"slot": 4,
+"item_id": "theft",
+"style": "tricky"
+},
+{
+"slot": 5,
+"item_id": "airport_access",
+"style": "plain"
+},
+{
+"slot": 6,
+"item_id": "coin_locker",
+"style": "broken"
+},
+{
+"slot": 7,
+"item_id": "taxfree_refund",
+"style": "broken"
+},
+{
+"slot": 8,
+"item_id": "safety_tips",
+"style": "indirect"
+},
+{
+"slot": 9,
+"item_id": "ic_card",
+"style": "plain"
+},
+{
+"slot": 10,
+"item_id": "card_declined",
+"style": "broken"
+},
+{
+"slot": 11,
+"item_id": "taxfree_refund",
+"style": "indirect"
+},
+{
+"slot": 12,
+"item_id": "airport_access",
+"style": "conditional"
+},
+{
+"slot": 13,
+"item_id": "typhoon",
+"style": "tricky"
+},
+{
+"slot": 14,
+"item_id": "coin_locker",
+"style": "conditional"
+},
+{
+"slot": 15,
+"item_id": "diet",
+"style": "multi"
+},
+{
+"slot": 16,
+"item_id": "trash",
+"style": "plain"
+},
+{
+"slot": 17,
+"item_id": "restaurant_manners",
+"style": "broken"
+},
+{
+"slot": 18,
+"item_id": "lost_on_train",
+"style": "tricky"
+},
+{
+"slot": 19,
+"item_id": "typhoon",
+"style": "indirect"
+},
+{
+"slot": 20,
+"item_id": "call_119",
+"style": "conditional"
+},
+{
+"slot": 21,
+"item_id": "card_declined",
+"style": "multi"
+},
+{
+"slot": 22,
+"item_id": "etiquette",
+"style": "plain"
+},
+{
+"slot": 23,
+"item_id": "toilet",
+"style": "indirect"
+},
+{
+"slot": 24,
+"item_id": "food_search",
+"style": "broken"
+},
+{
+"slot": 25,
+"item_id": "vjw",
+"style": "plain"
+},
+{
+"slot": 26,
+"item_id": "lost_on_train",
+"style": "conditional"
+},
+{
+"slot": 27,
+"item_id": "heat",
+"style": "multi"
+},
+{
+"slot": 28,
+"item_id": "taxfree_refund",
+"style": "broken"
+},
+{
+"slot": 29,
+"item_id": "heat",
+"style": "plain"
+},
+{
+"slot": 30,
+"item_id": "taxfree_refund",
+"style": "plain"
+},
+{
+"slot": 31,
+"item_id": "taxfree_refund",
+"style": "indirect"
+},
+{
+"slot": 32,
+"item_id": "taxfree_refund",
+"style": "plain"
+},
+{
+"slot": 33,
+"item_id": "card_declined",
+"style": "indirect"
+},
+{
+"slot": 34,
+"item_id": "ticket_machine",
+"style": "conditional"
+},
+{
+"slot": 35,
+"item_id": "taxfree_refund",
+"style": "tricky"
+},
+{
+"slot": 36,
+"item_id": "taxfree_refund",
+"style": "indirect"
+},
+{
+"slot": 37,
+"item_id": "airport_time",
+"style": "indirect"
+},
+{
+"slot": 38,
+"item_id": "taxfree_refund",
+"style": "indirect"
+},
+{
+"slot": 39,
+"item_id": "taxfree_airport",
+"style": "broken"
+},
+{
+"slot": 40,
+"item_id": "airport_time",
+"style": "plain"
+},
+{
+"slot": 41,
+"item_id": "none",
+"style": "broken"
+},
+{
+"slot": 42,
+"item_id": "taxfree_airport",
+"style": "broken"
+},
+{
+"slot": 43,
+"item_id": "call_110",
+"style": "broken"
+},
+{
+"slot": 44,
+"item_id": "taxi",
+"style": "conditional"
+},
+{
+"slot": 45,
+"item_id": "diet",
+"style": "indirect"
+},
+{
+"slot": 46,
+"item_id": "taxfree_airport",
+"style": "conditional"
+},
+{
+"slot": 47,
+"item_id": "call_119",
+"style": "plain"
+},
+{
+"slot": 48,
+"item_id": "taxfree_refund",
+"style": "multi"
+},
+{
+"slot": 49,
+"item_id": "leftover_cash",
+"style": "conditional"
+},
+{
+"slot": 50,
+"item_id": "taxfree_refund",
+"style": "plain"
+},
+{
+"slot": 51,
+"item_id": "taxfree_refund",
+"style": "multi"
+},
+{
+"slot": 52,
+"item_id": "hotline",
+"style": "plain"
+},
+{
+"slot": 53,
+"item_id": "allergy",
+"style": "broken"
+},
+{
+"slot": 54,
+"item_id": "diet",
+"style": "plain"
+},
+{
+"slot": 55,
+"item_id": "trash_sorting",
+"style": "plain"
+},
+{
+"slot": 56,
+"item_id": "taxfree_refund",
+"style": "plain"
+},
+{
+"slot": 57,
+"item_id": "trash_sorting",
+"style": "plain"
+},
+{
+"slot": 58,
+"item_id": "route",
+"style": "plain"
+},
+{
+"slot": 59,
+"item_id": "cash_atm",
+"style": "indirect"
+},
+{
+"slot": 60,
+"item_id": "heat",
+"style": "conditional"
+},
+{
+"slot": 61,
+"item_id": "pharmacy",
+"style": "broken"
+},
+{
+"slot": 62,
+"item_id": "taxfree_airport",
+"style": "indirect"
+},
+{
+"slot": 63,
+"item_id": "diet",
+"style": "multi"
+},
+{
+"slot": 64,
+"item_id": "luggage_delivery",
+"style": "plain"
+},
+{
+"slot": 65,
+"item_id": "onsen",
+"style": "broken"
+},
+{
+"slot": 66,
+"item_id": "onsen",
+"style": "broken"
+},
+{
+"slot": 67,
+"item_id": "typhoon",
+"style": "multi"
+},
+{
+"slot": 68,
+"item_id": "etiquette",
+"style": "indirect"
+},
+{
+"slot": 69,
+"item_id": "restaurant_manners",
+"style": "plain"
+},
+{
+"slot": 70,
+"item_id": "taxfree_airport",
+"style": "broken"
+},
+{
+"slot": 71,
+"item_id": "airport_time",
+"style": "plain"
+},
+{
+"slot": 72,
+"item_id": "trash",
+"style": "conditional"
+},
+{
+"slot": 73,
+"item_id": "taxfree_airport",
+"style": "broken"
+},
+{
+"slot": 74,
+"item_id": "call_119",
+"style": "conditional"
+},
+{
+"slot": 75,
+"item_id": "embassy",
+"style": "conditional"
+},
+{
+"slot": 76,
+"item_id": "coin_locker",
+"style": "multi"
+},
+{
+"slot": 77,
+"item_id": "allergy",
+"style": "broken"
+},
+{
+"slot": 78,
+"item_id": "ticket_machine",
+"style": "broken"
+},
+{
+"slot": 79,
+"item_id": "safety_tips",
+"style": "multi"
+},
+{
+"slot": 80,
+"item_id": "ticket_machine",
+"style": "indirect"
+},
+{
+"slot": 81,
+"item_id": "leftover_cash",
+"style": "broken"
+},
+{
+"slot": 82,
+"item_id": "fallback",
+"style": "indirect"
+},
+{
+"slot": 83,
+"item_id": "onsen",
+"style": "tricky"
+},
+{
+"slot": 84,
+"item_id": "taxi",
+"style": "plain"
+},
+{
+"slot": 85,
+"item_id": "connectivity",
+"style": "plain"
+},
+{
+"slot": 86,
+"item_id": "connectivity",
+"style": "plain"
+},
+{
+"slot": 87,
+"item_id": "toilet",
+"style": "broken"
+},
+{
+"slot": 88,
+"item_id": "taxfree_airport",
+"style": "indirect"
+},
+{
+"slot": 89,
+"item_id": "trash_sorting",
+"style": "plain"
+},
+{
+"slot": 90,
+"item_id": "taxfree_airport",
+"style": "plain"
+},
+{
+"slot": 91,
+"item_id": "last_train",
+"style": "indirect"
+},
+{
+"slot": 92,
+"item_id": "allergy",
+"style": "multi"
+},
+{
+"slot": 93,
+"item_id": "smoking",
+"style": "plain"
+},
+{
+"slot": 94,
+"item_id": "ic_card",
+"style": "broken"
+},
+{
+"slot": 95,
+"item_id": "toilet",
+"style": "plain"
+},
+{
+"slot": 96,
+"item_id": "luggage_delivery",
+"style": "plain"
+},
+{
+"slot": 97,
+"item_id": "medical_find",
+"style": "plain"
+},
+{
+"slot": 98,
+"item_id": "vjw",
+"style": "plain"
+},
+{
+"slot": 99,
+"item_id": "airport_time",
+"style": "tricky"
+},
+{
+"slot": 100,
+"item_id": "restaurant_manners",
+"style": "broken"
+},
+{
+"slot": 101,
+"item_id": "hotline",
+"style": "plain"
+},
+{
+"slot": 102,
+"item_id": "heat",
+"style": "broken"
+},
+{
+"slot": 103,
+"item_id": "call_110",
+"style": "plain"
+},
+{
+"slot": 104,
+"item_id": "lost_on_train",
+"style": "indirect"
+},
+{
+"slot": 105,
+"item_id": "smoking",
+"style": "multi"
+},
+{
+"slot": 106,
+"item_id": "ic_card",
+"style": "indirect"
+},
+{
+"slot": 107,
+"item_id": "toilet",
+"style": "indirect"
+},
+{
+"slot": 108,
+"item_id": "none",
+"style": "broken"
+},
+{
+"slot": 109,
+"item_id": "call_119",
+"style": "indirect"
+},
+{
+"slot": 110,
+"item_id": "food_search",
+"style": "conditional"
+},
+{
+"slot": 111,
+"item_id": "medical_find",
+"style": "broken"
+},
+{
+"slot": 112,
+"item_id": "departure_tax",
+"style": "broken"
+},
+{
+"slot": 113,
+"item_id": "call_110",
+"style": "multi"
+},
+{
+"slot": 114,
+"item_id": "smoking",
+"style": "tricky"
+},
+{
+"slot": 115,
+"item_id": "taxfree_refund",
+"style": "broken"
+},
+{
+"slot": 116,
+"item_id": "hotline",
+"style": "multi"
+},
+{
+"slot": 117,
+"item_id": "leftover_cash",
+"style": "indirect"
+},
+{
+"slot": 118,
+"item_id": "call_119",
+"style": "indirect"
+},
+{
+"slot": 119,
+"item_id": "taxfree_refund",
+"style": "indirect"
+},
+{
+"slot": 120,
+"item_id": "luggage_delivery",
+"style": "plain"
+},
+{
+"slot": 121,
+"item_id": "taxfree_airport",
+"style": "conditional"
+},
+{
+"slot": 122,
+"item_id": "coin_locker",
+"style": "conditional"
+},
+{
+"slot": 123,
+"item_id": "food_search",
+"style": "plain"
+},
+{
+"slot": 124,
+"item_id": "fallback",
+"style": "indirect"
+},
+{
+"slot": 125,
+"item_id": "trash",
+"style": "indirect"
+},
+{
+"slot": 126,
+"item_id": "safety_tips",
+"style": "conditional"
+},
+{
+"slot": 127,
+"item_id": "lost_item",
+"style": "plain"
+},
+{
+"slot": 128,
+"item_id": "lost_item",
+"style": "plain"
+},
+{
+"slot": 129,
+"item_id": "last_train",
+"style": "conditional"
+},
+{
+"slot": 130,
+"item_id": "food_search",
+"style": "indirect"
+},
+{
+"slot": 131,
+"item_id": "call_119",
+"style": "broken"
+},
+{
+"slot": 132,
+"item_id": "taxi",
+"style": "plain"
+},
+{
+"slot": 133,
+"item_id": "taxfree_refund",
+"style": "indirect"
+},
+{
+"slot": 134,
+"item_id": "cash_atm",
+"style": "plain"
+},
+{
+"slot": 135,
+"item_id": "trash_sorting",
+"style": "conditional"
+},
+{
+"slot": 136,
+"item_id": "typhoon",
+"style": "broken"
+},
+{
+"slot": 137,
+"item_id": "pharmacy",
+"style": "broken"
+},
+{
+"slot": 138,
+"item_id": "route",
+"style": "multi"
+},
+{
+"slot": 139,
+"item_id": "safety_tips",
+"style": "broken"
+},
+{
+"slot": 140,
+"item_id": "route",
+"style": "broken"
+},
+{
+"slot": 141,
+"item_id": "embassy",
+"style": "plain"
+},
+{
+"slot": 142,
+"item_id": "departure_tax",
+"style": "multi"
+},
+{
+"slot": 143,
+"item_id": "taxfree_refund",
+"style": "indirect"
+},
+{
+"slot": 144,
+"item_id": "etiquette",
+"style": "plain"
+},
+{
+"slot": 145,
+"item_id": "onsen",
+"style": "plain"
+},
+{
+"slot": 146,
+"item_id": "allergy",
+"style": "broken"
+},
+{
+"slot": 147,
+"item_id": "departure_tax",
+"style": "broken"
+},
+{
+"slot": 148,
+"item_id": "last_train",
+"style": "tricky"
+},
+{
+"slot": 149,
+"item_id": "card_declined",
+"style": "multi"
+},
+{
+"slot": 150,
+"item_id": "luggage_delivery",
+"style": "plain"
+},
+{
+"slot": 151,
+"item_id": "taxfree_refund",
+"style": "indirect"
+}
+]

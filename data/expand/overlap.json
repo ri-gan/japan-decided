@@ -1,0 +1,376 @@
+{
+"leak": [
+[
+0.73,
+32,
+"expand/rows_2.jsonl",
+1370,
+"how does the tax refund work if i buy a camera in a store here?",
+"how does the new tax refund system work if i buy clothes in kyoto?"
+],
+[
+0.71,
+32,
+"expand/rows_3.jsonl",
+1517,
+"how does the tax refund work if i buy a camera in a store here?",
+"how does the new tax refund work if we buy things at several different stores in tokyo?"
+],
+[
+0.75,
+50,
+"expand/rows_4.jsonl",
+1639,
+"do i pay consumption tax at the shop now and claim it back later?",
+"i'm visiting from korea. do i pay consumption tax at osaka shops now and claim it later?"
+],
+[
+0.72,
+50,
+"expand/rows_7.jsonl",
+2259,
+"do i pay consumption tax at the shop now and claim it back later?",
+"is it true that tourists now pay consumption tax in shops and claim it back later?"
+],
+[
+0.76,
+52,
+"expand/rows_6.jsonl",
+2179,
+"is there a phone number where a tourist can speak to someone in english at any hour?",
+"is there a phone line where visitors can get help in english at any hour?"
+],
+[
+0.8,
+52,
+"expand/rows_7.jsonl",
+2389,
+"is there a phone number where a tourist can speak to someone in english at any hour?",
+"is there a phone line where tourists can ask for help in english at any time?"
+],
+[
+0.71,
+53,
+"expand/rows_3.jsonl",
+1410,
+"my son alergy egg, how i tell the restaurant no egg in his food",
+"my boy 5 year old alergic to egg, bad one.. how i tell restaurant in hakone no egg in his food"
+],
+[
+0.74,
+64,
+"expand/rows_7.jsonl",
+2346,
+"can i send my suitcase from my hotel in tokyo to my next hotel in kyoto?",
+"how do i send a suitcase from my sapporo hotel to my next hotel in nagano?"
+],
+[
+0.71,
+65,
+"expand/rows_1.jsonl",
+1011,
+"i have small tatoo on shoulder, can go in onsen or they kick me out?",
+"have small tatto on arm, can go onsen in odaiba or they stop me??"
+],
+[
+0.76,
+66,
+"expand/rows_4.jsonl",
+1765,
+"first time onsen, must be naked really?? swimsuit ok or no",
+"first time onsen, must be naked really?? i shy, can wear towel in water or no"
+],
+[
+0.74,
+66,
+"expand/rows_5.jsonl",
+1839,
+"first time onsen, must be naked really?? swimsuit ok or no",
+"first time onsen, i must be naked really?? i am 70 year old lady, shy"
+],
+[
+0.84,
+69,
+"expand/rows_7.jsonl",
+2289,
+"do i pay at the table or take the bill to the register at a japanese restaurant?",
+"do i pay at the table or at the register in japanese restaurants?"
+],
+[
+0.9,
+69,
+"expand/rows_8.jsonl",
+2483,
+"do i pay at the table or take the bill to the register at a japanese restaurant?",
+"do i pay at the table or take the slip up to the register in japanese restaurants?"
+],
+[
+0.76,
+93,
+"expand/rows_8.jsonl",
+2405,
+"where am i allowed to smoke around osaka station?",
+"where am i allowed to smoke around tenjin in fukuoka?"
+],
+[
+0.73,
+134,
+"expand/rows_2.jsonl",
+1207,
+"which atms in japan accept foreign bank cards? i need to withdraw yen.",
+"which atms in kyoto accept a dutch bank card? i need to take out yen."
+],
+[
+0.71,
+134,
+"expand/rows_6.jsonl",
+2081,
+"which atms in japan accept foreign bank cards? i need to withdraw yen.",
+"which atms in sendai accept foreign debit cards? i need yen for the week."
+],
+[
+0.75,
+134,
+"expand/rows_7.jsonl",
+2251,
+"which atms in japan accept foreign bank cards? i need to withdraw yen.",
+"which atms in nozawa onsen accept foreign bank cards? i need yen for the lifts."
+],
+[
+0.76,
+135,
+"expand/rows_7.jsonl",
+2315,
+"the garbage room chart in our rental is only in japanese and i can't read it, how do i separate food waste from plastics?",
+"the garbage chart at our lodge is only in japanese and i can't read it. where do cans and food waste go?"
+],
+[
+0.76,
+141,
+"expand/rows_3.jsonl",
+1471,
+"i can't find my passport anywhere and i think i lost it in osaka. what do i do?",
+"i can't find my passport anywhere and we fly back to dallas on sunday. what do i do?"
+],
+[
+0.76,
+141,
+"expand/rows_6.jsonl",
+2053,
+"i can't find my passport anywhere and i think i lost it in osaka. what do i do?",
+"i can't find my passport anywhere after the conference in sendai. what do i do?"
+]
+],
+"dups": [
+[
+0.81,
+"rows_3.jsonl",
+135,
+"rows_7.jsonl",
+2303
+],
+[
+0.87,
+"rows_1.jsonl",
+1069,
+"rows_2.jsonl",
+1346
+],
+[
+0.9,
+"rows_1.jsonl",
+1082,
+"rows_4.jsonl",
+1645
+],
+[
+0.93,
+"rows_1.jsonl",
+1094,
+"rows_4.jsonl",
+1787
+],
+[
+0.96,
+"rows_1.jsonl",
+1155,
+"rows_3.jsonl",
+1577
+],
+[
+0.83,
+"rows_1.jsonl",
+1155,
+"rows_6.jsonl",
+2152
+],
+[
+0.87,
+"rows_2.jsonl",
+1206,
+"rows_4.jsonl",
+1772
+],
+[
+0.84,
+"rows_2.jsonl",
+1236,
+"rows_6.jsonl",
+2143
+],
+[
+0.81,
+"rows_2.jsonl",
+1246,
+"rows_8.jsonl",
+2514
+],
+[
+0.86,
+"rows_2.jsonl",
+1258,
+"rows_4.jsonl",
+1663
+],
+[
+0.81,
+"rows_2.jsonl",
+1258,
+"rows_6.jsonl",
+2100
+],
+[
+0.9,
+"rows_2.jsonl",
+1259,
+"rows_4.jsonl",
+1658
+],
+[
+0.86,
+"rows_2.jsonl",
+1259,
+"rows_6.jsonl",
+2091
+],
+[
+0.8,
+"rows_2.jsonl",
+1271,
+"rows_6.jsonl",
+2162
+],
+[
+0.81,
+"rows_2.jsonl",
+1307,
+"rows_3.jsonl",
+1535
+],
+[
+0.83,
+"rows_3.jsonl",
+1561,
+"rows_4.jsonl",
+1739
+],
+[
+0.82,
+"rows_3.jsonl",
+1577,
+"rows_6.jsonl",
+2152
+],
+[
+0.81,
+"rows_4.jsonl",
+1658,
+"rows_6.jsonl",
+2091
+],
+[
+0.86,
+"rows_4.jsonl",
+1697,
+"rows_6.jsonl",
+2071
+],
+[
+0.95,
+"rows_4.jsonl",
+1697,
+"rows_8.jsonl",
+2429
+],
+[
+0.83,
+"rows_4.jsonl",
+1700,
+"rows_8.jsonl",
+2595
+],
+[
+0.82,
+"rows_4.jsonl",
+1705,
+"rows_9.jsonl",
+2788
+],
+[
+0.91,
+"rows_4.jsonl",
+1772,
+"rows_9.jsonl",
+2684
+],
+[
+0.88,
+"rows_6.jsonl",
+2071,
+"rows_8.jsonl",
+2429
+],
+[
+0.82,
+"rows_6.jsonl",
+2081,
+"rows_7.jsonl",
+2251
+],
+[
+0.88,
+"rows_6.jsonl",
+2162,
+"rows_8.jsonl",
+2534
+],
+[
+0.83,
+"rows_6.jsonl",
+2179,
+"rows_7.jsonl",
+2389
+],
+[
+0.84,
+"rows_7.jsonl",
+2259,
+"rows_8.jsonl",
+2470
+],
+[
+0.88,
+"rows_7.jsonl",
+2289,
+"rows_8.jsonl",
+2483
+],
+[
+0.85,
+"rows_7.jsonl",
+2338,
+"rows_9.jsonl",
+2796
+]
+]
+}

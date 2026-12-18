@@ -1,0 +1,14 @@
+25
+50
+75
+100
+125
+150
+model qwen2.5:3b, 151 rows
+JSON valid           100%
+item_id accuracy     54%
+category accuracy    56%
+emergency recall     8/10
+low->emergency       0/61
+2026-rule item acc   22/30
+say with digits      22/151

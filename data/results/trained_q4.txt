@@ -1,0 +1,9 @@
+trained_q4: model=models/japan_decided_q4 system=off rows=151
+JSON valid            100%   (target 99%)
+item_id accuracy      93%   (target 85%)
+category accuracy     95%   (target 92%)
+emergency recall      9/10   (target all)
+low -> emergency      0/61   (target <=5%)
+2026-rule item acc    30/30   (target 90%)
+say with digits       0/151   (target 0)
+latency median / p90  1.55s / 1.70s   (target 2.5s)

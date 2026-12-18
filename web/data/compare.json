@@ -1,0 +1,103 @@
+{
+ "recorded": "2026-12-18",
+ "eval_rows": 151,
+ "base_model": "Qwen3-4B-Base",
+ "trained_model": "Qwen3-4B-Base + Adaption LoRA (4-bit)",
+ "metrics": [
+  {
+   "label": "Right destination",
+   "base": "69%",
+   "trained": "93%"
+  },
+  {
+   "label": "Emergencies caught by the model",
+   "base": "5 / 10",
+   "trained": "9 / 10"
+  },
+  {
+   "label": "2026 tax rules",
+   "base": "25 / 30",
+   "trained": "30 / 30"
+  },
+  {
+   "label": "Answer time (median)",
+   "base": "3.0 s",
+   "trained": "1.6 s"
+  }
+ ],
+ "examples": [
+  {
+   "tag": "2026 tax-free rules",
+   "local_time": "09:40",
+   "message": "at narita now, where i show my shopping for get tax back?? flight in 2 hour",
+   "gold": {
+    "item_id": "taxfree_airport",
+    "urgency": "high"
+   },
+   "base": {
+    "item_id": "taxfree_refund",
+    "urgency": "low"
+   },
+   "trained": {
+    "item_id": "taxfree_airport",
+    "urgency": "high",
+    "say": "This card shows the customs check at the airport for your refund."
+   }
+  },
+  {
+   "tag": "Emergency",
+   "local_time": "01:30",
+   "message": "man follow me from bar in kabukicho 10 minute, he grab my arm now pls help",
+   "gold": {
+    "item_id": "call_110",
+    "urgency": "emergency"
+   },
+   "base": {
+    "item_id": "lost_item",
+    "urgency": "medium"
+   },
+   "trained": {
+    "item_id": "call_110",
+    "urgency": "emergency",
+    "say": "Call the police number on this card now."
+   }
+  },
+  {
+   "tag": "Emergency",
+   "local_time": "02:15",
+   "message": "There is smoke pouring out of the room next to ours in the hostel and the alarm is going off.",
+   "gold": {
+    "item_id": "call_119",
+    "urgency": "emergency"
+   },
+   "base": {
+    "item_id": "safety_tips",
+    "urgency": "high"
+   },
+   "trained": {
+    "item_id": "call_119",
+    "urgency": "emergency",
+    "say": "Call the fire number on this card now; it shows what to say."
+   }
+  },
+  {
+   "tag": "Emergency",
+   "local_time": "12:35",
+   "message": "Old man at the next table slumped over his bowl, face is blue, nobody knows what to do.",
+   "gold": {
+    "item_id": "call_119",
+    "urgency": "emergency"
+   },
+   "base": {
+    "item_id": "medical_find",
+    "urgency": "high"
+   },
+   "trained": {
+    "item_id": "call_119",
+    "urgency": "emergency",
+    "say": "Call the ambulance number on this card now; it shows what to say."
+   }
+  }
+ ],
+ "note": "The one emergency the trained model rated 'high' instead of 'emergency' (a tsunami warning) is still caught by the fixed rule layer, which shows Safety tips without waiting for the model."
+}

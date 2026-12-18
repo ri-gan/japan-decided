@@ -1,0 +1,4 @@
+slot	style	message	ours_id	gemini_id	ours_urg	gemini_urg	kind
+46	conditional	Leaving from Narita this afternoon with a tired five year old, how long does the tax refund customs stop take?	taxfree_airport	taxfree_airport	medium	high	URG
+88	indirect	Heading to Narita in an hour with a suitcase of things I paid tax on and want that money back.	taxfree_airport	taxfree_airport	medium	high	URG
+104	indirect	Got back to the hotel and realized my camera is still riding the Keihan line on the overhead rack.	lost_on_train	lost_on_train	medium	high	URG

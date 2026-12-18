@@ -1,0 +1,40 @@
+slot	style	message	ours_id	gemini_id	ours_urg	gemini_urg	kind
+6	plain	How do I add money to my Suica card at the station?	ic_card	ic_card	low	medium	URG
+12	indirect	it's pouring, grandma can't walk any further and the hotel is still two km away	taxi	taxi	medium	high	URG
+14	conditional	My six year old is red-faced and floppy from the heat at Osaka castle, and I feel woozy too.	heat	call_119	high	emergency	ID+URG
+15	multi	At Haneda now, flying out in three hours. Where do I do the tax refund thing? Also have yen left over.	taxfree_airport	taxfree_airport	high	medium	URG
+27	conditional	There's a button machine at the ramen shop door, all in Japanese, and I can't read a single word.	ticket_machine	ticket_machine	low	medium	URG
+35	broken	how pay here?? no bill come to table, i wave but nobody, go to front?	restaurant_manners	restaurant_manners	low	medium	URG
+55	multi	Left my backpack on the Yamanote line ten minutes ago! Also where do I catch the airport bus later?	lost_on_train	lost_on_train	medium	high	URG
+58	plain	I have a severe shellfish allergy. How can I tell the restaurant staff before ordering?	allergy	allergy	medium	high	URG
+59	broken	halal food where?? i am muslim, cannot eat pork and alcohol, osaka namba now	diet	diet	low	medium	URG
+60	broken	want eat okonomiyaki near hiroshima station, wich place good?? very hungry	food_search	food_search	low	medium	URG
+61	broken	soba shop hav vending box at door, i put coin but which button is what??	ticket_machine	ticket_machine	low	medium	URG
+63	broken	wher can smoke in shibuya?? no ashtray anywhere on street, police angry?	smoking	smoking	low	medium	URG
+68	plain	How do I use the ticket machine at this gyudon restaurant? Do I pay before I sit down?	ticket_machine	ticket_machine	low	medium	URG
+70	plain	The curry place has a machine with pictures and buttons instead of a waiter. What do I do with it?	ticket_machine	ticket_machine	low	medium	URG
+73	broken	i forget my camera bag on shinkansen from kyoto, already got off at nagoya!! how get back	lost_on_train	lost_on_train	medium	high	URG
+85	conditional	It's almost three in the morning and I'm panicking alone in my hostel. Is there anyone I can talk to right now?	hotline	hotline	medium	high	URG
+95	broken	want buy suica but machine say no card sell?? where get one, or pasmo same?	ic_card	ic_card	low	medium	URG
+129	conditional	It's two in the morning in Fukuoka and I'm starving. Is any ramen place still open around Nakasu?	food_search	food_search	low	medium	URG
+131	plain	I'm leaving Japan from Narita on Friday. What do I have to show customs to get my tax refund?	taxfree_airport	taxfree_airport	medium	low	URG
+135	plain	What time is the last train from Umeda to Kyoto tonight? I'm still at dinner.	last_train	last_train	medium	high	URG
+143	broken	i think my wallet stay on seat of hankyu train to arashiyama, who i call??	lost_on_train	lost_on_train	medium	high	URG
+146	conditional	I need to change my baby's diaper and can't find a changing table anywhere in this Kobe shopping street.	toilet	toilet	medium	high	URG
+152	broken	udon shop no waiter only machine with many photo, i press and nothing come out, need money first?	ticket_machine	ticket_machine	low	medium	URG
+160	broken	tooth pain very strong since last night cant sleep, need dentist in osaka who take tourist	medical_find	medical_find	medium	high	URG
+161	plain	Do I need to fill in Visit Japan Web before I land, or can I do the forms at the airport?	vjw	vjw	medium	low	URG
+162	conditional	I have a serious soy allergy and speak zero Japanese. How do I make the chef understand?	allergy	allergy	medium	high	URG
+164	plain	Which bus goes from Kanazawa station to the Higashi Chaya district?	route	route	low	medium	URG
+166	indirect	I don't eat any animal products and every menu photo in this Takayama street has beef on it	diet	diet	low	medium	URG
+170	broken	raining hard in nikko and bus finish already, how get taxi to my ryokan?? no app	taxi	taxi	medium	high	URG
+174	plain	I'm filling in the customs declaration on Visit Japan Web and it keeps asking for my hotel address. Is that required?	vjw	vjw	low	medium	URG
+175	indirect	my vape is in my hand and the man outside the Hakata izakaya just pointed at a sign and wagged his finger	smoking	smoking	low	medium	URG
+176	plain	Can I send my ski bag from Niseko to New Chitose airport ahead of my flight?	luggage_delivery	luggage_delivery	medium	low	URG
+180	tricky	They put a tiny dish on the table that I never ordered and it's on the bill. Am I being robbed or is that normal?	restaurant_manners	restaurant_manners	low	medium	URG
+184	indirect	been walking around Dotonbori for an hour and my stomach will not stop growling	food_search	food_search	low	medium	URG
+187	broken	left my shopping bag with gifts on the keihan train rack, just realize at gion station, help	lost_on_train	lost_on_train	medium	high	URG
+190	broken	i have alergy to shrimp and crab, very danger for me, how tell the cook pls	allergy	allergy	medium	high	URG
+192	broken	from nara how go to koyasan?? google show many transfer, i confuse wich ticket	route	route	low	medium	URG
+193	conditional	We have a stroller with a sleeping baby. Any place near Kyoto station for lunch where we can roll it inside?	food_search	food_search	low	medium	URG
+198	broken	where can wash clothes?? need coin laundry near hotel in hakodate, no clean shirt left	fallback	fallback	low	medium	URG
