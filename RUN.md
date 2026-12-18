@@ -5,13 +5,22 @@
 ## 用意するもの
 - Ollama（https://ollama.com/download）
 - Node.js 20 以上（https://nodejs.org）
-- モデルのファイル `japan_decided_q4_k_m.gguf`（2.5GB）。`models` フォルダを作って、その中に置く。
+- 空きディスク 5GB（ダウンロードと結合の間だけ。終わると 2.5GB）
 
-## 1. モデルを Ollama に取り込む（最初の1回だけ）
-```bash
-ollama create japan-decided -f ollama/Modelfile
+## 1. モデルを落として Ollama に取り込む（最初の1回だけ）
+モデル（2.5GB）は GitHub の Releases（v1.0）に 2 つに割って置いてある。次のスクリプトが、ダウンロード・結合・SHA-256 の確認・`ollama create` まで済ませる。
+
+Windows（PowerShell）:
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/get_model.ps1
 ```
-`ollama list` に `japan-decided` が出れば済み。Ollama はアプリを起動していれば、裏で動いている。
+Mac / Linux:
+```bash
+bash scripts/get_model.sh
+```
+リポジトリが非公開のあいだは、GitHub CLI（`gh`）でサインインしている人だけが落とせる。スクリプトは `gh` があればそれを使う。
+
+最後に `ollama list` に `japan-decided` が出れば済み。Ollama はアプリを起動していれば、裏で動いている。
 
 ## 2. アプリ
 初回だけ、設定ファイルを作って依存を入れる。
@@ -49,6 +58,7 @@ node scripts/emergency_check.ts
 1. `scripts/merge_lora.py` で LoRA を統合する（`models/japan_decided_merged`）。
 2. llama.cpp の `convert_hf_to_gguf.py` で `models/japan_decided_f16.gguf` にする。統合したフォルダの `chat_template.jinja` は、答えの前に必ず空の `<think></think>` を付けるように書き換えてある。学習がその形だったためで、これを外すと答えが崩れる。
 3. `ollama create japan-decided --quantize q4_K_M -f ollama/Modelfile.build` で 4bit にする。
+4. Ollama の中の 4bit のファイルを `models/japan_decided_q4_k_m.gguf` に写し、`split -b 1200m` で 2 つに割って Releases に添付する。SHA-256 は `scripts/get_model.*` の値も直す。
 
 ## Mac だけの別の動かし方（MLX）
 ```bash
