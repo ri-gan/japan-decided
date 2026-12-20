@@ -117,6 +117,13 @@ export const Sparkle = (p: P) => (
     <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7z" />
   </Svg>
 );
+// Speech bubble with a question: "Ask".
+export const Ask = (p: P) => (
+  <Svg {...p}>
+    <path d="M4 5.5A2.5 2.5 0 016.5 3h11A2.5 2.5 0 0120 5.5v8a2.5 2.5 0 01-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 014 14.5z" />
+    <path d="M10 8.2a2 2 0 113 1.7c-.6.4-1 .8-1 1.5M12 13.4v.1" />
+  </Svg>
+);
 export const Info = (p: P) => (
   <Svg {...p}>
     <circle cx="12" cy="12" r="9" />

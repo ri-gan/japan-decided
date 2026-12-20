@@ -65,22 +65,27 @@ export default function LeavingPage() {
 
   return (
     <main className="pb-nav mx-auto w-full max-w-md px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
-      <div className="rounded-[28px] bg-gradient-to-br from-indigo-600 to-ai p-5 text-white shadow-lg shadow-ai/20">
-        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15">
-          <Depart size={22} />
-        </span>
-        <h1 className="mt-3 text-[1.9rem] leading-tight font-bold tracking-tight">Leaving Japan</h1>
-        <p className="mt-1 text-[15px] leading-relaxed text-white/85">Tax-free refund rules changed on 1 Nov 2026. Tick each step so nothing is lost at the airport.</p>
-        <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/20" aria-hidden>
-          <div className="h-full rounded-full bg-white transition-all" style={{ width: `${(ticked / total) * 100}%` }} />
-        </div>
-        <p className="tnum mt-1.5 text-xs font-semibold text-white/80">
-          {ticked} / {total} done
+      <header>
+        <p className="flex items-center gap-2 text-[13px] font-bold text-stone-500">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#eaedf2] text-[#3d4b63]">
+            <Depart size={16} />
+          </span>
+          <span lang="ja">出国</span> · Departure
         </p>
-      </div>
+        <h1 className="mt-3 text-[2.1rem] leading-[1.08] font-bold tracking-[-0.02em] text-ink">Leaving Japan</h1>
+        <p className="mt-2 text-[15px] leading-relaxed text-stone-600">Tax-free refund rules changed on 1 Nov 2026. Tick each step so nothing is lost at the airport.</p>
+        <div className="mt-4 flex items-center gap-3">
+          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-stone-200" aria-hidden>
+            <div className="h-full rounded-full bg-ai transition-all" style={{ width: `${(ticked / total) * 100}%` }} />
+          </div>
+          <p className="tnum text-xs font-semibold text-stone-600">
+            {ticked} / {total} done
+          </p>
+        </div>
+      </header>
 
       {/* 90-day tracker */}
-      <section className="mt-6 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-stone-200/70">
+      <section className="mt-6 rounded-[18px] bg-white p-5 ring-1 ring-stone-200">
         <h2 className="text-lg font-bold text-ink">Your tax-free purchases</h2>
         <p className="mt-0.5 text-sm text-stone-600">Customs must see them within 90 days. Saved on this phone only.</p>
         {purchases.length ? (
@@ -88,7 +93,7 @@ export default function LeavingPage() {
             {purchases.map((p) => {
               const end = deadline(p.date);
               const left = Math.ceil((end.getTime() - now) / DAY);
-              const cls = left < 0 ? "bg-stone-200 text-stone-600" : left <= 7 ? "bg-shu text-white" : left <= 30 ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800";
+              const cls = left < 0 ? "bg-stone-200 text-stone-600" : left <= 7 ? "bg-shu text-white" : left <= 30 ? "bg-amber-100 text-amber-800" : "bg-stone-100 text-ink";
               return (
                 <li key={p.id} className="flex items-center gap-3 rounded-2xl bg-stone-50 px-3.5 py-3">
                   <span className={`tnum flex h-12 w-14 shrink-0 flex-col items-center justify-center rounded-xl text-center leading-none font-bold ${cls}`}>
@@ -146,13 +151,13 @@ export default function LeavingPage() {
                     role="checkbox"
                     aria-checked={on}
                     onClick={() => toggleDone(s.id)}
-                    className={`flex w-full gap-3 rounded-2xl p-4 text-left ring-1 transition ${on ? "bg-emerald-50 ring-emerald-200" : "bg-white ring-stone-200/70"}`}
+                    className={`flex w-full gap-3 rounded-2xl p-4 text-left ring-1 transition ${on ? "bg-stone-50 ring-stone-200" : "bg-white ring-stone-200"}`}
                   >
-                    <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${on ? "bg-emerald-600 text-white" : "ring-2 ring-stone-300"}`}>
+                    <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${on ? "bg-ink text-white" : "ring-2 ring-stone-300"}`}>
                       {on ? <Check size={14} /> : null}
                     </span>
                     <span>
-                      <span className={`block font-semibold ${on ? "text-emerald-900" : "text-ink"}`}>{s.title}</span>
+                      <span className={`block font-semibold ${on ? "text-stone-500" : "text-ink"}`}>{s.title}</span>
                       <span className="mt-0.5 block text-sm leading-relaxed text-stone-600">{s.body}</span>
                     </span>
                   </button>

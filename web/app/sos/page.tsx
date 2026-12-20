@@ -30,7 +30,12 @@ export default function SosPage() {
       <Link href="/" className="flex items-center gap-1 text-sm font-medium text-stone-500">
         <ArrowLeft size={16} /> Back
       </Link>
-      <h1 className="mt-4 text-3xl font-semibold tracking-tight text-ink">{T.emergency}</h1>
+      {lang === "en" ? (
+        <p lang="ja" className="mt-4 text-[13px] font-bold tracking-[0.12em] text-shu">
+          緊急
+        </p>
+      ) : <div className="mt-4" />}
+      <h1 className="mt-1 text-[2.1rem] leading-[1.08] font-bold tracking-[-0.02em] text-ink">{T.emergency}</h1>
       <p className="mt-1 text-stone-600">{T.emergencySub}</p>
 
       <div className="mt-5 flex flex-col gap-3">
@@ -55,24 +60,25 @@ export default function SosPage() {
 
       <section className="mt-8">
         <h2 className="text-xs font-bold tracking-wider text-stone-500 uppercase">{T.showNearby}</h2>
-        <ul className="mt-3 flex flex-col gap-2">
+        <ul className="mt-3 divide-y divide-amber-200/70 overflow-hidden rounded-[18px] bg-kin ring-1 ring-amber-200/70">
           {SOS_PHRASES.map((p, i) => (
-            <li key={p.ja} className="rounded-2xl bg-kin p-4">
-              <p lang="ja" className="text-xl leading-snug font-semibold text-ink">
-                {p.ja}
-              </p>
-              <p className="mt-1 text-sm text-stone-600">{meaning(i)}</p>
-              <div className="mt-3 flex gap-2">
-                <button type="button" onClick={() => setShow(i)} className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-ink py-2 text-sm font-semibold text-white">
-                  <Expand size={16} /> {T.fullScreen}
-                </button>
-                <button type="button" onClick={() => play(p.ja)} className="flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-sm font-semibold ring-1 ring-amber-200">
-                  <Speaker size={16} /> {T.play}
-                </button>
-              </div>
+            <li key={p.ja} className="flex items-center gap-2 py-1 pr-2">
+              <button type="button" onClick={() => setShow(i)} className="min-w-0 flex-1 px-4 py-2.5 text-left active:bg-amber-100/60" aria-label={`Show full screen: ${meaning(i)}`}>
+                <span lang="ja" className="block text-[1.15rem] leading-snug font-bold text-ink">
+                  {p.ja}
+                </span>
+                <span className="mt-0.5 block text-[13px] text-stone-600">{meaning(i)}</span>
+              </button>
+              <button type="button" onClick={() => play(p.ja)} aria-label={`${T.play}: ${meaning(i)}`} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-ink ring-1 ring-amber-200 active:bg-amber-50">
+                <Speaker size={17} />
+              </button>
+              <button type="button" onClick={() => setShow(i)} aria-label={`${T.fullScreen}: ${meaning(i)}`} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-white active:bg-black">
+                <Expand size={16} />
+              </button>
             </li>
           ))}
         </ul>
+        <p className="mt-2 text-xs text-stone-500">Tap a line to show it full screen. People nearby can answer by tapping.</p>
       </section>
 
       <a

@@ -121,29 +121,20 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Hero: question + input on one coloured panel */}
-      <section className={`hero-glow rise relative overflow-hidden rounded-[30px] ring-1 ring-stone-200/80 ${active ? "mt-1 p-3" : "mt-2 px-5 pt-6 pb-5"}`}>
+      {/* Hero: plain paper, one strong line of type, the input right under it */}
+      <section className={`rise ${active ? "mt-1" : "mt-3"}`}>
         {!active ? (
           <>
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="rounded-full bg-ink px-2.5 py-1 text-[11px] font-bold tracking-wide text-white">2026 RULES</span>
-              <Link href="/card/taxfree_refund" className="flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[12px] font-semibold text-violet-700 ring-1 ring-violet-200">
-                <span className="h-1.5 w-1.5 rounded-full bg-violet-500" /> Tax-free is now a refund
-              </Link>
-              <Link href="/card/departure_tax" className="flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[12px] font-semibold text-indigo-700 ring-1 ring-indigo-200">
-                <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" /> Departure tax ¥3,000
-              </Link>
-              <Link href="/leaving" className="flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[12px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Leaving soon? Checklist
-              </Link>
-            </div>
-            <h1 className="mt-5 text-[2.15rem] leading-[1.08] font-bold tracking-[-0.02em] text-ink">
+            <p lang="ja" className="text-[13px] font-bold tracking-[0.12em] text-shu">
+              一行で、決まる。
+            </p>
+            <h1 className="mt-2 text-[2.3rem] leading-[1.06] font-bold tracking-[-0.025em] text-ink">
               {T.heroA}
               <br />
-              <span className="bg-gradient-to-r from-ai via-violet-600 to-fuchsia-600 bg-clip-text text-transparent">{T.heroB}</span>
+              <span className="text-ai">{T.heroB}</span>
             </h1>
-            <p className="mt-3 max-w-[30ch] text-[15px] leading-relaxed text-stone-600">{T.heroSub}</p>
-            {T.langHint ? <p className="mt-2 max-w-[34ch] rounded-xl bg-white/70 px-3 py-2 text-[13px] leading-relaxed text-stone-700 ring-1 ring-stone-200">{T.langHint}</p> : null}
+            <p className="mt-3 max-w-[32ch] text-[15px] leading-relaxed text-stone-600">{T.heroSub}</p>
+            {T.langHint ? <p className="mt-3 max-w-[36ch] border-l-2 border-ai/40 pl-3 text-[13px] leading-relaxed text-stone-700">{T.langHint}</p> : null}
           </>
         ) : (
           <button type="button" onClick={reset} className="mb-2 flex items-center gap-1 px-1 text-sm font-semibold text-stone-600">
@@ -156,7 +147,7 @@ export default function Home() {
             e.preventDefault();
             ask(text);
           }}
-          className={`${active ? "" : "mt-5"} rounded-[22px] bg-white p-1.5 shadow-[0_10px_30px_-12px_rgb(35_60_143/0.35)] ring-1 ring-stone-200 focus-within:ring-2 focus-within:ring-ai`}
+          className={`${active ? "" : "mt-6"} rounded-[20px] bg-white p-1.5 ring-1 ring-stone-300 transition focus-within:ring-2 focus-within:ring-ai`}
         >
           <label htmlFor="q" className="sr-only">
             Describe your problem in one line
@@ -197,7 +188,7 @@ export default function Home() {
                 type="submit"
                 disabled={loading || !text.trim()}
                 aria-label="Find the right service"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-ai to-violet-600 text-white shadow-md shadow-ai/30 transition disabled:from-stone-200 disabled:to-stone-200 disabled:text-stone-400 disabled:shadow-none"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-ai text-white transition active:brightness-110 disabled:bg-stone-200 disabled:text-stone-400"
               >
                 <ArrowUp />
               </button>
@@ -208,9 +199,33 @@ export default function Home() {
 
       {!active ? (
         <>
-          <section className="mt-8">
+          <section className="mt-7 overflow-hidden rounded-[18px] bg-white ring-1 ring-stone-200" aria-labelledby="changed">
+            <div className="flex items-baseline justify-between border-b border-stone-100 px-4 pt-3.5 pb-3">
+              <h2 id="changed" className="text-[13px] font-bold text-ink">
+                <span className="tnum mr-2 rounded bg-ink px-1.5 py-0.5 text-[11px] text-white">2026</span>
+                What changed this year
+              </h2>
+              <span className="text-[11px] text-stone-500">checked 2026-12-20</span>
+            </div>
+            {[
+              { href: "/card/taxfree_refund", k: "Nov", t: "Tax-free is now a refund", d: "Pay tax in store; customs check at the airport" },
+              { href: "/card/departure_tax", k: "Jul", t: "Departure tax is ¥3,000", d: "Each time you leave Japan" },
+              { href: "/leaving", k: "→", t: "Leaving soon? Checklist", d: "Steps + 90-day countdown per purchase" },
+            ].map((r) => (
+              <Link key={r.href} href={r.href} className="flex items-center gap-3 border-b border-stone-100 px-4 py-3 last:border-b-0 active:bg-stone-50">
+                <span className="tnum w-8 shrink-0 text-xs font-bold text-stone-500">{r.k}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[15px] font-semibold text-ink">{r.t}</span>
+                  <span className="block truncate text-[13px] text-stone-500">{r.d}</span>
+                </span>
+                <ArrowRight size={15} className="shrink-0 text-stone-300" />
+              </Link>
+            ))}
+          </section>
+
+          <section className="mt-9">
             <SectionTitle>{T.tryAsking}</SectionTitle>
-            <ul className="mt-3 divide-y divide-stone-100 overflow-hidden rounded-3xl bg-white ring-1 ring-stone-200/80">
+            <ul className="mt-3 divide-y divide-stone-100 overflow-hidden rounded-[18px] bg-white ring-1 ring-stone-200">
               {EXAMPLES.map((ex) => {
                 const h = hue(ex.cat);
                 const Icon = CATEGORY_ICON[ex.cat] ?? CATEGORY_ICON.none;
@@ -241,17 +256,18 @@ export default function Home() {
                     key={c.id}
                     type="button"
                     onClick={() => setSheet(c.id)}
-                    className={`group relative flex min-h-[7.5rem] flex-col justify-between overflow-hidden rounded-3xl ${h.tint} p-4 text-left ring-1 ${h.ring} transition active:scale-[0.97]`}
+                    className="group relative flex min-h-[7.25rem] flex-col justify-between overflow-hidden rounded-[18px] bg-white p-4 text-left ring-1 ring-stone-200 transition active:scale-[0.98] active:bg-stone-50"
                   >
+                    <span className={`absolute inset-x-4 top-0 h-[3px] rounded-b-full ${h.bar}`} aria-hidden />
                     <span className="flex items-start justify-between">
-                      <span className={`flex h-10 w-10 items-center justify-center rounded-2xl shadow-sm ${h.chip}`}>
-                        <Icon size={20} />
+                      <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${h.chip}`}>
+                        <Icon size={19} />
                       </span>
-                      <span className={`tnum rounded-full bg-white/80 px-2 py-0.5 text-[11px] font-bold ${h.ink}`}>{n}</span>
+                      <span className="tnum pt-0.5 text-xs font-semibold text-stone-400">{n}</span>
                     </span>
                     <span>
                       <span className="block text-[15px] leading-tight font-bold text-ink">{c.label}</span>
-                      <span className={`mt-1 block text-xs font-medium ${h.ink}`}>{c.blurb}</span>
+                      <span className="mt-1 block text-xs text-stone-500">{c.blurb}</span>
                     </span>
                   </button>
                 );
@@ -267,7 +283,7 @@ export default function Home() {
                   Clear
                 </button>
               </div>
-              <ul className="mt-3 divide-y divide-stone-100 overflow-hidden rounded-3xl bg-white ring-1 ring-stone-200/80">
+              <ul className="mt-3 divide-y divide-stone-100 overflow-hidden rounded-[18px] bg-white ring-1 ring-stone-200">
                 {store.recent.map((r) => {
                   const it = r.item_id ? catalogById.get(r.item_id) : undefined;
                   const h = hue(it?.category ?? "none");
@@ -287,8 +303,8 @@ export default function Home() {
             </section>
           ) : null}
 
-          <Link href="/how" className="mt-9 flex items-start gap-3 rounded-3xl bg-white/60 p-4 ring-1 ring-stone-200/80">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
+          <Link href="/how" className="mt-9 flex items-start gap-3 rounded-[18px] p-4 ring-1 ring-stone-200">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ai-soft text-ai">
               <Shield size={18} />
             </span>
             <span className="text-[13px] leading-relaxed text-stone-600">
@@ -302,14 +318,14 @@ export default function Home() {
 
       <div ref={resultRef} className="scroll-mt-20">
         {loading ? (
-          <div className="rise mt-4 overflow-hidden rounded-[28px] bg-white ring-1 ring-stone-200/80" aria-live="polite">
+          <div className="rise mt-4 overflow-hidden rounded-[22px] bg-white ring-1 ring-stone-200" aria-live="polite">
             <div className="h-1 w-full overflow-hidden bg-stone-100">
-              <div className="h-full bg-gradient-to-r from-sky-500 via-violet-500 to-fuchsia-500 transition-all duration-700" style={{ width: `${(stage + 1) * 33}%` }} />
+              <div className="h-full bg-ai transition-all duration-700" style={{ width: `${(stage + 1) * 33}%` }} />
             </div>
             <ol className="flex flex-col gap-3 p-5">
               {STAGES.map((s, i) => (
                 <li key={s} className={`flex items-center gap-3 text-[15px] ${i <= stage ? "font-medium text-ink" : "text-stone-400"}`}>
-                  <span className={`flex h-7 w-7 items-center justify-center rounded-full ${i < stage ? "bg-emerald-500 text-white" : i === stage ? "bg-ai-soft text-ai" : "bg-stone-100"}`}>
+                  <span className={`flex h-7 w-7 items-center justify-center rounded-full ${i < stage ? "bg-ink text-white" : i === stage ? "bg-ai-soft text-ai" : "bg-stone-100"}`}>
                     {i < stage ? (
                       <Check size={15} />
                     ) : i === stage ? (
@@ -361,7 +377,7 @@ export default function Home() {
                   {skipped.length ? "Sorry. Is it one of these?" : res.result?.item_id === "none" ? "Sounds like you're OK. Need something? Which is closest?" : "Which is closest?"}
                 </p>
                 {alternatives.length ? (
-                  <ul className="divide-y divide-stone-100 overflow-hidden rounded-3xl bg-white ring-1 ring-stone-200/80">
+                  <ul className="divide-y divide-stone-100 overflow-hidden rounded-[18px] bg-white ring-1 ring-stone-200">
                     {alternatives.map((a) => (
                       <li key={a.id}>
                         <ItemRow item={a} onClick={() => setOverride(a.id)} />
@@ -371,7 +387,7 @@ export default function Home() {
                 ) : null}
                 <div className="flex flex-wrap gap-2">
                   {CATEGORIES.map((c) => (
-                    <button key={c.id} type="button" onClick={() => setSheet(c.id)} className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold ring-1 ${hue(c.id).tint} ${hue(c.id).ink} ${hue(c.id).ring}`}>
+                    <button key={c.id} type="button" onClick={() => setSheet(c.id)} className="flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-ink ring-1 ring-stone-200 active:bg-stone-50">
                       <span className={`h-1.5 w-1.5 rounded-full ${hue(c.id).dot}`} />
                       {c.label}
                     </button>

@@ -20,7 +20,7 @@ function Verdict({ pred, gold }: { pred: Pred; gold: Pred }) {
   const item = pred.item_id ? catalogById.get(pred.item_id) : undefined;
   const right = pred.item_id === gold.item_id && pred.urgency === gold.urgency;
   return (
-    <div className={`h-full rounded-2xl p-4 ring-1 ${right ? "bg-white ring-emerald-300" : "bg-white ring-red-300"}`}>
+    <div className={`flex-1 rounded-2xl border-t-[3px] bg-white p-4 ring-1 ring-stone-200 ${right ? "border-t-emerald-600" : "border-t-red-600"}`}>
       <p className={`text-xs font-bold tracking-widest ${right ? "text-emerald-700" : "text-red-700"}`}>
         {right ? "✓ RIGHT" : "✗ WRONG"}
       </p>
@@ -60,7 +60,7 @@ export default function ComparePage() {
 
       <section className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {compare.metrics.map((m) => (
-          <div key={m.label} className="rounded-2xl bg-white p-4 ring-1 ring-stone-200/80">
+          <div key={m.label} className="rounded-2xl bg-white p-4 ring-1 ring-stone-200">
             <p className="text-xs text-stone-500">{m.label}</p>
             <p className="mt-2 text-sm text-stone-400 line-through">{m.base}</p>
             <p className="text-2xl font-bold tracking-tight text-ai">{m.trained}</p>
@@ -73,20 +73,20 @@ export default function ComparePage() {
         {compare.examples.map((ex, i) => {
           const l = live[i];
           return (
-            <article key={i} className="rounded-3xl bg-white/60 p-5 ring-1 ring-stone-200/80">
+            <article key={i} className="rounded-[22px] bg-stone-50 p-5 ring-1 ring-stone-200">
               <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">{ex.tag}</p>
               <p className="mt-2 text-lg font-medium text-ink">“{ex.message}”</p>
               <div className="mt-4 grid grid-cols-2 gap-3">
-                <div>
+                <div className="flex flex-col">
                   <p className="mb-2 text-xs text-stone-500">Before training</p>
                   <Verdict pred={ex.base} gold={ex.gold} />
                 </div>
-                <div>
-                  <p className="mb-2 text-xs text-stone-500">Japan, decided.</p>
+                <div className="flex flex-col">
+                  <p className="mb-2 text-xs font-semibold text-ai">After · Japan, decided.</p>
                   <Verdict pred={ex.trained} gold={ex.gold} />
                 </div>
               </div>
-              <div className="mt-3 flex items-center gap-3">
+              <div className="mt-4 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={() => runLive(i, ex.message, ex.local_time)}

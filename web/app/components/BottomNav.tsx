@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useStore } from "@/lib/client";
 import { t } from "@/lib/i18n";
-import { Bookmark, Phone, Search, Sparkle } from "./Icons";
+import { Ask, Bookmark, Phone, Search } from "./Icons";
 
 // Thumb-reach navigation. SOS lives here, always visible, never covering content.
 export function BottomNav() {
@@ -12,7 +12,7 @@ export function BottomNav() {
   const { saved, lang } = useStore();
   const T = t(lang);
   const tabs = [
-    { href: "/", label: T.ask, Icon: Sparkle, active: path === "/" },
+    { href: "/", label: T.ask, Icon: Ask, active: path === "/" },
     { href: "/catalog", label: T.browse, Icon: Search, active: path.startsWith("/catalog") || path.startsWith("/card") },
     { href: "/saved", label: T.saved, Icon: Bookmark, active: path.startsWith("/saved"), badge: saved.length },
   ];

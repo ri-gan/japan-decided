@@ -7,7 +7,7 @@ import { CATEGORY_LABEL, CONSTRAINT_LABEL, PHONE, URGENCY_LABEL } from "@/lib/co
 import { ALLERGENS, DIETS, SHOW_EN, buildAllergy, buildDiet, buildTaxi, type Built } from "@/lib/phrases";
 import { hue } from "@/lib/theme";
 import { speak, SPEAK_MSG, useStore } from "@/lib/client";
-import { ArrowRight, Bookmark, CATEGORY_ICON, Expand, External, Phone, Share, Sparkle, Speaker } from "./Icons";
+import { ArrowRight, Bookmark, CATEGORY_ICON, Expand, External, Phone, Share, Speaker } from "./Icons";
 import { ShowSheet } from "./ShowSheet";
 
 const KIND = { use: "Use this", show: "Show this", call: "Call now" } as const;
@@ -26,7 +26,7 @@ export function CallButton({ kind, big }: { kind: "call_119" | "call_110"; big?:
   return (
     <a
       href={`tel:${num}`}
-      className={`group flex w-full items-center gap-4 rounded-2xl bg-gradient-to-br from-[#d63f2a] to-shu px-5 text-white shadow-lg shadow-shu/25 active:brightness-95 ${big ? "py-5" : "py-4"}`}
+      className={`group flex w-full items-center gap-4 rounded-2xl bg-shu px-5 text-white active:brightness-95 ${big ? "py-5" : "py-4"}`}
     >
       <span className={`flex shrink-0 items-center justify-center rounded-full bg-white/20 ${big ? "h-14 w-14" : "h-11 w-11"}`}>
         <Phone size={big ? 26 : 20} />
@@ -90,13 +90,14 @@ export function Card({ item, say, meta, onNotThis, h1 }: { item: CatalogItem; sa
   }
 
   return (
-    <article className="rise overflow-hidden rounded-[28px] bg-white shadow-[0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-14px_rgb(0_0_0/0.16)] ring-1 ring-stone-200/70">
-      {/* Header band in the topic's colour */}
-      <header className={`bg-gradient-to-b ${h.band} px-5 pt-5 pb-5`}>
+    <article className="rise overflow-hidden rounded-[22px] bg-white ring-1 ring-stone-200">
+      {/* A thin rule in the topic's colour, like a line colour on a station sign */}
+      <div className={`h-1 ${h.bar}`} aria-hidden />
+      <header className="border-b border-stone-100 px-5 pt-4 pb-4">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl shadow-sm ${h.chip}`}>
-              <Icon size={22} />
+            <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${h.chip}`}>
+              <Icon size={21} />
             </span>
             <div>
               <Overline className={h.ink}>{CATEGORY_LABEL[item.category]}</Overline>
@@ -105,7 +106,7 @@ export function Card({ item, say, meta, onNotThis, h1 }: { item: CatalogItem; sa
           </div>
           {!isCall ? (
             <div className="flex gap-1.5">
-              <button type="button" onClick={share} aria-label="Share this card" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/80 text-stone-600 shadow-sm active:bg-white">
+              <button type="button" onClick={share} aria-label="Share this card" className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-stone-600 ring-1 ring-stone-200 active:bg-stone-50">
                 {shared ? <span className="text-[9px] font-bold">Copied</span> : <Share size={17} />}
               </button>
               <button
@@ -113,14 +114,14 @@ export function Card({ item, say, meta, onNotThis, h1 }: { item: CatalogItem; sa
                 onClick={() => toggleSaved(item.id)}
                 aria-label={isSaved ? "Remove from saved" : "Save this card"}
                 aria-pressed={isSaved}
-                className={`flex h-9 w-9 items-center justify-center rounded-full shadow-sm ${isSaved ? `${h.chip}` : "bg-white/80 text-stone-600 active:bg-white"}`}
+                className={`flex h-9 w-9 items-center justify-center rounded-full ring-1 ${isSaved ? "bg-ink text-white ring-ink" : "bg-white text-stone-600 ring-stone-200 active:bg-stone-50"}`}
               >
                 <Bookmark size={17} filled={isSaved} />
               </button>
             </div>
           ) : null}
         </div>
-        <Title className="mt-4 text-[1.7rem] leading-[1.15] font-bold tracking-tight text-balance text-ink">{item.title}</Title>
+        <Title className="mt-3.5 text-[1.65rem] leading-[1.18] font-bold tracking-[-0.015em] text-balance text-ink">{item.title}</Title>
         {meta && (meta.urgency || meta.constraints?.length) ? (
           <div className="mt-3 flex flex-wrap gap-1.5">
             {meta.urgency ? (
@@ -140,16 +141,13 @@ export function Card({ item, say, meta, onNotThis, h1 }: { item: CatalogItem; sa
 
       <div className="px-5 pt-4 pb-5">
         {say ? (
-          <p className="flex gap-2.5 text-[16px] leading-relaxed text-stone-700">
-            <Sparkle size={18} className={`mt-1 shrink-0 ${h.ink}`} />
-            <span>{say}</span>
-          </p>
+          <p className="border-l-2 border-stone-300 pl-3 text-[15px] leading-relaxed text-stone-700">{say}</p>
         ) : null}
 
         <div className={say ? "mt-5" : ""}>
           <Overline className="text-stone-400">What to do</Overline>
           <div className="mt-2 flex gap-3">
-            <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-bold ${h.chip}`}>1</span>
+            <span className="tnum flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-sm font-bold text-white">1</span>
             <p className="pt-0.5 text-[16px] leading-relaxed font-medium text-ink">{item.first_step}</p>
           </div>
         </div>
@@ -182,7 +180,7 @@ export function Card({ item, say, meta, onNotThis, h1 }: { item: CatalogItem; sa
         ) : null}
 
         {["taxfree_refund", "taxfree_airport", "departure_tax"].includes(item.id) ? (
-          <Link href="/leaving" className="mt-5 flex items-center justify-between rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800 ring-1 ring-emerald-200">
+          <Link href="/leaving" className="mt-5 flex items-center justify-between rounded-2xl bg-stone-50 px-4 py-3 text-sm font-semibold text-ink ring-1 ring-stone-200 active:bg-stone-100">
             <span>Leaving Japan checklist + 90-day tracker</span>
             <ArrowRight size={15} />
           </Link>
@@ -192,16 +190,16 @@ export function Card({ item, say, meta, onNotThis, h1 }: { item: CatalogItem; sa
           {isCall ? (
             <CallButton kind={callKind} />
           ) : item.id === "hotline" || item.id === "fallback" ? (
-            <a href={`tel:${PHONE.jnto_hotline}`} className={`flex w-full items-center justify-between rounded-2xl ${h.cta} px-5 py-4 font-semibold text-white shadow-md active:brightness-95`}>
+            <a href={`tel:${PHONE.jnto_hotline}`} className={`flex w-full items-center justify-between rounded-2xl ${h.cta} px-5 py-4 font-semibold text-white active:brightness-95`}>
               <span className="flex items-center gap-2.5">
                 <Phone size={18} /> <span className="tnum">{PHONE.jnto_hotline}</span>
               </span>
               <span className="text-sm opacity-90">24h · English</span>
             </a>
           ) : item.url ? (
-            <a href={item.url} target="_blank" rel="noopener noreferrer" className={`flex w-full items-center justify-between gap-3 rounded-2xl ${h.cta} px-5 py-4 text-white shadow-md active:brightness-95`}>
+            <a href={item.url} target="_blank" rel="noopener noreferrer" className={`flex w-full items-center justify-between gap-3 rounded-2xl ${h.cta} px-5 py-4 text-white active:brightness-95`}>
               <span className="min-w-0">
-                <span className="block text-[11px] font-semibold tracking-wide uppercase">Open official site</span>
+                <span className="block text-[11px] font-semibold tracking-wide text-white/75 uppercase">Official site</span>
                 <span className="block truncate font-semibold">{item.source}</span>
               </span>
               <External size={18} className="shrink-0" />
