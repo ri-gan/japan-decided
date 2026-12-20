@@ -12,6 +12,7 @@ import { NEXT_STEPS } from "@/lib/next";
 import { speak, SPEAK_MSG, useStore } from "@/lib/client";
 import { ArrowRight, Bookmark, CATEGORY_ICON, Expand, External, Phone, Share, Speaker } from "./Icons";
 import { ShowSheet } from "./ShowSheet";
+import { NearbyBins } from "./NearbyBins";
 
 const KIND = { use: "Use this", show: "Show this", call: "Call now" } as const;
 
@@ -197,6 +198,8 @@ export function Card({ item, say, meta, onNotThis, h1 }: { item: CatalogItem; sa
             </div>
           </div>
         ) : null}
+
+        {item.id === "trash" ? <NearbyBins /> : null}
 
         {SIGNS[item.id] ? <SignTable id={item.id} /> : null}
 
