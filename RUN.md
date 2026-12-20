@@ -97,3 +97,14 @@ node scripts/emergency_check.ts
 .venv-mlx/bin/mlx_lm.server --model models/japan_decided_q4 --host 127.0.0.1 --port 8080 --chat-template-args '{"enable_thinking": false}'
 ```
 `web/.env.local` を `ROUTER_BASE_URL=http://127.0.0.1:8080/v1`、`ROUTER_MODEL=models/japan_decided_q4` にする。
+
+## 発表当日のチェック（本物の AI で見せる）
+公開版（https://japan-decided-app.vercel.app）はデモモードで動く。壇上で学習済みモデルが答えるところを見せるときは、発表用の PC で動かす。
+
+1. Ollama を起動し、`ollama list` に `japan-decided` があることを確認
+2. `web/.env.local` に `ROUTER_BASE_URL=http://127.0.0.1:11434/v1` と `ROUTER_MODEL=japan-decided` があることを確認（`DEMO_MODE` の行はコメントのまま）
+3. `npm --prefix web run build && npm --prefix web start -- -p 3123`
+4. 別のターミナルで `node scripts/demo_day_check.mjs` を実行。1行目が `OK engine: live`、台本で打つ5行がすべて `OK` なら準備完了
+5. ホーム画面の入力欄の下に緑の「Live AI」が出ていることを確認（デモモードのときは「Demo mode」の説明が出る）
+
+遅い PC では `web/.env.local` に `ROUTER_TIMEOUT_MS=8000` を足す。Wi-Fi が落ちてもモデルは手元で動くので、そのまま発表できる。

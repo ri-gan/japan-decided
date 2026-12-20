@@ -6,6 +6,7 @@ import { catalog, catalogById } from "@/lib/catalog";
 import { CATEGORIES, EXAMPLES, PHONE } from "@/lib/constants";
 import { nowHHMM, useStore, useVoiceInput } from "@/lib/client";
 import { ResultNudge, RightNow } from "./components/TimeNudge";
+import { EngineNotice } from "./components/EngineNotice";
 import type { RouteResponse } from "@/lib/types";
 import { Card, CallButton, ItemRow } from "./components/Card";
 import { ArrowLeft, ArrowRight, ArrowUp, CATEGORY_ICON, Check, Clock, Info, Mic, Shield } from "./components/Icons";
@@ -136,6 +137,7 @@ export default function Home() {
             </h1>
             <p className="mt-3 max-w-[32ch] text-[15px] leading-relaxed text-stone-600">{T.heroSub}</p>
             {T.langHint ? <p className="mt-3 max-w-[36ch] border-l-2 border-ai/40 pl-3 text-[13px] leading-relaxed text-stone-700">{T.langHint}</p> : null}
+            <EngineNotice />
           </>
         ) : (
           <button type="button" onClick={reset} className="mb-2 flex items-center gap-1 px-1 text-sm font-semibold text-stone-600">

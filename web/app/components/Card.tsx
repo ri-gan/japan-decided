@@ -223,13 +223,20 @@ export function Card({ item, say, meta, onNotThis, h1 }: { item: CatalogItem; sa
           ) : item.url ? (
             <a href={item.url} target="_blank" rel="noopener noreferrer" className={`flex w-full items-center justify-between gap-3 rounded-2xl ${h.cta} px-5 py-4 text-white active:brightness-95`}>
               <span className="min-w-0">
-                <span className="block text-[11px] font-semibold tracking-wide text-white/75 uppercase">{MAP_SOURCES.has(item.source) ? "Open map" : "Official site"}</span>
+                <span className="block text-[11px] font-semibold tracking-wide text-white/75 uppercase">{item.source.includes("App Store") ? "Get the app · free" : MAP_SOURCES.has(item.source) ? "Open map" : "Official site"}</span>
                 <span className="block truncate font-semibold">{item.source}</span>
               </span>
               <External size={18} className="shrink-0" />
             </a>
           ) : null}
         </div>
+
+        {item.alt_url ? (
+          <a href={item.alt_url} target="_blank" rel="noopener noreferrer" className="mt-2 flex items-center justify-between rounded-2xl px-5 py-3 text-sm font-semibold text-ink ring-1 ring-stone-200 active:bg-stone-50">
+            <span>Or open {item.alt_source}</span>
+            <External size={16} className="shrink-0 text-stone-500" />
+          </a>
+        ) : null}
 
         {PLAN_B[item.id] && catalogById.get(PLAN_B[item.id].to) ? (
           <Link href={`/card/${PLAN_B[item.id].to}`} className="mt-3 flex items-center justify-between gap-3 rounded-2xl px-4 py-3 text-sm ring-1 ring-stone-200 active:bg-stone-50">
