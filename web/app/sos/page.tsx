@@ -14,7 +14,7 @@ import { ShowSheet } from "../components/ShowSheet";
 export default function SosPage() {
   const [show, setShow] = useState<number | null>(null);
   return (
-    <main className="mx-auto w-full max-w-md px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-12">
+    <main className="pb-nav mx-auto w-full max-w-md px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
       <Link href="/" className="flex items-center gap-1 text-sm font-medium text-stone-500">
         <ArrowLeft size={16} /> Back
       </Link>

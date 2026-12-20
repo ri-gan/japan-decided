@@ -49,6 +49,28 @@ body {
 }
 
 .pb-safe { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+/* Room for the bottom tab bar. */
+.pb-nav { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
 
-/* Japanese: break at phrase boundaries instead of leaving one character on a line. */
-[lang="ja"] { word-break: auto-phrase; text-wrap: balance; }
+/* Japanese: real Japanese face, slightly looser tracking, break at phrase boundaries
+   instead of leaving one character on a line. */
+[lang="ja"] {
+  font-family: var(--font-noto-jp), "Hiragino Sans", "Noto Sans JP", sans-serif;
+  letter-spacing: 0.02em;
+  word-break: auto-phrase;
+  line-break: strict;
+  text-wrap: balance;
+}
+
+/* Reading comfort: no orphans in body text, tabular digits for numbers. */
+p, li, dd { text-wrap: pretty; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* Soft coloured light behind the home hero. */
+.hero-glow {
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgb(56 189 248 / 0.22), transparent 55%),
+    radial-gradient(90% 70% at 100% 10%, rgb(167 139 250 / 0.22), transparent 60%),
+    radial-gradient(80% 60% at 60% 100%, rgb(251 146 60 / 0.16), transparent 60%),
+    linear-gradient(180deg, #ffffff, #fbf9f5);
+}

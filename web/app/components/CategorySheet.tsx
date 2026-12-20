@@ -2,7 +2,8 @@
 
 import { useEffect } from "react";
 import { catalog } from "@/lib/catalog";
-import { CATEGORY_LABEL } from "@/lib/constants";
+import { CATEGORIES, CATEGORY_LABEL } from "@/lib/constants";
+import { hue } from "@/lib/theme";
 import { ItemRow } from "./Card";
 import { CATEGORY_ICON, X } from "./Icons";
 
@@ -10,6 +11,8 @@ import { CATEGORY_ICON, X } from "./Icons";
 export function CategorySheet({ category, onClose, onPick }: { category: string; onClose: () => void; onPick?: (id: string) => void }) {
   const items = catalog.filter((c) => c.category === category);
   const Icon = CATEGORY_ICON[category] ?? CATEGORY_ICON.none;
+  const h = hue(category);
+  const blurb = CATEGORIES.find((c) => c.id === category)?.blurb;
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -25,19 +28,24 @@ export function CategorySheet({ category, onClose, onPick }: { category: string;
     <div className="fixed inset-0 z-50 flex items-end justify-center" role="dialog" aria-modal="true" aria-label={CATEGORY_LABEL[category]}>
       <button type="button" aria-hidden="true" tabIndex={-1} onClick={onClose} className="absolute inset-0 bg-black/30 backdrop-blur-[2px]" />
       <div className="rise relative max-h-[80vh] w-full max-w-md overflow-y-auto rounded-t-[28px] bg-background pb-safe">
-        <div className="sticky top-0 flex items-center justify-between bg-background/95 px-5 pt-3 pb-3 backdrop-blur">
+        <div className={`sticky top-0 flex items-center justify-between bg-gradient-to-b ${h.band} px-5 pt-3 pb-4`}>
           <span className="absolute top-2 left-1/2 h-1 w-10 -translate-x-1/2 rounded-full bg-stone-300" />
-          <h2 className="mt-3 flex items-center gap-2 text-lg font-semibold text-ink">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ai-soft text-ai">
-              <Icon size={17} />
+          <h2 className="mt-4 flex items-center gap-3 text-ink">
+            <span className={`flex h-11 w-11 items-center justify-center rounded-2xl shadow-sm ${h.chip}`}>
+              <Icon size={21} />
             </span>
-            {CATEGORY_LABEL[category]}
+            <span>
+              <span className="block text-lg leading-tight font-bold">{CATEGORY_LABEL[category]}</span>
+              <span className={`block text-xs font-semibold ${h.ink}`}>
+                {items.length} services · {blurb}
+              </span>
+            </span>
           </h2>
-          <button type="button" onClick={onClose} className="mt-3 flex h-9 w-9 items-center justify-center rounded-full bg-white" aria-label="Close">
+          <button type="button" onClick={onClose} className="mt-4 flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm" aria-label="Close">
             <X size={18} />
           </button>
         </div>
-        <ul className="mx-4 mb-4 divide-y divide-stone-100 overflow-hidden rounded-2xl bg-white ring-1 ring-stone-200/80">
+        <ul className="mx-4 mt-3 mb-4 divide-y divide-stone-100 overflow-hidden rounded-2xl bg-white ring-1 ring-stone-200/80">
           {items.map((it) => (
             <li key={it.id}>
               <ItemRow item={it} onClick={onPick ? () => onPick(it.id) : undefined} />

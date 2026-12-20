@@ -49,7 +49,7 @@ export default function ComparePage() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-28">
+    <main className="pb-nav mx-auto w-full max-w-3xl px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
       <Link href="/how" className="flex items-center gap-1 text-sm font-medium text-stone-500">
         <ArrowLeft size={16} /> How it works
       </Link>

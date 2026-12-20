@@ -43,10 +43,11 @@ export const CONSTRAINT_LABEL: Record<string, string> = {
   child: "With a child",
 };
 
-export const EXAMPLES = [
-  "man follow me from bar, he grab my arm",
-  "Don Quijote charged me tax. Scam?",
-  "finished my coffee an hour ago and still holding the cup",
-  "how do i order here, there's a machine",
-  "everything is shaking",
+// Home "Try asking" list. cat only colours the row; the router decides the real answer.
+export const EXAMPLES: { q: string; cat: string }[] = [
+  { q: "Don Quijote charged me tax. Scam?", cat: "shop_money" },
+  { q: "how do i order here, there's a machine", cat: "food" },
+  { q: "finished my coffee an hour ago and still holding the cup", cat: "manners" },
+  { q: "everything is shaking", cat: "disaster" },
+  { q: "man follow me from bar, he grab my arm", cat: "emergency" },
 ];

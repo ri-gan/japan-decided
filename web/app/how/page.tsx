@@ -43,7 +43,7 @@ const DATA = [
 
 export default function HowPage() {
   return (
-    <main className="mx-auto w-full max-w-2xl px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-28">
+    <main className="pb-nav mx-auto w-full max-w-2xl px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
       <Link href="/" className="flex items-center gap-1 text-sm font-medium text-stone-500">
         <ArrowLeft size={16} /> Home
       </Link>

@@ -7,7 +7,8 @@ import { CATEGORIES, EXAMPLES, PHONE } from "@/lib/constants";
 import { nowHHMM, useStore, useVoiceInput } from "@/lib/client";
 import type { RouteResponse } from "@/lib/types";
 import { Card, CallButton, ItemRow } from "./components/Card";
-import { ArrowLeft, ArrowUp, CATEGORY_ICON, Check, Clock, Info, Mic, Search, Shield } from "./components/Icons";
+import { ArrowLeft, ArrowRight, ArrowUp, CATEGORY_ICON, Check, Clock, Info, Mic, Shield } from "./components/Icons";
+import { hue } from "@/lib/theme";
 import { CategorySheet } from "./components/CategorySheet";
 
 const STAGES = ["Safety check", "Reading your message", "Picking the official service"];
@@ -89,128 +90,148 @@ export default function Home() {
   const callHits = (res?.emergency ?? []).filter((e): e is "call_119" | "call_110" => e !== "safety_tips");
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-28">
-      <header className="flex items-center justify-between">
-        <button type="button" onClick={reset} className="text-left">
-          <span className="block text-xl font-bold tracking-tight text-ink">
+    <main className="pb-nav mx-auto flex w-full max-w-md flex-1 flex-col px-4">
+      <header className="sticky top-0 z-30 -mx-4 flex items-center justify-between bg-background/85 px-5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 backdrop-blur-xl">
+        <button type="button" onClick={reset} className="flex items-center gap-2 text-left" aria-label="Japan, decided. Home">
+          <span className="relative flex h-8 w-8 items-center justify-center rounded-[10px] bg-ai">
+            <span className="h-3.5 w-3.5 rounded-full bg-shu" />
+          </span>
+          <span className="text-[19px] font-bold tracking-tight text-ink">
             Japan, <span className="text-ai">decided.</span>
           </span>
         </button>
-        <nav className="flex items-center gap-1 text-sm">
-          <Link href="/catalog" className="flex h-10 w-10 items-center justify-center rounded-full text-stone-600 hover:bg-white" aria-label="Browse all services">
-            <Search />
-          </Link>
-          <Link href="/how" className="flex h-10 w-10 items-center justify-center rounded-full text-stone-600 hover:bg-white" aria-label="How it works">
-            <Info />
-          </Link>
-        </nav>
+        <Link href="/how" className="flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-stone-600 ring-1 ring-stone-200">
+          <Info size={15} /> How it works
+        </Link>
       </header>
 
-      {!active ? (
-        <section className="rise mt-8">
-          <div className="mb-5 flex flex-wrap items-center gap-1.5 text-xs">
-            <span className="rounded-full bg-ink px-2.5 py-1 font-bold tracking-wide text-white">2026 rules</span>
-            <Link href="/card/taxfree_refund" className="rounded-full bg-white px-2.5 py-1 font-medium text-stone-700 ring-1 ring-stone-200">
-              Tax-free is now a refund
-            </Link>
-            <Link href="/card/departure_tax" className="rounded-full bg-white px-2.5 py-1 font-medium text-stone-700 ring-1 ring-stone-200">
-              Departure tax ¥3,000
-            </Link>
-          </div>
-          <h1 className="text-[2.1rem] leading-[1.1] font-semibold tracking-tight text-ink">
-            What&apos;s the problem?
-            <br />
-            <span className="text-stone-400">One line is enough.</span>
-          </h1>
-        </section>
-      ) : (
-        <button type="button" onClick={reset} className="mt-5 flex items-center gap-1 self-start text-sm font-medium text-stone-500">
-          <ArrowLeft size={16} /> New question
-        </button>
-      )}
+      {/* Hero: question + input on one coloured panel */}
+      <section className={`hero-glow rise relative overflow-hidden rounded-[30px] ring-1 ring-stone-200/80 ${active ? "mt-1 p-3" : "mt-2 px-5 pt-6 pb-5"}`}>
+        {!active ? (
+          <>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="rounded-full bg-ink px-2.5 py-1 text-[11px] font-bold tracking-wide text-white">2026 RULES</span>
+              <Link href="/card/taxfree_refund" className="flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[12px] font-semibold text-violet-700 ring-1 ring-violet-200">
+                <span className="h-1.5 w-1.5 rounded-full bg-violet-500" /> Tax-free is now a refund
+              </Link>
+              <Link href="/card/departure_tax" className="flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[12px] font-semibold text-indigo-700 ring-1 ring-indigo-200">
+                <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" /> Departure tax ¥3,000
+              </Link>
+            </div>
+            <h1 className="mt-5 text-[2.15rem] leading-[1.08] font-bold tracking-[-0.02em] text-ink">
+              Stuck in Japan?
+              <br />
+              <span className="bg-gradient-to-r from-ai via-violet-600 to-fuchsia-600 bg-clip-text text-transparent">Type one line.</span>
+            </h1>
+            <p className="mt-3 max-w-[30ch] text-[15px] leading-relaxed text-stone-600">We pick the one official service that solves it, and give you Japanese to show staff.</p>
+          </>
+        ) : (
+          <button type="button" onClick={reset} className="mb-2 flex items-center gap-1 px-1 text-sm font-semibold text-stone-600">
+            <ArrowLeft size={16} /> New question
+          </button>
+        )}
 
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          ask(text);
-        }}
-        className={`${active ? "mt-3" : "mt-6"} rounded-[26px] bg-white p-2 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.18)] ring-1 ring-stone-200 focus-within:ring-2 focus-within:ring-ai`}
-      >
-        <label htmlFor="q" className="sr-only">
-          Describe your problem in one line
-        </label>
-        <textarea
-          id="q"
-          ref={inputRef}
-          rows={1}
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
-              e.preventDefault();
-              ask(text);
-            }
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            ask(text);
           }}
-          placeholder={voice.listening ? "Listening…" : "e.g. my card keeps getting declined"}
-          className="block w-full resize-none bg-transparent px-3 pt-2.5 pb-1 text-[17px] leading-snug text-ink outline-none placeholder:text-stone-400"
-          autoComplete="off"
-          enterKeyHint="go"
-          maxLength={300}
-        />
-        <div className="flex items-center justify-between px-1 pt-1">
-          <span className="px-2 text-xs text-stone-400">{text.length > 240 ? `${300 - text.length} left` : "English, any spelling"}</span>
-          <div className="flex items-center gap-1.5">
-            {voice.supported ? (
+          className={`${active ? "" : "mt-5"} rounded-[22px] bg-white p-1.5 shadow-[0_10px_30px_-12px_rgb(35_60_143/0.35)] ring-1 ring-stone-200 focus-within:ring-2 focus-within:ring-ai`}
+        >
+          <label htmlFor="q" className="sr-only">
+            Describe your problem in one line
+          </label>
+          <textarea
+            id="q"
+            ref={inputRef}
+            rows={1}
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                e.preventDefault();
+                ask(text);
+              }
+            }}
+            placeholder={voice.listening ? "Listening…" : "e.g. my card keeps getting declined"}
+            className="block w-full resize-none bg-transparent px-3 pt-2.5 pb-1 text-[17px] leading-normal text-ink outline-none placeholder:text-stone-400"
+            autoComplete="off"
+            enterKeyHint="go"
+            maxLength={300}
+          />
+          <div className="flex items-center justify-between pt-1 pl-3">
+            <span className="text-xs text-stone-400">{text.length > 240 ? `${300 - text.length} left` : "Any English is fine"}</span>
+            <div className="flex items-center gap-1.5">
+              {voice.supported ? (
+                <button
+                  type="button"
+                  onClick={voice.toggle}
+                  aria-label={voice.listening ? "Stop listening" : "Speak instead"}
+                  aria-pressed={voice.listening}
+                  className={`flex h-10 w-10 items-center justify-center rounded-full ${voice.listening ? "pulse-ring bg-shu text-white" : "bg-stone-100 text-stone-700 hover:bg-stone-200"}`}
+                >
+                  <Mic />
+                </button>
+              ) : null}
               <button
-                type="button"
-                onClick={voice.toggle}
-                aria-label={voice.listening ? "Stop listening" : "Speak instead"}
-                aria-pressed={voice.listening}
-                className={`flex h-10 w-10 items-center justify-center rounded-full ${voice.listening ? "pulse-ring bg-shu text-white" : "text-stone-600 hover:bg-stone-100"}`}
+                type="submit"
+                disabled={loading || !text.trim()}
+                aria-label="Find the right service"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-ai to-violet-600 text-white shadow-md shadow-ai/30 transition disabled:from-stone-200 disabled:to-stone-200 disabled:text-stone-400 disabled:shadow-none"
               >
-                <Mic />
+                <ArrowUp />
               </button>
-            ) : null}
-            <button
-              type="submit"
-              disabled={loading || !text.trim()}
-              aria-label="Find the right service"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-ink text-white transition disabled:bg-stone-200 disabled:text-stone-400"
-            >
-              <ArrowUp />
-            </button>
+            </div>
           </div>
-        </div>
-      </form>
+        </form>
+      </section>
 
       {!active ? (
         <>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {EXAMPLES.map((ex) => (
-              <button key={ex} type="button" onClick={() => ask(ex)} className="rounded-full bg-white/70 px-3.5 py-2 text-left text-sm text-stone-700 ring-1 ring-stone-200 active:bg-white">
-                {ex}
-              </button>
-            ))}
-          </div>
+          <section className="mt-8">
+            <SectionTitle>Try asking</SectionTitle>
+            <ul className="mt-3 divide-y divide-stone-100 overflow-hidden rounded-3xl bg-white ring-1 ring-stone-200/80">
+              {EXAMPLES.map((ex) => {
+                const h = hue(ex.cat);
+                const Icon = CATEGORY_ICON[ex.cat] ?? CATEGORY_ICON.none;
+                return (
+                  <li key={ex.q}>
+                    <button type="button" onClick={() => ask(ex.q)} className="flex w-full items-center gap-3 px-4 py-3 text-left active:bg-stone-50">
+                      <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${h.tint} ${h.ink}`}>
+                        <Icon size={16} />
+                      </span>
+                      <span className="min-w-0 flex-1 text-[15px] leading-snug text-stone-800">“{ex.q}”</span>
+                      <ArrowUp size={15} className="shrink-0 rotate-45 text-stone-300" />
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
 
           <section className="mt-9">
-            <h2 className="text-xs font-bold tracking-wider text-stone-500 uppercase">Or pick a topic</h2>
-            <div className="mt-3 grid grid-cols-2 gap-2.5">
+            <SectionTitle>Browse by topic</SectionTitle>
+            <div className="mt-3 grid grid-cols-2 gap-3">
               {CATEGORIES.map((c) => {
                 const Icon = CATEGORY_ICON[c.id];
+                const h = hue(c.id);
+                const n = catalog.filter((x) => x.category === c.id).length;
                 return (
                   <button
                     key={c.id}
                     type="button"
                     onClick={() => setSheet(c.id)}
-                    className="flex flex-col items-start gap-2 rounded-2xl bg-white p-3.5 text-left ring-1 ring-stone-200/80 active:scale-[0.98] active:bg-stone-50"
+                    className={`group relative flex min-h-[7.5rem] flex-col justify-between overflow-hidden rounded-3xl ${h.tint} p-4 text-left ring-1 ${h.ring} transition active:scale-[0.97]`}
                   >
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-ai-soft text-ai">
-                      <Icon size={19} />
+                    <span className="flex items-start justify-between">
+                      <span className={`flex h-10 w-10 items-center justify-center rounded-2xl shadow-sm ${h.chip}`}>
+                        <Icon size={20} />
+                      </span>
+                      <span className={`tnum rounded-full bg-white/80 px-2 py-0.5 text-[11px] font-bold ${h.ink}`}>{n}</span>
                     </span>
                     <span>
-                      <span className="block text-[15px] leading-tight font-semibold text-ink">{c.label}</span>
-                      <span className="mt-0.5 block text-xs text-stone-500">{c.blurb}</span>
+                      <span className="block text-[15px] leading-tight font-bold text-ink">{c.label}</span>
+                      <span className={`mt-1 block text-xs font-medium ${h.ink}`}>{c.blurb}</span>
                     </span>
                   </button>
                 );
@@ -218,80 +239,82 @@ export default function Home() {
             </div>
           </section>
 
-          {store.saved.length ? (
+          {store.recent.length ? (
             <section className="mt-9">
-              <h2 className="text-xs font-bold tracking-wider text-stone-500 uppercase">Saved cards</h2>
-              <ul className="mt-3 divide-y divide-stone-100 overflow-hidden rounded-2xl bg-white ring-1 ring-stone-200/80">
-                {store.saved.map((id) => {
-                  const it = catalogById.get(id);
-                  return it ? (
-                    <li key={id}>
-                      <ItemRow item={it} />
+              <div className="flex items-center justify-between">
+                <SectionTitle>Recent</SectionTitle>
+                <button type="button" onClick={store.clearRecent} className="text-xs font-semibold text-stone-500">
+                  Clear
+                </button>
+              </div>
+              <ul className="mt-3 divide-y divide-stone-100 overflow-hidden rounded-3xl bg-white ring-1 ring-stone-200/80">
+                {store.recent.map((r) => {
+                  const it = r.item_id ? catalogById.get(r.item_id) : undefined;
+                  const h = hue(it?.category ?? "none");
+                  return (
+                    <li key={r.at}>
+                      <button type="button" onClick={() => ask(r.q)} className="flex w-full items-center gap-3 px-4 py-3 text-left active:bg-stone-50">
+                        <Clock size={16} className="shrink-0 text-stone-400" />
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-[15px] text-stone-800">{r.q}</span>
+                          {it ? <span className={`mt-0.5 block truncate text-xs font-semibold ${h.ink}`}>{it.title}</span> : null}
+                        </span>
+                      </button>
                     </li>
-                  ) : null;
+                  );
                 })}
               </ul>
             </section>
           ) : null}
 
-          {store.recent.length ? (
-            <section className="mt-9">
-              <div className="flex items-center justify-between">
-                <h2 className="text-xs font-bold tracking-wider text-stone-500 uppercase">Recent</h2>
-                <button type="button" onClick={store.clearRecent} className="text-xs text-stone-500 underline">
-                  Clear
-                </button>
-              </div>
-              <ul className="mt-2 flex flex-col">
-                {store.recent.map((r) => (
-                  <li key={r.at}>
-                    <button type="button" onClick={() => ask(r.q)} className="flex w-full items-center gap-3 py-2.5 text-left">
-                      <Clock size={16} className="shrink-0 text-stone-400" />
-                      <span className="min-w-0 flex-1 truncate text-[15px] text-stone-700">{r.q}</span>
-                      {r.item_id && catalogById.get(r.item_id) ? <span className="shrink-0 text-xs text-stone-400">{catalogById.get(r.item_id)!.title}</span> : null}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-
-          <p className="mt-10 flex items-start gap-2 text-xs leading-relaxed text-stone-500">
-            <Shield size={16} className="mt-0.5 shrink-0" />
-            Picks from {catalog.length} checked official services. It never makes up places, prices or phone numbers, and sends no location or personal data.
-          </p>
+          <Link href="/how" className="mt-9 flex items-start gap-3 rounded-3xl bg-white/60 p-4 ring-1 ring-stone-200/80">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
+              <Shield size={18} />
+            </span>
+            <span className="text-[13px] leading-relaxed text-stone-600">
+              <span className="block font-semibold text-ink">Picks, never invents</span>
+              Chooses from {catalog.length} checked official services. No made-up places, prices or phone numbers. No location sent.
+            </span>
+            <ArrowRight size={15} className="mt-1 shrink-0 text-stone-300" />
+          </Link>
         </>
       ) : null}
 
-      <div ref={resultRef} className="scroll-mt-4">
+      <div ref={resultRef} className="scroll-mt-20">
         {loading ? (
-          <ol className="rise mt-6 flex flex-col gap-2.5 rounded-3xl bg-white p-5 ring-1 ring-stone-200/80" aria-live="polite">
-            {STAGES.map((s, i) => (
-              <li key={s} className={`flex items-center gap-3 text-[15px] ${i <= stage ? "text-ink" : "text-stone-400"}`}>
-                <span className={`flex h-6 w-6 items-center justify-center rounded-full ${i < stage ? "bg-ai text-white" : i === stage ? "bg-ai-soft text-ai" : "bg-stone-100"}`}>
-                  {i < stage ? (
-                    <Check size={14} />
-                  ) : i === stage ? (
-                    <span className="flex gap-0.5">
-                      <span className="dot h-1 w-1 rounded-full bg-current" />
-                      <span className="dot h-1 w-1 rounded-full bg-current" />
-                      <span className="dot h-1 w-1 rounded-full bg-current" />
-                    </span>
-                  ) : null}
-                </span>
-                {s}
-              </li>
-            ))}
-          </ol>
+          <div className="rise mt-4 overflow-hidden rounded-[28px] bg-white ring-1 ring-stone-200/80" aria-live="polite">
+            <div className="h-1 w-full overflow-hidden bg-stone-100">
+              <div className="h-full bg-gradient-to-r from-sky-500 via-violet-500 to-fuchsia-500 transition-all duration-700" style={{ width: `${(stage + 1) * 33}%` }} />
+            </div>
+            <ol className="flex flex-col gap-3 p-5">
+              {STAGES.map((s, i) => (
+                <li key={s} className={`flex items-center gap-3 text-[15px] ${i <= stage ? "font-medium text-ink" : "text-stone-400"}`}>
+                  <span className={`flex h-7 w-7 items-center justify-center rounded-full ${i < stage ? "bg-emerald-500 text-white" : i === stage ? "bg-ai-soft text-ai" : "bg-stone-100"}`}>
+                    {i < stage ? (
+                      <Check size={15} />
+                    ) : i === stage ? (
+                      <span className="flex gap-0.5">
+                        <span className="dot h-1 w-1 rounded-full bg-current" />
+                        <span className="dot h-1 w-1 rounded-full bg-current" />
+                        <span className="dot h-1 w-1 rounded-full bg-current" />
+                      </span>
+                    ) : null}
+                  </span>
+                  {s}
+                </li>
+              ))}
+            </ol>
+          </div>
         ) : null}
-
         {res ? (
-          <div className="mt-5 flex flex-col gap-4" aria-live="polite">
+          <div className="mt-4 flex flex-col gap-4" aria-live="polite">
 
             {/* ① Fixed rule layer: shown first, never waits for the model */}
             {callHits.length ? (
               <section className="rise flex flex-col gap-2 rounded-3xl bg-shu-soft p-4 ring-1 ring-shu/20">
-                <p className="px-1 text-sm font-semibold text-shu">Don&apos;t wait. Call now.</p>
+                <p className="flex items-center gap-2 px-1 text-sm font-bold text-shu">
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-shu" /> Don&apos;t wait. Call now.
+                </p>
                 {callHits.map((k) => (
                   <CallButton key={k} kind={k} big />
                 ))}
@@ -314,11 +337,11 @@ export default function Home() {
 
             {!shownItem && !offline ? (
               <section className="rise flex flex-col gap-3">
-                <p className="px-1 text-[15px] font-medium text-ink">
+                <p className="px-1 text-[17px] font-bold text-ink">
                   {skipped.length ? "Sorry. Is it one of these?" : res.result?.item_id === "none" ? "Sounds like you're OK. Need something? Which is closest?" : "Which is closest?"}
                 </p>
                 {alternatives.length ? (
-                  <ul className="divide-y divide-stone-100 overflow-hidden rounded-2xl bg-white ring-1 ring-stone-200/80">
+                  <ul className="divide-y divide-stone-100 overflow-hidden rounded-3xl bg-white ring-1 ring-stone-200/80">
                     {alternatives.map((a) => (
                       <li key={a.id}>
                         <ItemRow item={a} onClick={() => setOverride(a.id)} />
@@ -328,7 +351,8 @@ export default function Home() {
                 ) : null}
                 <div className="flex flex-wrap gap-2">
                   {CATEGORIES.map((c) => (
-                    <button key={c.id} type="button" onClick={() => setSheet(c.id)} className="rounded-full bg-white px-3 py-1.5 text-sm text-stone-700 ring-1 ring-stone-200">
+                    <button key={c.id} type="button" onClick={() => setSheet(c.id)} className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold ring-1 ${hue(c.id).tint} ${hue(c.id).ink} ${hue(c.id).ring}`}>
+                      <span className={`h-1.5 w-1.5 rounded-full ${hue(c.id).dot}`} />
                       {c.label}
                     </button>
                   ))}
@@ -368,4 +392,8 @@ export default function Home() {
       ) : null}
     </main>
   );
+}
+
+function SectionTitle({ children }: { children: React.ReactNode }) {
+  return <h2 className="px-1 text-[13px] font-bold tracking-[0.06em] text-stone-500 uppercase">{children}</h2>;
 }
