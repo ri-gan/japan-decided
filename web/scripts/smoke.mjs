@@ -124,6 +124,15 @@ await step("offline: SOS opens from the service worker cache", async () => {
   await ctx.setOffline(false);
 });
 
+await step("offline: a card never opened before still opens and works", async () => {
+  await ctx.setOffline(true);
+  await page.goto(BASE + "/card/onsen");
+  await page.getByText("Wash your whole body").waitFor();
+  await page.getByRole("button", { name: /Show full screen/ }).click();
+  await page.getByRole("dialog").waitFor();
+  await ctx.setOffline(false);
+});
+
 await browser.close();
 for (const r of results) console.log(r.join("  "));
 const ignorable = (m) => /Failed to load resource|ERR_INTERNET_DISCONNECTED/.test(m);
