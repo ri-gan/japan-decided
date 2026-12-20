@@ -70,7 +70,8 @@ export function Card({ item, say, meta, onNotThis, h1 }: { item: CatalogItem; sa
   const built = item.id === "allergy" ? buildAllergy(profile.allergies, profile.severe, c) : item.id === "diet" ? (profile.diet ? buildDiet(profile.diet, c) : null) : taxiDest ? buildTaxi(taxiDest, c) : null;
   const [notice, setNotice] = useState<string | null>(null);
   const ja = built?.ja ?? item.show_ja;
-  const meaning = built?.meaning ?? at<string>(c.show, item.id);
+  // A Japanese reader already reads the Japanese line itself: no second line with the same meaning.
+  const meaning = lang === "ja" ? undefined : built?.meaning ?? at<string>(c.show, item.id);
   // The model writes its one-line summary in English only.
   const sayLine = lang === "en" ? say : undefined;
   const big = built?.big;
@@ -282,7 +283,7 @@ const MAP_SOURCES = new Set(["Google Maps", "Coin Locker Navi"]);
 
 // Decodes the Japanese the traveller will see on the spot (panel buttons, bin labels).
 function SignTable({ id }: { id: string }) {
-  const { t, c } = useT();
+  const { t, c, lang } = useT();
   const sign = SIGNS[id];
   const text = c.signs[sign.text];
   return (
@@ -292,7 +293,8 @@ function SignTable({ id }: { id: string }) {
         {sign.rows.map((r, i) => (
           <div key={r.ja} className={`grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-3 px-4 py-2.5 ${r.warn ? "bg-red-50" : "bg-white"}`}>
             <dt lang="ja" className="text-[17px] font-bold text-ink">{r.ja}</dt>
-            <dd className={`text-sm ${r.warn ? "font-semibold text-red-700" : "text-stone-600"}`}>{text.rows[i]}</dd>
+            {/* In Japanese the label already says it; keep only the warnings (e.g. 呼出 is not flush). */}
+            <dd className={`text-sm ${r.warn ? "font-semibold text-red-700" : "text-stone-600"}`}>{lang === "ja" && !r.warn ? "" : text.rows[i]}</dd>
           </div>
         ))}
       </dl>

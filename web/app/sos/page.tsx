@@ -66,7 +66,7 @@ export default function SosPage() {
                 <span lang="ja" className="block text-[1.15rem] leading-snug font-bold text-ink">
                   {p.ja}
                 </span>
-                <span className="mt-0.5 block text-[13px] text-stone-600">{meaning(i)}</span>
+                {lang === "ja" ? null : <span className="mt-0.5 block text-[13px] text-stone-600">{meaning(i)}</span>}
               </button>
               <button type="button" onClick={() => play(p.ja)} aria-label={`${T.play}: ${meaning(i)}`} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-ink ring-1 ring-amber-200 active:bg-amber-50">
                 <Speaker size={17} />
@@ -93,7 +93,7 @@ export default function SosPage() {
         <External size={18} />
       </a>
 
-      {show !== null ? <ShowSheet ja={SOS_PHRASES[show].ja} meaning={meaning(show)} context={T.emergency} onClose={() => setShow(null)} /> : null}
+      {show !== null ? <ShowSheet ja={SOS_PHRASES[show].ja} meaning={lang === "ja" ? undefined : meaning(show)} context={T.emergency} onClose={() => setShow(null)} /> : null}
     </main>
   );
 }

@@ -12,7 +12,7 @@ import { ArrowRight, Expand } from "../components/Icons";
 // Filled once, stored only on this phone, reused by the taxi, allergy and diet cards.
 export function MyCards() {
   const { profile, setProfile } = useStore();
-  const { t, c } = useT();
+  const { t, c, lang } = useT();
   const [hotel, setHotel] = useState<string | null>(null);
   const [showing, setShowing] = useState<(Built & { context: string }) | null>(null);
   const hotelValue = hotel ?? profile.hotel;
@@ -84,7 +84,7 @@ export function MyCards() {
         </div>
       ))}
 
-      {showing ? <ShowSheet ja={showing.ja} meaning={showing.meaning} big={showing.big} context={showing.context} onClose={() => setShowing(null)} /> : null}
+      {showing ? <ShowSheet ja={showing.ja} meaning={lang === "ja" ? undefined : showing.meaning} big={showing.big} context={showing.context} onClose={() => setShowing(null)} /> : null}
     </section>
   );
 }
