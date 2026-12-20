@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { catalogById } from "@/lib/catalog";
+import { useStore } from "@/lib/client";
+import { t } from "@/lib/i18n";
 import { ArrowRight } from "./Icons";
 
 // Uses the phone's clock only. Nothing is sent anywhere.
@@ -56,6 +58,7 @@ export function ResultNudge({ id }: { id: string }) {
 // Home: what people usually need at this hour.
 export function RightNow() {
   const minute = useMinute();
+  const T = t(useStore().lang);
   if (minute < 0) return null;
   const h = Math.floor(minute / 60);
   const ids = h >= 22 || h < 1 ? ["last_train", "taxi"] : h >= 1 && h < 5 ? ["taxi", "hotline"] : [];
@@ -64,7 +67,7 @@ export function RightNow() {
   return (
     <section className="mt-7" aria-label="Right now">
       <p className="px-1 text-[13px] font-bold text-ink">
-        Right now <span className="tnum ml-1 font-semibold text-stone-500">{hhmm(minute)}</span>
+        {T.rightNow} <span className="tnum ml-1 font-semibold text-stone-500">{hhmm(minute)}</span>
       </p>
       <div className="mt-2 grid grid-cols-2 gap-2">
         {items.map((it) => (
