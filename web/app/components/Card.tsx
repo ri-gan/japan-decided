@@ -8,6 +8,7 @@ import { ALLERGENS, DIETS, SHOW_EN, buildAllergy, buildDiet, buildTaxi, type Bui
 import { hue } from "@/lib/theme";
 import { catalogById } from "@/lib/catalog";
 import { PLAN_B, SIGNS } from "@/lib/signs";
+import { NEXT_STEPS } from "@/lib/next";
 import { speak, SPEAK_MSG, useStore } from "@/lib/client";
 import { ArrowRight, Bookmark, CATEGORY_ICON, Expand, External, Phone, Share, Speaker } from "./Icons";
 import { ShowSheet } from "./ShowSheet";
@@ -152,6 +153,19 @@ export function Card({ item, say, meta, onNotThis, h1 }: { item: CatalogItem; sa
             <span className="tnum flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-sm font-bold text-white">1</span>
             <p className="pt-0.5 text-[16px] leading-relaxed font-medium text-ink">{item.first_step}</p>
           </div>
+          {NEXT_STEPS[item.id] ? (
+            <>
+              <p className="mt-4 text-[11px] font-semibold tracking-wide text-stone-500 uppercase">Then</p>
+              <ol className="mt-1.5 space-y-2">
+                {NEXT_STEPS[item.id].map((s, i) => (
+                  <li key={s} className="flex gap-3">
+                    <span className="tnum flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-bold text-stone-600 ring-1 ring-stone-300">{i + 2}</span>
+                    <p className="pt-0.5 text-[15px] leading-relaxed text-stone-700">{s}</p>
+                  </li>
+                ))}
+              </ol>
+            </>
+          ) : null}
         </div>
 
         {ja ? (
