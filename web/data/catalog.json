@@ -238,12 +238,12 @@
   "category": "manners",
   "card": "use",
   "title": "No bin nearby",
-  "first_step": "Carry it with you until you find a bin.",
+  "first_step": "Bins are usually at convenience stores and stations. Open the map to find the nearest one.",
   "show_ja": "ゴミ箱はどこにありますか？",
-  "url": null,
-  "source": "none",
-  "url_note": "No official page about public bins was found on JNTO or Japan Tourism Agency pages fetched; url is null.",
-  "checked_at": "2026-12-18",
+  "url": "https://www.google.com/maps/search/?api=1&query=convenience+store",
+  "source": "Google Maps",
+  "url_note": "Google Maps URL scheme (same pattern as the toilet and ATM cards), no API key; opens a live search for convenience stores near the user. Public street bins are rare in Japan; convenience stores and stations are where bins usually are.",
+  "checked_at": "2026-12-20",
   "sponsored": false
  },
  {
