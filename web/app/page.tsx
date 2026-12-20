@@ -107,7 +107,16 @@ export default function Home() {
       </header>
 
       {!active ? (
-        <section className="rise mt-10">
+        <section className="rise mt-8">
+          <div className="mb-5 flex flex-wrap items-center gap-1.5 text-xs">
+            <span className="rounded-full bg-ink px-2.5 py-1 font-bold tracking-wide text-white">2026 rules</span>
+            <Link href="/card/taxfree_refund" className="rounded-full bg-white px-2.5 py-1 font-medium text-stone-700 ring-1 ring-stone-200">
+              Tax-free is now a refund
+            </Link>
+            <Link href="/card/departure_tax" className="rounded-full bg-white px-2.5 py-1 font-medium text-stone-700 ring-1 ring-stone-200">
+              Departure tax ¥3,000
+            </Link>
+          </div>
           <h1 className="text-[2.1rem] leading-[1.1] font-semibold tracking-tight text-ink">
             What&apos;s the problem?
             <br />
