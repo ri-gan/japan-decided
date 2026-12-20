@@ -46,7 +46,9 @@ GPU のない PC で、どの入力にも分類のチップしか出ないとき
 ## 画面
 | URL | 中身 |
 |---|---|
-| `/` | 一行入力（音声入力あり）、例文、8つのトピック、保存したカード、最近の質問 |
+| `/` | 一行入力（音声入力あり）、例文、8つのトピック、保存したカード、最近の質問、言語切替 |
+| `/leaving` | 出国前チェックリストと、免税品の「税関確認まで残り何日」 |
+| `/saved` | 保存したカード |
 | `/sos` | 119 / 110 / 訪日客ホットライン、周りの人に見せる日本語（全画面・読み上げ） |
 | `/catalog` | 40件の行き先を検索 |
 | `/card/<id>` | カード1枚（共有用の URL） |
@@ -60,6 +62,8 @@ GPU のない PC で、どの入力にも分類のチップしか出ないとき
 
 固定ルール層（119/110/防災）は、どのモードでも同じに動く。モデルが答えたが検証で落ちたとき、2.5 秒に間に合わなかったときは、これまでどおりトピックから選ぶ画面になる（近傍検索ではごまかさない）。
 
+近傍検索は、上位候補の得点が 0.5 未満、または2位との差が 1.2 倍未満のとき答えを出さず、候補を並べる（評価151件で回答136件・正解130件）。
+
 学習データを変えたら `python3 scripts/make_demo_index.py` で `web/data/demo_index.json` を作り直す。
 
 ## 評価をやり直すとき（Python 3）
@@ -67,6 +71,15 @@ GPU のない PC で、どの入力にも分類のチップしか出ないとき
 python3 scripts/eval_openai.py ollama_q4km --base http://127.0.0.1:11434/v1 --model japan-decided --system off
 ```
 結果は `data/results/ollama_q4km.txt`。2026-12-18 に Mac（Apple Silicon）で測った値: 行き先 93%、緊急 10/10、税ルール 30/30、応答の中央値 1.22 秒。
+
+## 画面の通しテストとデモ動画
+```bash
+cd web && npm run build && DEMO_MODE=on npx next start -p 3123
+# 別のターミナルで
+node scripts/smoke.mjs http://localhost:3123 shots      # 10項目（オフラインの SOS を含む）
+node scripts/record_demo.mjs http://localhost:3123 video # 約45秒の画面録画（webm）
+ffmpeg -i video/*.webm -vf "crop=390:664:0:0,scale=780:1328:flags=lanczos" -c:v libx264 -pix_fmt yuv420p demo.mp4
+```
 
 ## 固定ルール層の確認
 ```bash

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Noto_Sans_JP } from "next/font/google";
 import { BottomNav } from "./components/BottomNav";
+import { ServiceWorker } from "./components/ServiceWorker";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         {children}
         <BottomNav />
+        <ServiceWorker />
       </body>
     </html>
   );

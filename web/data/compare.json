@@ -2,7 +2,7 @@
  "recorded": "2026-12-18",
  "eval_rows": 151,
  "base_model": "Qwen3-4B-Base",
- "trained_model": "Qwen3-4B-Base + Adaption LoRA (4-bit)",
+ "trained_model": "Qwen3-4B-Base + Adaption LoRA (4-bit, Ollama: the setup used in the demo)",
  "metrics": [
   {
    "label": "Right destination",
@@ -12,7 +12,7 @@
   {
    "label": "Emergencies caught by the model",
    "base": "5 / 10",
-   "trained": "9 / 10"
+   "trained": "10 / 10"
   },
   {
    "label": "2026 tax rules",
@@ -22,7 +22,7 @@
   {
    "label": "Answer time (median)",
    "base": "3.0 s",
-   "trained": "1.6 s"
+   "trained": "1.2 s"
   }
  ],
  "examples": [
@@ -99,5 +99,5 @@
    }
   }
  ],
- "note": "The one emergency the trained model rated 'high' instead of 'emergency' (a tsunami warning) is still caught by the fixed rule layer, which shows Safety tips without waiting for the model."
+ "note": "After: the 4-bit model in Ollama, the same setup as the demo (Apple Silicon Mac, 2026-12-18). Before: the untrained base model in bf16 on the same Mac. The fixed rule layer catches emergencies on its own as well, without waiting for the model."
 }

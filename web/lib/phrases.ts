@@ -27,7 +27,7 @@ export const SHOW_EN: Record<string, string> = {
   embassy: "I lost my passport. I'd like to file a loss report.",
   typhoon: "Is this train running?",
   heat: "I feel sick from the heat. Is there somewhere I can rest?",
-  taxfree_airport: "Where can I do the tax-free procedure?",
+  taxfree_airport: "Where is the tax-free procedure kiosk?",
   leftover_cash: "Can I pay in cash and put the rest on a card?",
 };
 
@@ -38,4 +38,63 @@ export const SOS_PHRASES: { ja: string; en: string }[] = [
   { ja: "助けてください。", en: "Please help me." },
   { ja: "日本語が話せません。英語を話せる人はいますか？", en: "I can't speak Japanese. Does anyone speak English?" },
   { ja: "ここの住所を教えてください。", en: "Please tell me the address of this place." },
+];
+
+// ---------- Phrase builders: the traveller fills a blank from a fixed list; nothing is generated ----------
+export type Opt = { id: string; ja: string; en: string };
+
+// Japan's 9 mandatory allergen labels (incl. cashew from Apr 2026) + common extras.
+export const ALLERGENS: Opt[] = [
+  { id: "peanut", ja: "落花生（ピーナッツ）", en: "peanuts" },
+  { id: "shrimp", ja: "えび", en: "shrimp" },
+  { id: "crab", ja: "かに", en: "crab" },
+  { id: "walnut", ja: "くるみ", en: "walnuts" },
+  { id: "cashew", ja: "カシューナッツ", en: "cashews" },
+  { id: "wheat", ja: "小麦", en: "wheat" },
+  { id: "buckwheat", ja: "そば", en: "buckwheat (soba)" },
+  { id: "egg", ja: "卵", en: "eggs" },
+  { id: "milk", ja: "乳製品", en: "dairy" },
+  { id: "soy", ja: "大豆", en: "soy" },
+  { id: "sesame", ja: "ごま", en: "sesame" },
+  { id: "fish", ja: "魚", en: "fish" },
+  { id: "shellfish", ja: "貝類", en: "shellfish" },
+];
+
+export const DIETS: Opt[] = [
+  { id: "vegetarian", ja: "肉と魚は食べられません。", en: "I can't eat meat or fish." },
+  { id: "vegan", ja: "肉、魚、卵、乳製品は食べられません。", en: "I can't eat meat, fish, eggs or dairy." },
+  { id: "halal", ja: "豚肉とアルコールは食べられません。", en: "I can't eat pork or anything with alcohol." },
+];
+
+export type Built = { ja: string; en: string; big?: string };
+
+export function buildAllergy(ids: string[], severe: boolean): Built | null {
+  const picked = ALLERGENS.filter((a) => ids.includes(a.id));
+  if (!picked.length) return null;
+  const ja = picked.map((a) => a.ja).join("・");
+  const en = picked.map((a) => a.en).join(", ");
+  return {
+    ja: `${ja}のアレルギーがあります。${severe ? "少量でも危険です。" : ""}${ja}を使っていない料理はありますか？`,
+    en: `I'm allergic to ${en}.${severe ? " Even a small amount is dangerous." : ""} Do you have dishes without it?`,
+  };
+}
+
+export function buildDiet(id: string): Built | null {
+  const d = DIETS.find((x) => x.id === id);
+  return d ? { ja: `${d.ja}食べられる料理はありますか？`, en: `${d.en} Is there anything I can eat?` } : null;
+}
+
+export function buildTaxi(dest: string): Built | null {
+  const d = dest.trim();
+  return d ? { ja: "ここまでお願いします。", en: "Please take me here.", big: d } : null;
+}
+
+// Staff answer by tapping; the traveller reads the English.
+export const STAFF_REPLIES: Opt[] = [
+  { id: "yes", ja: "はい", en: "Yes" },
+  { id: "no", ja: "いいえ", en: "No" },
+  { id: "wait", ja: "少々お待ちください", en: "Please wait a moment" },
+  { id: "there", ja: "あちらです", en: "It's over there (follow their hand)" },
+  { id: "none", ja: "ありません", en: "We don't have it" },
+  { id: "unknown", ja: "わかりません", en: "I don't know" },
 ];

@@ -2,13 +2,15 @@
 
 // Browser-only helpers: saved cards + recent questions (localStorage, never sent anywhere),
 // text-to-speech for the Japanese line, and voice input.
+import type { Lang } from "./i18n";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 // ---------- localStorage store ----------
 type Recent = { q: string; item_id: string | null; at: number };
-type State = { saved: string[]; recent: Recent[] };
+export type Purchase = { id: string; shop: string; date: string }; // date: YYYY-MM-DD
+type State = { saved: string[]; recent: Recent[]; purchases: Purchase[]; done: string[]; lang: Lang };
 const KEY = "jd:v1";
-const EMPTY: State = { saved: [], recent: [] };
+const EMPTY: State = { saved: [], recent: [], purchases: [], done: [], lang: "en" };
 let cache: State | null = null;
 const listeners = new Set<() => void>();
 
@@ -45,22 +47,47 @@ export function useStore() {
     write({ ...s, recent });
   }, []);
   const clearRecent = useCallback(() => write({ ...read(), recent: [] }), []);
-  return { ...state, toggleSaved, addRecent, clearRecent };
+  const addPurchase = useCallback((shop: string, date: string) => {
+    const s = read();
+    const p = { id: `${Date.now()}`, shop: shop.trim() || "Tax-free shop", date };
+    write({ ...s, purchases: [...s.purchases, p].sort((a, b) => a.date.localeCompare(b.date)) });
+  }, []);
+  const removePurchase = useCallback((id: string) => {
+    const s = read();
+    write({ ...s, purchases: s.purchases.filter((p) => p.id !== id) });
+  }, []);
+  const toggleDone = useCallback((id: string) => {
+    const s = read();
+    write({ ...s, done: s.done.includes(id) ? s.done.filter((x) => x !== id) : [...s.done, id] });
+  }, []);
+  const setLang = useCallback((lang: Lang) => write({ ...read(), lang }), []);
+  return { ...state, setLang, toggleSaved, addRecent, clearRecent, addPurchase, removePurchase, toggleDone };
 }
 
 // ---------- speech out ----------
-export function speak(text: string, lang = "ja-JP") {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
+// Returns "ok", "no_voice" (the device has no voice for this language, e.g. Windows without
+// the Japanese pack) or "unsupported", so the UI can say so instead of failing silently.
+export type SpeakResult = "ok" | "no_voice" | "unsupported";
+export function speak(text: string, lang = "ja-JP"): SpeakResult {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return "unsupported";
   const synth = window.speechSynthesis;
   synth.cancel();
+  const voices = synth.getVoices();
+  const voice = voices.find((v) => v.lang.replace("_", "-").toLowerCase().startsWith(lang.slice(0, 2)));
+  // Voices load lazily; an empty list means "not known yet", so try anyway.
+  if (voices.length && !voice) return "no_voice";
   const u = new SpeechSynthesisUtterance(text);
   u.lang = lang;
   u.rate = 0.9;
-  const voice = synth.getVoices().find((v) => v.lang.replace("_", "-").startsWith(lang.slice(0, 2)));
   if (voice) u.voice = voice;
   synth.speak(u);
-  return true;
+  return "ok";
 }
+
+export const SPEAK_MSG: Record<Exclude<SpeakResult, "ok">, string> = {
+  no_voice: "This device has no Japanese voice. Show the screen instead.",
+  unsupported: "Audio isn't available in this browser. Show the screen instead.",
+};
 
 // ---------- speech in ----------
 type Rec = {

@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useState } from "react";
 import type { CatalogItem, Engine, Urgency } from "@/lib/types";
 import { CATEGORY_LABEL, CONSTRAINT_LABEL, PHONE, URGENCY_LABEL } from "@/lib/constants";
-import { SHOW_EN } from "@/lib/phrases";
+import { ALLERGENS, DIETS, SHOW_EN, buildAllergy, buildDiet, buildTaxi, type Built } from "@/lib/phrases";
 import { hue } from "@/lib/theme";
-import { speak, useStore } from "@/lib/client";
+import { speak, SPEAK_MSG, useStore } from "@/lib/client";
 import { ArrowRight, Bookmark, CATEGORY_ICON, Expand, External, Phone, Share, Sparkle, Speaker } from "./Icons";
 import { ShowSheet } from "./ShowSheet";
 
@@ -61,7 +61,20 @@ export function Card({ item, say, meta, onNotThis }: { item: CatalogItem; say?: 
   const callKind = item.id === "call_110" ? "call_110" : "call_119";
   const Icon = CATEGORY_ICON[item.category] ?? CATEGORY_ICON.none;
   const h = hue(item.category);
-  const en = SHOW_EN[item.id];
+  const [built, setBuilt] = useState<Built | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const ja = built?.ja ?? item.show_ja;
+  const en = built?.en ?? SHOW_EN[item.id];
+  const big = built?.big;
+
+  function play() {
+    if (!ja) return;
+    const r = speak(big ? `${big}。${ja}` : ja);
+    if (r !== "ok") {
+      setNotice(SPEAK_MSG[r]);
+      setTimeout(() => setNotice(null), 3500);
+    }
+  }
 
   async function share() {
     const url = `${location.origin}/card/${item.id}`;
@@ -140,24 +153,38 @@ export function Card({ item, say, meta, onNotThis }: { item: CatalogItem; say?: 
           </div>
         </div>
 
-        {item.show_ja ? (
+        {ja ? (
           <div className="mt-5 overflow-hidden rounded-2xl bg-kin ring-1 ring-amber-200/70">
             <div className="flex items-center justify-between px-4 pt-3.5">
               <Overline className="text-amber-800">Show staff · 日本語</Overline>
             </div>
+            <Builder id={item.id} onChange={setBuilt} />
+            {big ? <p className="mx-4 mt-2 rounded-xl bg-white px-3 py-2 text-2xl font-bold break-words text-ink">{big}</p> : null}
             <p lang="ja" className="px-4 pt-2 text-[1.35rem] leading-[1.55] font-bold text-ink">
-              {item.show_ja}
+              {ja}
             </p>
             {en ? <p className="px-4 pt-1.5 text-sm leading-relaxed text-stone-600">{en}</p> : null}
+            {notice ? (
+              <p role="status" className="mx-4 mt-2 rounded-lg bg-ink px-3 py-2 text-xs text-white">
+                {notice}
+              </p>
+            ) : null}
             <div className="mt-3.5 grid grid-cols-[1fr_auto] gap-2 border-t border-amber-200/70 bg-amber-50/60 p-2.5">
               <button type="button" onClick={() => setShowing(true)} className="flex items-center justify-center gap-2 rounded-xl bg-ink py-2.5 text-sm font-semibold text-white active:bg-black">
                 <Expand size={17} /> Show full screen
               </button>
-              <button type="button" onClick={() => speak(item.show_ja!)} className="flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-ink ring-1 ring-amber-200 active:bg-amber-50" aria-label="Play the Japanese aloud">
+              <button type="button" onClick={play} className="flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-ink ring-1 ring-amber-200 active:bg-amber-50" aria-label="Play the Japanese aloud">
                 <Speaker size={17} /> Play
               </button>
             </div>
           </div>
+        ) : null}
+
+        {["taxfree_refund", "taxfree_airport", "departure_tax"].includes(item.id) ? (
+          <Link href="/leaving" className="mt-5 flex items-center justify-between rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800 ring-1 ring-emerald-200">
+            <span>Leaving Japan checklist + 90-day tracker</span>
+            <ArrowRight size={15} />
+          </Link>
         ) : null}
 
         <div className="mt-5">
@@ -204,9 +231,91 @@ export function Card({ item, say, meta, onNotThis }: { item: CatalogItem; say?: 
         </div>
       ) : null}
 
-      {showing && item.show_ja ? <ShowSheet ja={item.show_ja} en={en} context={item.title} onClose={() => setShowing(false)} /> : null}
+      {showing && ja ? <ShowSheet ja={ja} en={en} big={big} context={item.title} onClose={() => setShowing(false)} /> : null}
     </article>
   );
+}
+
+// Lets the traveller fill in the blank in the Japanese: which allergen, which diet, where to go.
+function Builder({ id, onChange }: { id: string; onChange: (b: Built | null) => void }) {
+  const [picked, setPicked] = useState<string[]>([]);
+  const [severe, setSevere] = useState(false);
+  const [diet, setDiet] = useState("vegetarian");
+  const [dest, setDest] = useState("");
+
+  if (id === "allergy") {
+    const update = (ids: string[], sev: boolean) => {
+      setPicked(ids);
+      setSevere(sev);
+      onChange(buildAllergy(ids, sev));
+    };
+    return (
+      <div className="px-4 pt-2">
+        <p className="text-xs font-semibold text-stone-600">Tap what you can&apos;t eat — the Japanese updates:</p>
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {ALLERGENS.map((a) => {
+            const on = picked.includes(a.id);
+            return (
+              <button
+                key={a.id}
+                type="button"
+                aria-pressed={on}
+                onClick={() => update(on ? picked.filter((x) => x !== a.id) : [...picked, a.id], severe)}
+                className={`rounded-full px-3 py-1.5 text-xs font-semibold ring-1 transition ${on ? "bg-ink text-white ring-ink" : "bg-white text-stone-700 ring-amber-200"}`}
+              >
+                {a.en}
+              </button>
+            );
+          })}
+        </div>
+        <label className="mt-2.5 flex items-center gap-2 text-xs font-semibold text-stone-700">
+          <input type="checkbox" checked={severe} onChange={(e) => update(picked, e.target.checked)} className="h-4 w-4 accent-shu" />
+          Severe — even a trace is dangerous
+        </label>
+      </div>
+    );
+  }
+  if (id === "diet") {
+    return (
+      <div className="flex gap-1.5 px-4 pt-2" role="radiogroup" aria-label="Your diet">
+        {DIETS.map((d) => (
+          <button
+            key={d.id}
+            type="button"
+            role="radio"
+            aria-checked={diet === d.id}
+            onClick={() => {
+              setDiet(d.id);
+              onChange(buildDiet(d.id));
+            }}
+            className={`flex-1 rounded-full px-3 py-1.5 text-xs font-semibold capitalize ring-1 ${diet === d.id ? "bg-ink text-white ring-ink" : "bg-white text-stone-700 ring-amber-200"}`}
+          >
+            {d.id}
+          </button>
+        ))}
+      </div>
+    );
+  }
+  if (id === "taxi") {
+    return (
+      <div className="px-4 pt-2">
+        <label htmlFor="taxi-dest" className="text-xs font-semibold text-stone-600">
+          Paste your hotel&apos;s name or address (Japanese works best):
+        </label>
+        <input
+          id="taxi-dest"
+          value={dest}
+          onChange={(e) => {
+            setDest(e.target.value);
+            onChange(buildTaxi(e.target.value));
+          }}
+          placeholder="e.g. 東京都台東区浅草2-3-1"
+          className="mt-1.5 w-full rounded-xl bg-white px-3 py-2.5 text-base ring-1 ring-amber-200 outline-none focus:ring-2 focus:ring-ai"
+        />
+      </div>
+    );
+  }
+  return null;
 }
 
 export function ItemRow({ item, onClick }: { item: CatalogItem; onClick?: () => void }) {

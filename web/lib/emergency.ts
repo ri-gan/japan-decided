@@ -5,6 +5,9 @@
 export type EmergencyHit = "call_119" | "call_110" | "safety_tips";
 
 const P = (s: string) => new RegExp(s, "i");
+// Chinese / Japanese / Korean keywords for visitors who type in their own language. No \b: CJK
+// has no word boundaries. Kept to unambiguous emergency words.
+const CJK = (...words: string[]) => new RegExp(words.join("|"));
 
 const RULES: { hit: EmergencyHit; patterns: RegExp[] }[] = [
   {
@@ -46,6 +49,8 @@ const RULES: { hit: EmergencyHit; patterns: RegExp[] }[] = [
       P(String.raw`\b(drown(ed|ing)?(?! in)|chest pain|heart attack|stroke|overdose)\b`),
       P(String.raw`\bpull\w* (him|her|them)? ?(out|from)\b.*\b(water|pool|sea|river|bath)\b`),
       P(String.raw`\b(floating|went|go|went under|under) (face down|under water|underwater)\b`),
+      CJK("救命", "救护车", "救護車", "救急車", "着火", "著火", "失火", "火灾", "火災", "火事", "昏倒", "晕倒", "暈倒", "不能呼吸", "无法呼吸", "無法呼吸", "息をしていない", "意識がない", "流血不止", "心脏病", "心臟病"),
+      CJK("살려\\s?주세요", "구급차", "불이야", "불났", "불이 났", "숨을 (안|못) 쉬", "의식이 없", "쓰러졌"),
     ],
   },
   {
@@ -72,6 +77,7 @@ const RULES: { hit: EmergencyHit; patterns: RegExp[] }[] = [
       P(String.raw`\b(not going anywhere|fighting with)\b`),
       P(String.raw`\b(kidnap\w*|abduct\w*)\b`),
       P(String.raw`\b(staring|watching) (at |up at )?(me|us|our)\b.*\b(gate|window|door|latch)\b`),
+      CJK("报警", "報警", "抢劫", "搶劫", "小偷", "跟踪我", "跟蹤我", "泥棒", "ひったくり", "つけられて", "강도", "도둑", "따라오", "경찰"),
     ],
   },
   {
@@ -82,6 +88,7 @@ const RULES: { hit: EmergencyHit; patterns: RegExp[] }[] = [
       P(String.raw`\b(shak\w*|swaying|rocking)\b.*\b(building|floor|ground|bed|room|hotel)\b`),
       P(String.raw`\b(evacuat\w*|emergency alert|alert on (my )?phone|alarm on (my )?phone|phone\w* (is |are |all )?(screaming|blaring|alarm\w*|buzzing))\b`),
       P(String.raw`\b(siren|warning) (in japanese|on (the )?(tv|phone|speaker))\b`),
+      CJK("地震", "海啸", "海嘯", "津波", "避难", "避難", "지진", "쓰나미", "대피"),
     ],
   },
 ];

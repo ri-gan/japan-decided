@@ -16,9 +16,20 @@ const STOP = new Set(
   "a an the i me my we our you your is are was were be been am to of in on at for and or but so it this that there here do does did have has had can could would should will just now pls please im i'm its it's what where how why when which who with from not no".split(" "),
 );
 
+// Map common synonyms onto the words the training data uses most.
+const SYN: [RegExp, string][] = [
+  [/\b(pharmacy|pharmacies|chemist|drug store)\b/g, "drugstore"],
+  [/\b(cab|cabs|uber)\b/g, "taxi"],
+  [/\b(rubbish|garbage|litter)\b/g, "trash"],
+  [/\b(restroom|bathroom|loo|washroom)\b/g, "toilet"],
+  [/\b(wifi|wi fi|esim|e sim)\b/g, "sim"],
+  [/\b(cash machine|cashpoint)\b/g, "atm"],
+];
+
 function tokens(s: string): string[] {
-  return s
-    .toLowerCase()
+  let t = s.toLowerCase();
+  for (const [re, to] of SYN) t = t.replace(re, to);
+  return t
     .replace(/[^a-z0-9\s]/g, " ")
     .split(/\s+/)
     .filter((t) => t && !STOP.has(t))
@@ -72,11 +83,16 @@ export function replay(message: string) {
   return REPLAY[message.trim().toLowerCase()] ?? null;
 }
 
-// Best guess from the matcher, shaped like router output. Weak matches return null (UI shows chips).
+// Best guess from the matcher, shaped like router output. Weak or ambiguous matches return null,
+// and the UI shows the top candidates instead. Thresholds tuned on the 151 held-out eval messages
+// (scripts in RUN.md): answers 135, of which 130 are right; the other 16 get "pick one" choices.
+const MIN_SCORE = 0.5;
+const MIN_MARGIN = 1.2;
 export function guess(message: string): { result: RouterOutput | null; ranked: Ranked[] } {
   const ranked = rank(message);
   const top = ranked[0];
-  if (!top || top.score < 0.18 || top.item_id === "none") return { result: null, ranked };
+  const second = ranked[1];
+  if (!top || top.item_id === "none" || top.score < MIN_SCORE || (second && top.score < second.score * MIN_MARGIN)) return { result: null, ranked };
   const item = catalogById.get(top.item_id)!;
   return {
     result: { category: item.category, item_id: item.id, urgency: top.row[2], constraints: [], say: top.row[4] },

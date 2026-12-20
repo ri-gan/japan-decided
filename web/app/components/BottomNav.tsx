@@ -3,16 +3,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useStore } from "@/lib/client";
+import { t } from "@/lib/i18n";
 import { Bookmark, Phone, Search, Sparkle } from "./Icons";
 
 // Thumb-reach navigation. SOS lives here, always visible, never covering content.
 export function BottomNav() {
   const path = usePathname();
-  const { saved } = useStore();
+  const { saved, lang } = useStore();
+  const T = t(lang);
   const tabs = [
-    { href: "/", label: "Ask", Icon: Sparkle, active: path === "/" },
-    { href: "/catalog", label: "Browse", Icon: Search, active: path.startsWith("/catalog") || path.startsWith("/card") },
-    { href: "/saved", label: "Saved", Icon: Bookmark, active: path.startsWith("/saved"), badge: saved.length },
+    { href: "/", label: T.ask, Icon: Sparkle, active: path === "/" },
+    { href: "/catalog", label: T.browse, Icon: Search, active: path.startsWith("/catalog") || path.startsWith("/card") },
+    { href: "/saved", label: T.saved, Icon: Bookmark, active: path.startsWith("/saved"), badge: saved.length },
   ];
   const sosActive = path === "/sos";
   return (

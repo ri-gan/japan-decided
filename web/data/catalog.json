@@ -8,8 +8,8 @@
   "show_ja": null,
   "url": "https://services.digital.go.jp/en/visit-japan-web/",
   "source": "Digital Agency",
-  "url_note": "Fetched with curl on 2026-12-18, HTTP 200. Title \"Visit Japan Web | Digital Agency Services\" (curl ends at the same path without trailing slash).",
-  "checked_at": "2026-12-18",
+  "url_note": "Re-fetched 2026-12-20, HTTP 200, title matches the card.",
+  "checked_at": "2026-12-20",
   "sponsored": false
  },
  {
@@ -21,8 +21,8 @@
   "show_ja": "SIMカードかWi-Fiルーターはどこで買えますか？",
   "url": "https://www.japan.travel/en/plan/wifi-and-connectivity/",
   "source": "JNTO",
-  "url_note": "Fetched with curl on 2026-12-18, HTTP 200. Title \"Wi-Fi in Japan | Travel Japan | JNTO\".",
-  "checked_at": "2026-12-18",
+  "url_note": "Re-fetched 2026-12-20, HTTP 200, title matches the card.",
+  "checked_at": "2026-12-20",
   "sponsored": false
  },
  {
@@ -34,8 +34,8 @@
   "show_ja": null,
   "url": "https://www.japan.travel/en/plan/airport-access/",
   "source": "JNTO",
-  "url_note": "Fetched with curl on 2026-12-18, HTTP 200. Title \"Airport Access | Plan | Travel Japan\"; lists Narita, Haneda, Kansai and other airports.",
-  "checked_at": "2026-12-18",
+  "url_note": "Re-fetched 2026-12-20, HTTP 200, title matches the card.",
+  "checked_at": "2026-12-20",
   "sponsored": false
  },
  {
@@ -73,8 +73,8 @@
   "show_ja": "ICカードを買いたいです。売り場はどこですか？",
   "url": "https://www.japan.travel/en/plan/ic-card/",
   "source": "JNTO",
-  "url_note": "Fetched with curl on 2026-12-18, HTTP 200. Title \"IC Travel Cards | Travel Japan | JNTO\"; covers Suica, PASMO, Welcome Suica.",
-  "checked_at": "2026-12-18",
+  "url_note": "Re-fetched 2026-12-20, HTTP 200, title matches the card.",
+  "checked_at": "2026-12-20",
   "sponsored": false
  },
  {
@@ -99,8 +99,8 @@
   "show_ja": "ここまでお願いします。",
   "url": "https://www.japan.travel/en/plan/getting-around/taxis/",
   "source": "JNTO",
-  "url_note": "Fetched with curl on 2026-12-18, HTTP 200. Title \"Taxis in Japan | Japan Transportation | Travel Japan | JNTO\".",
-  "checked_at": "2026-12-18",
+  "url_note": "Re-fetched 2026-12-20, HTTP 200, title matches the card.",
+  "checked_at": "2026-12-20",
   "sponsored": false
  },
  {
@@ -164,8 +164,8 @@
   "show_ja": "肉と魚は食べられません。食べられる料理はありますか？",
   "url": "https://www.japan.travel/en/guide/vegetarian-guide/",
   "source": "JNTO",
-  "url_note": "Fetched with curl on 2026-12-18, HTTP 200. Title \"A Vegetarian and Vegan Guide to Japan\". For halal, JNTO also has https://www.japan.travel/en/plan/muslim-travelers/ (HTTP 200, title \"Muslim Travelers\"). show_ja covers no meat/fish only, not halal.",
-  "checked_at": "2026-12-18",
+  "url_note": "Re-fetched 2026-12-20, HTTP 200, title matches the card.",
+  "checked_at": "2026-12-20",
   "sponsored": false
  },
  {
@@ -177,8 +177,8 @@
   "show_ja": null,
   "url": "https://www.japan.travel/en/guide/japanese-food-etiquette/",
   "source": "JNTO",
-  "url_note": "Fetched with curl on 2026-12-18, HTTP 200. Title \"Japanese Food Etiquette Guide\". The page does not mention tipping; the JNTO manners page (guide/understanding-and-mastering-japanese-manners-and-etiquette/) says tipping is not needed.",
-  "checked_at": "2026-12-18",
+  "url_note": "Re-fetched 2026-12-20, HTTP 200, title matches the card.",
+  "checked_at": "2026-12-20",
   "sponsored": false
  },
  {
@@ -186,12 +186,12 @@
   "category": "shop_money",
   "card": "use",
   "title": "Tax-free is now a refund",
-  "first_step": "Pay tax in store, then get it back after the airport customs check.",
+  "first_step": "Pay tax in store and keep the receipt. Within 90 days, get the customs check at the airport before you leave; the shop then refunds the tax.",
   "show_ja": "免税の手続きをお願いします。",
   "url": "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00028.html",
   "source": "Japan Tourism Agency (MLIT)",
-  "url_note": "Fetched with curl on 2026-12-18, HTTP 200. English traveler page of the Japan Tourism Agency tax-free site; states the refund method applies to purchases from 1 Nov 2026: pay the tax-inclusive price in store, refund after customs confirmation at departure. The design doc URL .../page01_000001_00021.html also returned 200 but is the Japanese version of the same page, so the English one is used here.",
-  "checked_at": "2026-12-18",
+  "url_note": "Re-read 2026-12-20 (HTTP 200). Page states: purchases on or after 1 Nov 2026 use the Refund Method; customs confirmation at a tax-free kiosk within 90 days of purchase; refunds handled by the tax-free shop. Same on customs.go.jp/kaigairyoko/taxrefund/jpn.htm.",
+  "checked_at": "2026-12-20",
   "sponsored": false
  },
  {
@@ -203,8 +203,8 @@
   "show_ja": "このカードは使えますか？ほかの支払い方法はありますか？",
   "url": "https://www.japan.travel/en/plan/currency/",
   "source": "JNTO",
-  "url_note": "Fetched with curl on 2026-12-18, HTTP 200. Title \"Japan Currency Exchange\"; page covers cash, ATMs and card use. It has no section on declined cards specifically.",
-  "checked_at": "2026-12-18",
+  "url_note": "Re-fetched 2026-12-20, HTTP 200, title matches the card.",
+  "checked_at": "2026-12-20",
   "sponsored": false
  },
  {
@@ -229,8 +229,8 @@
   "show_ja": "この荷物をホテルまで送りたいです。",
   "url": "https://www.japan.travel/en/plan/getting-around/luggage-storage/",
   "source": "JNTO",
-  "url_note": "Fetched with curl on 2026-12-18, HTTP 200. Title \"Luggage & Storage\"; describes Hands-Free Travel counters and delivery. The older jnto.go.jp/hands-free-travel/ site returned 404.",
-  "checked_at": "2026-12-18",
+  "url_note": "Re-fetched 2026-12-20, HTTP 200, title matches the card.",
+  "checked_at": "2026-12-20",
   "sponsored": false
  },
  {
@@ -281,8 +281,8 @@
   "show_ja": "タトゥーがありますが、入浴できますか？",
   "url": "https://www.japan.travel/en/guide/how-to-best-enjoy-onsen/",
   "source": "JNTO",
-  "url_note": "Fetched with curl on 2026-12-18, HTTP 200. Title \"How to Best Enjoy Japan's Onsen\"; covers washing before bathing and tattoo policies. (guide/bathing-manners-and-tips/ redirects here.)",
-  "checked_at": "2026-12-18",
+  "url_note": "Re-fetched 2026-12-20, HTTP 200, title matches the card.",
+  "checked_at": "2026-12-20",
   "sponsored": false
  },
  {
@@ -307,8 +307,8 @@
   "show_ja": null,
   "url": "https://www.japan.travel/en/guide/japanese-manners-dos-and-donts/",
   "source": "JNTO",
-  "url_note": "Fetched with curl on 2026-12-18, HTTP 200. Title \"Japanese Manners Do's and Don'ts\"; covers dining, public transportation and other manners.",
-  "checked_at": "2026-12-18",
+  "url_note": "Re-fetched 2026-12-20, HTTP 200, title matches the card.",
+  "checked_at": "2026-12-20",
   "sponsored": false
  },
  {
@@ -320,8 +320,8 @@
   "show_ja": null,
   "url": "https://www.japan.travel/en/plan/hotline/",
   "source": "JNTO",
-  "url_note": "Fetched with curl on 2026-12-18, HTTP 200. Title \"Japan Visitor Hotline | Travel Japan | JNTO\"; page says 24 hours, 365 days, English/Chinese/Korean. Number on the page for the app team: 050-3816-2787 (from overseas +81-50-3816-2787).",
-  "checked_at": "2026-12-18",
+  "url_note": "Re-fetched 2026-12-20, HTTP 200, title matches the card.",
+  "checked_at": "2026-12-20",
   "sponsored": false
  },
  {
@@ -333,8 +333,8 @@
   "show_ja": "病院に行きたいです。近くの病院を教えていただけますか？",
   "url": "https://www.jnto.go.jp/emergency/eng/mi_guide.html",
   "source": "JNTO",
-  "url_note": "Fetched with curl on 2026-12-18, HTTP 200. Title \"For safe travels in Japan - Guide for when you are feeling ill\"; has a medical institution search by area, language and department. Official search used instead of a Maps search. Note: one retry with extra Accept headers got a CloudFront 403, so a browser check is worth doing.",
-  "checked_at": "2026-12-18",
+  "url_note": "Re-fetched 2026-12-20, HTTP 200, title matches the card.",
+  "checked_at": "2026-12-20",
   "sponsored": false
  },
  {
@@ -359,8 +359,8 @@
   "show_ja": "落とし物をしました。届いていないか調べていただけますか？",
   "url": "https://www.japan.travel/en/plan/emergencies/",
   "source": "JNTO",
-  "url_note": "Fetched with curl on 2026-12-18, HTTP 200. Title \"Staying Safe in Japan\"; page tells visitors to go to the nearest koban (police box) and that a police report is needed for theft or loss. Tokyo only alternative, also HTTP 200: https://www.keishicho.metro.tokyo.lg.jp/multilingual/english/finding_services/lost_and_found/index.html (Tokyo Metropolitan Police, \"Lost And Found\").",
-  "checked_at": "2026-12-18",
+  "url_note": "Re-fetched 2026-12-20, HTTP 200, title matches the card.",
+  "checked_at": "2026-12-20",
   "sponsored": false
  },
  {
@@ -372,8 +372,8 @@
   "show_ja": "盗難にあいました。被害届を出したいです。",
   "url": "https://www.japan.travel/en/plan/emergencies/",
   "source": "JNTO",
-  "url_note": "Fetched with curl on 2026-12-18, HTTP 200. Title \"Staying Safe in Japan\"; page tells visitors to go to the nearest koban (police box) and that a police report is needed for theft or loss.",
-  "checked_at": "2026-12-18",
+  "url_note": "Re-fetched 2026-12-20, HTTP 200, title matches the card.",
+  "checked_at": "2026-12-20",
   "sponsored": false
  },
  {
@@ -385,8 +385,8 @@
   "show_ja": "パスポートをなくしました。紛失届を出したいです。",
   "url": "https://www.jnto.go.jp/safety-tips/eng/embassy.html",
   "source": "Japan Tourism Agency (Safety tips site)",
-  "url_note": "Fetched with curl on 2026-12-18, HTTP 200. Page \"List of Embassies and Consulates-General in Japan\"; it links to the MOFA list (mofa.go.jp/about/emb_cons/protocol/index.html). The MOFA page itself returned 403 Access Denied to curl and WebFetch, so it could not be verified and is not used directly.",
-  "checked_at": "2026-12-18",
+  "url_note": "Re-fetched 2026-12-20, HTTP 200, title matches the card.",
+  "checked_at": "2026-12-20",
   "sponsored": false
  },
  {
@@ -398,8 +398,8 @@
   "show_ja": null,
   "url": "https://www.jnto.go.jp/safety-tips/eng/app.html",
   "source": "Japan Tourism Agency (Safety tips site)",
-  "url_note": "Fetched with curl on 2026-12-18, HTTP 200. Page \"The App Safety tips\"; describes push alerts for earthquake early warnings, tsunami and weather warnings, with iOS/Android download links.",
-  "checked_at": "2026-12-18",
+  "url_note": "Re-fetched 2026-12-20, HTTP 200, title matches the card.",
+  "checked_at": "2026-12-20",
   "sponsored": false
  },
  {
@@ -411,8 +411,8 @@
   "show_ja": "この電車は動いていますか？",
   "url": "https://www.japan.travel/en/japan-safe-travel-information/",
   "source": "JNTO",
-  "url_note": "Fetched with curl on 2026-12-18, HTTP 200. Title \"Safe Travel Information\"; lists warnings and links to railway, airline and airport sites. JMA English map (jma.go.jp/bosai/map.html#contents=typhoon&lang=en) also returned 200 but renders by JavaScript, so its English content could not be confirmed with curl.",
-  "checked_at": "2026-12-18",
+  "url_note": "Re-fetched 2026-12-20, HTTP 200, title matches the card.",
+  "checked_at": "2026-12-20",
   "sponsored": false
  },
  {
@@ -424,8 +424,8 @@
   "show_ja": "暑さで体調が悪いです。休める場所はありますか？",
   "url": "https://www.jnto.go.jp/emergency/eng/mi_guide.html",
   "source": "JNTO",
-  "url_note": "Fetched with curl on 2026-12-18, HTTP 200. Title \"For safe travels in Japan - Guide for when you are feeling ill\". Not heat-specific. The Ministry of the Environment heat site (wbgt.env.go.jp/en/) returned 200 but its alert service is closed for the season since 21 Oct 2026.",
-  "checked_at": "2026-12-18",
+  "url_note": "Re-fetched 2026-12-20, HTTP 200, title matches the card.",
+  "checked_at": "2026-12-20",
   "sponsored": false
  },
  {
@@ -433,12 +433,12 @@
   "category": "departure",
   "card": "use",
   "title": "Tax refund at the airport",
-  "first_step": "Go to the customs check at the airport to get your tax back.",
-  "show_ja": "免税の手続きはどこでできますか？",
+  "first_step": "Before baggage check-in, scan your passport at the tax-free kiosk with all your purchases in hand.",
+  "show_ja": "免税の手続きの端末はどこですか？",
   "url": "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00028.html",
   "source": "Japan Tourism Agency (MLIT)",
-  "url_note": "Fetched with curl on 2026-12-18, HTTP 200. English traveler page of the Japan Tourism Agency tax-free site; states the refund method applies to purchases from 1 Nov 2026: pay the tax-inclusive price in store, refund after customs confirmation at departure. The design doc URL .../page01_000001_00021.html also returned 200 but is the Japanese version of the same page, so the English one is used here. The page says goods must be with you at the customs check, i.e. before checking in baggage; this detail is left out of first_step on purpose and the app team may want it on the card. Terminal locations: https://www.customs.go.jp/kaigairyoko/taxrefund/map.htm (Japan Customs, HTTP 200).",
-  "checked_at": "2026-12-18",
+  "url_note": "Re-read 2026-12-20 (HTTP 200). Page states: kiosks are in departure lobbies before baggage check-in; all goods of a receipt must be in hand; checked bags cannot be retrieved; online via Visit Japan Web at Narita, Haneda, Kansai, Chubu, Fukuoka, New Chitose, Naha.",
+  "checked_at": "2026-12-20",
   "sponsored": false
  },
  {
@@ -459,12 +459,12 @@
   "category": "departure",
   "card": "use",
   "title": "Departure tax: 3,000 yen",
-  "first_step": "Read the official page on the International Tourist Tax.",
+  "first_step": "Since 1 July 2026 the departure tax is 3,000 yen each time you leave Japan.",
   "show_ja": null,
   "url": "https://www.japan.travel/en/plan/international-tourist-tax/",
   "source": "JNTO",
-  "url_note": "Fetched with curl on 2026-12-18, HTTP 200. Title \"International Tourist Tax | Travel Japan | JNTO\"; text says visitors pay a 3,000 yen departure tax. The National Tax Agency English site returned 503 (site paused notice) on 2026-12-18, so it was not used.",
-  "checked_at": "2026-12-18",
+  "url_note": "Re-read 2026-12-20 (HTTP 200). Page states visitors pay a 3,000 yen departure tax. Start date 1 Jul 2026 per Japan Customs / Japan Tourism Agency.",
+  "checked_at": "2026-12-20",
   "sponsored": false
  },
  {
@@ -489,8 +489,8 @@
   "show_ja": null,
   "url": "https://www.fdma.go.jp/publication/portal/post1.html",
   "source": "Fire and Disaster Management Agency (FDMA)",
-  "url_note": "Fetched with curl on 2026-12-18, HTTP 200. Page is the FDMA \"Guide for Ambulance Services\" for foreign visitors; the page frame is Japanese and links to PDFs in English and 15 other languages. No number in text fields; the app shows it from code.",
-  "checked_at": "2026-12-18",
+  "url_note": "Re-fetched 2026-12-20, HTTP 200, title matches the card.",
+  "checked_at": "2026-12-20",
   "sponsored": false
  },
  {
@@ -515,8 +515,8 @@
   "show_ja": null,
   "url": "https://www.japan.travel/en/plan/hotline/",
   "source": "JNTO",
-  "url_note": "Fetched with curl on 2026-12-18, HTTP 200. Title \"Japan Visitor Hotline | Travel Japan | JNTO\"; page says 24 hours, 365 days, English/Chinese/Korean. Number on the page for the app team: 050-3816-2787 (from overseas +81-50-3816-2787).",
-  "checked_at": "2026-12-18",
+  "url_note": "Re-fetched 2026-12-20, HTTP 200, title matches the card.",
+  "checked_at": "2026-12-20",
   "sponsored": false
  }
 ]

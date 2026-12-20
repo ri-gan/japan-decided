@@ -9,6 +9,7 @@ import type { RouteResponse } from "@/lib/types";
 import { Card, CallButton, ItemRow } from "./components/Card";
 import { ArrowLeft, ArrowRight, ArrowUp, CATEGORY_ICON, Check, Clock, Info, Mic, Shield } from "./components/Icons";
 import { hue } from "@/lib/theme";
+import { LANGS, t as tr, type Lang } from "@/lib/i18n";
 import { CategorySheet } from "./components/CategorySheet";
 
 const STAGES = ["Safety check", "Reading your message", "Picking the official service"];
@@ -24,6 +25,7 @@ export default function Home() {
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const store = useStore();
+  const T = tr(store.lang);
   const voice = useVoiceInput((t, final) => {
     setText(t);
     if (final) ask(t);
@@ -100,9 +102,23 @@ export default function Home() {
             Japan, <span className="text-ai">decided.</span>
           </span>
         </button>
-        <Link href="/how" className="flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-stone-600 ring-1 ring-stone-200">
-          <Info size={15} /> How it works
-        </Link>
+        <div className="flex items-center gap-1.5">
+          <select
+            value={store.lang}
+            onChange={(e) => store.setLang(e.target.value as Lang)}
+            aria-label="Language"
+            className="rounded-full bg-white px-2.5 py-1.5 text-xs font-semibold text-stone-600 ring-1 ring-stone-200 outline-none"
+          >
+            {LANGS.map((l) => (
+              <option key={l.id} value={l.id}>
+                {l.label}
+              </option>
+            ))}
+          </select>
+          <Link href="/how" aria-label="How it works" className="flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1.5 text-xs font-semibold text-stone-600 ring-1 ring-stone-200">
+            <Info size={15} /> <span className="hidden min-[400px]:inline">How it works</span>
+          </Link>
+        </div>
       </header>
 
       {/* Hero: question + input on one coloured panel */}
@@ -117,13 +133,17 @@ export default function Home() {
               <Link href="/card/departure_tax" className="flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[12px] font-semibold text-indigo-700 ring-1 ring-indigo-200">
                 <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" /> Departure tax ¥3,000
               </Link>
+              <Link href="/leaving" className="flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[12px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Leaving soon? Checklist
+              </Link>
             </div>
             <h1 className="mt-5 text-[2.15rem] leading-[1.08] font-bold tracking-[-0.02em] text-ink">
-              Stuck in Japan?
+              {T.heroA}
               <br />
-              <span className="bg-gradient-to-r from-ai via-violet-600 to-fuchsia-600 bg-clip-text text-transparent">Type one line.</span>
+              <span className="bg-gradient-to-r from-ai via-violet-600 to-fuchsia-600 bg-clip-text text-transparent">{T.heroB}</span>
             </h1>
-            <p className="mt-3 max-w-[30ch] text-[15px] leading-relaxed text-stone-600">We pick the one official service that solves it, and give you Japanese to show staff.</p>
+            <p className="mt-3 max-w-[30ch] text-[15px] leading-relaxed text-stone-600">{T.heroSub}</p>
+            {T.langHint ? <p className="mt-2 max-w-[34ch] rounded-xl bg-white/70 px-3 py-2 text-[13px] leading-relaxed text-stone-700 ring-1 ring-stone-200">{T.langHint}</p> : null}
           </>
         ) : (
           <button type="button" onClick={reset} className="mb-2 flex items-center gap-1 px-1 text-sm font-semibold text-stone-600">
@@ -153,7 +173,7 @@ export default function Home() {
                 ask(text);
               }
             }}
-            placeholder={voice.listening ? "Listening…" : "e.g. my card keeps getting declined"}
+            placeholder={voice.listening ? "Listening…" : T.placeholder}
             className="block w-full resize-none bg-transparent px-3 pt-2.5 pb-1 text-[17px] leading-normal text-ink outline-none placeholder:text-stone-400"
             autoComplete="off"
             enterKeyHint="go"
@@ -189,7 +209,7 @@ export default function Home() {
       {!active ? (
         <>
           <section className="mt-8">
-            <SectionTitle>Try asking</SectionTitle>
+            <SectionTitle>{T.tryAsking}</SectionTitle>
             <ul className="mt-3 divide-y divide-stone-100 overflow-hidden rounded-3xl bg-white ring-1 ring-stone-200/80">
               {EXAMPLES.map((ex) => {
                 const h = hue(ex.cat);
@@ -210,7 +230,7 @@ export default function Home() {
           </section>
 
           <section className="mt-9">
-            <SectionTitle>Browse by topic</SectionTitle>
+            <SectionTitle>{T.byTopic}</SectionTitle>
             <div className="mt-3 grid grid-cols-2 gap-3">
               {CATEGORIES.map((c) => {
                 const Icon = CATEGORY_ICON[c.id];
@@ -242,7 +262,7 @@ export default function Home() {
           {store.recent.length ? (
             <section className="mt-9">
               <div className="flex items-center justify-between">
-                <SectionTitle>Recent</SectionTitle>
+                <SectionTitle>{T.recent}</SectionTitle>
                 <button type="button" onClick={store.clearRecent} className="text-xs font-semibold text-stone-500">
                   Clear
                 </button>

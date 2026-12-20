@@ -11,3 +11,8 @@ web/tsconfig.tsbuildinfo
 web/.env.local
 
 .DS_Store
+
+# Demo footage (large binaries, kept out of git)
+docs/video/
+web/shots/
+web/video/
