@@ -13,7 +13,10 @@
   --color-ink: #1b1a17;
   --color-ai: #233c8f; /* indigo */
   --color-ai-soft: #e7ebf7;
-  --color-shu: #d33a26; /* vermilion */
+  --color-shu: #c9321e; /* vermilion, AA on white and on the page background */
+  /* Greys tuned for WCAG AA (4.5:1) on the warm page background #f5f2ec, not only on white */
+  --color-stone-400: #736b65;
+  --color-stone-500: #655e58;
   --color-shu-soft: #fbe9e5;
   --color-kin: #fff3d1; /* panel for Japanese text */
   --font-sans: var(--font-geist-sans);

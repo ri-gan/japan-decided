@@ -26,7 +26,7 @@ export function CallButton({ kind, big }: { kind: "call_119" | "call_110"; big?:
   return (
     <a
       href={`tel:${num}`}
-      className={`group flex w-full items-center gap-4 rounded-2xl bg-gradient-to-br from-[#e44a33] to-shu px-5 text-white shadow-lg shadow-shu/25 active:brightness-95 ${big ? "py-5" : "py-4"}`}
+      className={`group flex w-full items-center gap-4 rounded-2xl bg-gradient-to-br from-[#d63f2a] to-shu px-5 text-white shadow-lg shadow-shu/25 active:brightness-95 ${big ? "py-5" : "py-4"}`}
     >
       <span className={`flex shrink-0 items-center justify-center rounded-full bg-white/20 ${big ? "h-14 w-14" : "h-11 w-11"}`}>
         <Phone size={big ? 26 : 20} />
@@ -52,7 +52,8 @@ function Overline({ children, className = "" }: { children: React.ReactNode; cla
   return <p className={`text-[11px] font-bold tracking-[0.08em] uppercase ${className}`}>{children}</p>;
 }
 
-export function Card({ item, say, meta, onNotThis }: { item: CatalogItem; say?: string; meta?: CardMeta; onNotThis?: () => void }) {
+export function Card({ item, say, meta, onNotThis, h1 }: { item: CatalogItem; say?: string; meta?: CardMeta; onNotThis?: () => void; h1?: boolean }) {
+  const Title = h1 ? "h1" : "h2";
   const [showing, setShowing] = useState(false);
   const [shared, setShared] = useState(false);
   const { saved, toggleSaved } = useStore();
@@ -119,7 +120,7 @@ export function Card({ item, say, meta, onNotThis }: { item: CatalogItem; say?: 
             </div>
           ) : null}
         </div>
-        <h2 className="mt-4 text-[1.7rem] leading-[1.15] font-bold tracking-tight text-balance text-ink">{item.title}</h2>
+        <Title className="mt-4 text-[1.7rem] leading-[1.15] font-bold tracking-tight text-balance text-ink">{item.title}</Title>
         {meta && (meta.urgency || meta.constraints?.length) ? (
           <div className="mt-3 flex flex-wrap gap-1.5">
             {meta.urgency ? (
@@ -200,7 +201,7 @@ export function Card({ item, say, meta, onNotThis }: { item: CatalogItem; say?: 
           ) : item.url ? (
             <a href={item.url} target="_blank" rel="noopener noreferrer" className={`flex w-full items-center justify-between gap-3 rounded-2xl ${h.cta} px-5 py-4 text-white shadow-md active:brightness-95`}>
               <span className="min-w-0">
-                <span className="block text-[11px] font-semibold tracking-wide uppercase opacity-80">Open official site</span>
+                <span className="block text-[11px] font-semibold tracking-wide uppercase">Open official site</span>
                 <span className="block truncate font-semibold">{item.source}</span>
               </span>
               <External size={18} className="shrink-0" />

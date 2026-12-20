@@ -22,9 +22,19 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Absolute URLs for the share image: Vercel sets these; locally it falls back to localhost.
+const site = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
+
 export const metadata: Metadata = {
-  title: "Japan, decided.",
-  description: "One line. The right official service in Japan.",
+  metadataBase: new URL(site ? `https://${site}` : "http://localhost:3000"),
+  title: { default: "Japan, decided.", template: "%s · Japan, decided." },
+  description: "Stuck in Japan? Type one line. Get the one official service that solves it, and Japanese to show staff.",
+  openGraph: {
+    title: "Japan, decided.",
+    description: "Type one line. Get the one official service, Japanese to show staff, and an SOS screen that works offline.",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
   appleWebApp: { capable: true, title: "Japan, decided.", statusBarStyle: "default" },
 };
 

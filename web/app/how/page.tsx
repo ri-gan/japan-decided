@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import compare from "@/data/compare.json";
 import { catalog } from "@/lib/catalog";
@@ -40,6 +41,11 @@ const DATA = [
   ["AutoScientist", "Tiny (under 10B), Qwen3-4B-Base, LoRA. Search settled on r=32, alpha=64, lr 1.5e-4, 4 epochs."],
   ["Test", `${compare.eval_rows} messages never seen in training, scored by script.`],
 ];
+
+export const metadata: Metadata = {
+  title: "How it works",
+  description: "Fixed emergency rules, an Adaption-trained 4B router, validation, and a verified catalog. The model picks, never writes.",
+};
 
 export default function HowPage() {
   return (

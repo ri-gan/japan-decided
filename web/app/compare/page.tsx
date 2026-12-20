@@ -21,7 +21,7 @@ function Verdict({ pred, gold }: { pred: Pred; gold: Pred }) {
   const right = pred.item_id === gold.item_id && pred.urgency === gold.urgency;
   return (
     <div className={`h-full rounded-2xl p-4 ring-1 ${right ? "bg-white ring-emerald-300" : "bg-white ring-red-300"}`}>
-      <p className={`text-xs font-bold tracking-widest ${right ? "text-emerald-600" : "text-red-600"}`}>
+      <p className={`text-xs font-bold tracking-widest ${right ? "text-emerald-700" : "text-red-700"}`}>
         {right ? "✓ RIGHT" : "✗ WRONG"}
       </p>
       <p className="mt-1 font-semibold text-ink">{item ? item.title : pred.item_id ?? "No answer"}</p>

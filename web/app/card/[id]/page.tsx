@@ -37,7 +37,7 @@ async function CardBody({ params }: { params: PageProps<"/card/[id]">["params"] 
   return (
     <>
       <div className="mt-4">
-        <Card item={item} />
+        <Card item={item} h1 />
       </div>
       {related.length ? (
         <section className="mt-8">
