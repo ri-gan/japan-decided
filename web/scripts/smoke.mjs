@@ -76,9 +76,18 @@ await step("full screen: staff reply shows English to the traveller", async () =
 
 await step("taxi destination is shown large", async () => {
   await page.goto(BASE + "/card/taxi");
-  await page.getByLabel(/hotel/).fill("東京都台東区浅草2-3-1");
+  await page.getByLabel(/where you/).fill("東京都台東区浅草2-3-1");
   await page.getByText("東京都台東区浅草2-3-1").first().waitFor();
   await shot(page, "06-taxi");
+});
+
+await step("my cards: hotel saved once, reused on the taxi card", async () => {
+  await page.goto(BASE + "/saved");
+  await page.fill("#my-hotel", "東京都台東区浅草2-3-1");
+  await page.locator("#my-hotel").blur();
+  await page.goto(BASE + "/card/taxi");
+  await page.getByRole("button", { name: "To my hotel" }).click();
+  await page.getByText("東京都台東区浅草2-3-1").first().waitFor();
 });
 
 await step("leaving checklist + 90-day tracker", async () => {

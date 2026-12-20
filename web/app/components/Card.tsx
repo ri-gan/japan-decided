@@ -65,7 +65,10 @@ export function Card({ item, say, meta, onNotThis, h1 }: { item: CatalogItem; sa
   const callKind = item.id === "call_110" ? "call_110" : "call_119";
   const Icon = CATEGORY_ICON[item.category] ?? CATEGORY_ICON.none;
   const h = hue(item.category);
-  const [built, setBuilt] = useState<Built | null>(null);
+  const [taxiBuilt, setBuilt] = useState<Built | null>(null);
+  const { profile } = useStore();
+  // Allergy and diet come from "My cards" so they are remembered; the taxi destination is per ride.
+  const built = item.id === "allergy" ? buildAllergy(profile.allergies, profile.severe) : item.id === "diet" ? (profile.diet ? buildDiet(profile.diet) : null) : taxiBuilt;
   const [notice, setNotice] = useState<string | null>(null);
   const ja = built?.ja ?? item.show_ja;
   const en = built?.en ?? SHOW_EN[item.id];
@@ -285,20 +288,18 @@ function SignTable({ id }: { id: string }) {
 
 // Lets the traveller fill in the blank in the Japanese: which allergen, which diet, where to go.
 function Builder({ id, onChange }: { id: string; onChange: (b: Built | null) => void }) {
-  const [picked, setPicked] = useState<string[]>([]);
-  const [severe, setSevere] = useState(false);
-  const [diet, setDiet] = useState("vegetarian");
+  const { profile, setProfile } = useStore();
   const [dest, setDest] = useState("");
+  const setDestAndBuild = (v: string) => {
+    setDest(v);
+    onChange(buildTaxi(v));
+  };
 
   if (id === "allergy") {
-    const update = (ids: string[], sev: boolean) => {
-      setPicked(ids);
-      setSevere(sev);
-      onChange(buildAllergy(ids, sev));
-    };
+    const picked = profile.allergies;
     return (
       <div className="px-4 pt-2">
-        <p className="text-xs font-semibold text-stone-600">Tap what you can&apos;t eat — the Japanese updates:</p>
+        <p className="text-xs font-semibold text-stone-600">Tap what you can&apos;t eat. The Japanese updates and is remembered:</p>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {ALLERGENS.map((a) => {
             const on = picked.includes(a.id);
@@ -307,7 +308,7 @@ function Builder({ id, onChange }: { id: string; onChange: (b: Built | null) => 
                 key={a.id}
                 type="button"
                 aria-pressed={on}
-                onClick={() => update(on ? picked.filter((x) => x !== a.id) : [...picked, a.id], severe)}
+                onClick={() => setProfile({ allergies: on ? picked.filter((x) => x !== a.id) : [...picked, a.id] })}
                 className={`rounded-full px-3 py-1.5 text-xs font-semibold ring-1 transition ${on ? "bg-ink text-white ring-ink" : "bg-white text-stone-700 ring-amber-200"}`}
               >
                 {a.en}
@@ -316,7 +317,7 @@ function Builder({ id, onChange }: { id: string; onChange: (b: Built | null) => 
           })}
         </div>
         <label className="mt-2.5 flex items-center gap-2 text-xs font-semibold text-stone-700">
-          <input type="checkbox" checked={severe} onChange={(e) => update(picked, e.target.checked)} className="h-4 w-4 accent-shu" />
+          <input type="checkbox" checked={profile.severe} onChange={(e) => setProfile({ severe: e.target.checked })} className="h-4 w-4 accent-shu" />
           Severe — even a trace is dangerous
         </label>
       </div>
@@ -330,12 +331,9 @@ function Builder({ id, onChange }: { id: string; onChange: (b: Built | null) => 
             key={d.id}
             type="button"
             role="radio"
-            aria-checked={diet === d.id}
-            onClick={() => {
-              setDiet(d.id);
-              onChange(buildDiet(d.id));
-            }}
-            className={`flex-1 rounded-full px-3 py-1.5 text-xs font-semibold capitalize ring-1 ${diet === d.id ? "bg-ink text-white ring-ink" : "bg-white text-stone-700 ring-amber-200"}`}
+            aria-checked={profile.diet === d.id}
+            onClick={() => setProfile({ diet: profile.diet === d.id ? null : d.id })}
+            className={`flex-1 rounded-full px-3 py-1.5 text-xs font-semibold capitalize ring-1 ${profile.diet === d.id ? "bg-ink text-white ring-ink" : "bg-white text-stone-700 ring-amber-200"}`}
           >
             {d.id}
           </button>
@@ -344,21 +342,31 @@ function Builder({ id, onChange }: { id: string; onChange: (b: Built | null) => 
     );
   }
   if (id === "taxi") {
+    const canSave = dest.trim() && dest.trim() !== profile.hotel;
     return (
       <div className="px-4 pt-2">
         <label htmlFor="taxi-dest" className="text-xs font-semibold text-stone-600">
-          Paste your hotel&apos;s name or address (Japanese works best):
+          Paste where you&apos;re going (Japanese works best):
         </label>
         <input
           id="taxi-dest"
           value={dest}
-          onChange={(e) => {
-            setDest(e.target.value);
-            onChange(buildTaxi(e.target.value));
-          }}
+          onChange={(e) => setDestAndBuild(e.target.value)}
           placeholder="e.g. 東京都台東区浅草2-3-1"
           className="mt-1.5 w-full rounded-xl bg-white px-3 py-2.5 text-base ring-1 ring-amber-200 outline-none focus:ring-2 focus:ring-ai"
         />
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {profile.hotel && dest !== profile.hotel ? (
+            <button type="button" onClick={() => setDestAndBuild(profile.hotel)} className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-ink ring-1 ring-amber-200">
+              To my hotel
+            </button>
+          ) : null}
+          {canSave ? (
+            <button type="button" onClick={() => setProfile({ hotel: dest.trim() })} className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 ring-1 ring-amber-200">
+              Save as my hotel
+            </button>
+          ) : null}
+        </div>
       </div>
     );
   }
