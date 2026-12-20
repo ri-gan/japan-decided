@@ -1,0 +1,18 @@
+name: Link check
+on:
+  schedule:
+    - cron: "17 21 * * *" # every day 06:17 JST
+  workflow_dispatch:
+  push:
+    paths: ["web/data/catalog.json", "scripts/check_links.mjs"]
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check_links.mjs
