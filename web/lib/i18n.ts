@@ -1,9 +1,10 @@
 // UI language for the app's own chrome (navigation, home, SOS). Catalog cards stay in English:
 // their wording is checked against the official English pages. Translations were self-reviewed
 // (2026-12-20); a native-speaker check is still recommended before a public launch.
-export type Lang = "en" | "zh-Hans" | "zh-Hant" | "ko";
+export type Lang = "en" | "ja" | "zh-Hans" | "zh-Hant" | "ko";
 export const LANGS: { id: Lang; label: string }[] = [
   { id: "en", label: "English" },
+  { id: "ja", label: "日本語" },
   { id: "zh-Hans", label: "简体中文" },
   { id: "zh-Hant", label: "繁體中文" },
   { id: "ko", label: "한국어" },
@@ -37,6 +38,30 @@ type Dict = typeof en;
 
 const DICT: Record<Lang, Dict> = {
   en,
+  ja: {
+    ask: "質問",
+    browse: "一覧",
+    saved: "保存",
+    heroA: "日本で困ったら",
+    heroB: "一行で入力。",
+    heroSub: "解決できる公式サービスを1つ選び、スタッフに見せる日本語も出します。",
+    placeholder: "例：my card keeps getting declined",
+    langHint: "英語で入力すると最も正確です。緊急の言葉（救急車、火事、地震など）は日本語でも反応します。",
+    tryAsking: "入力の例",
+    byTopic: "分野から探す",
+    recent: "最近の質問",
+    emergency: "緊急",
+    emergencySub: "どの電話からも無料・24時間。",
+    hotline: "24時間・英語、中国語、韓国語",
+    showNearby: "周りの人に見せる",
+    fullScreen: "全画面",
+    play: "読み上げ",
+    rightNow: "いま",
+    demoTitle: "デモモードです。",
+    demoBody: "この公開サイトは、学習済みモデルの記録済みの答えと、簡単な照合で答えます。モデル本体は発表会場のノート PC で動きます。",
+    howLink: "仕組みを見る →",
+    liveAI: "ライブ AI：学習済みのモデルが答えています",
+  },
   "zh-Hans": {
     ask: "提问",
     browse: "浏览",
@@ -114,6 +139,7 @@ const DICT: Record<Lang, Dict> = {
 // What each SOS phrase means, for the traveller (index matches SOS_PHRASES).
 export const SOS_MEANING: Record<Lang, string[] | null> = {
   en: null,
+  ja: null,
   "zh-Hans": ["请叫救护车。", "请叫警察。", "请帮帮我。", "我不会说日语。有会说英语的人吗？", "请告诉我这里的地址。"],
   "zh-Hant": ["請叫救護車。", "請叫警察。", "請幫幫我。", "我不會說日語。有會說英語的人嗎？", "請告訴我這裡的地址。"],
   ko: ["구급차를 불러 주세요.", "경찰을 불러 주세요.", "도와주세요.", "일본어를 못 합니다. 영어 하실 수 있는 분 계신가요?", "여기 주소를 알려 주세요."],
