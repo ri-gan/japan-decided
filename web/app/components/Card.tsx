@@ -6,6 +6,8 @@ import type { CatalogItem, Engine, Urgency } from "@/lib/types";
 import { CATEGORY_LABEL, CONSTRAINT_LABEL, PHONE, URGENCY_LABEL } from "@/lib/constants";
 import { ALLERGENS, DIETS, SHOW_EN, buildAllergy, buildDiet, buildTaxi, type Built } from "@/lib/phrases";
 import { hue } from "@/lib/theme";
+import { catalogById } from "@/lib/catalog";
+import { PLAN_B, SIGNS } from "@/lib/signs";
 import { speak, SPEAK_MSG, useStore } from "@/lib/client";
 import { ArrowRight, Bookmark, CATEGORY_ICON, Expand, External, Phone, Share, Speaker } from "./Icons";
 import { ShowSheet } from "./ShowSheet";
@@ -179,6 +181,8 @@ export function Card({ item, say, meta, onNotThis, h1 }: { item: CatalogItem; sa
           </div>
         ) : null}
 
+        {SIGNS[item.id] ? <SignTable id={item.id} /> : null}
+
         {["taxfree_refund", "taxfree_airport", "departure_tax"].includes(item.id) ? (
           <Link href="/leaving" className="mt-5 flex items-center justify-between rounded-2xl bg-stone-50 px-4 py-3 text-sm font-semibold text-ink ring-1 ring-stone-200 active:bg-stone-100">
             <span>Leaving Japan checklist + 90-day tracker</span>
@@ -199,13 +203,23 @@ export function Card({ item, say, meta, onNotThis, h1 }: { item: CatalogItem; sa
           ) : item.url ? (
             <a href={item.url} target="_blank" rel="noopener noreferrer" className={`flex w-full items-center justify-between gap-3 rounded-2xl ${h.cta} px-5 py-4 text-white active:brightness-95`}>
               <span className="min-w-0">
-                <span className="block text-[11px] font-semibold tracking-wide text-white/75 uppercase">Official site</span>
+                <span className="block text-[11px] font-semibold tracking-wide text-white/75 uppercase">{MAP_SOURCES.has(item.source) ? "Open map" : "Official site"}</span>
                 <span className="block truncate font-semibold">{item.source}</span>
               </span>
               <External size={18} className="shrink-0" />
             </a>
           ) : null}
         </div>
+
+        {PLAN_B[item.id] && catalogById.get(PLAN_B[item.id].to) ? (
+          <Link href={`/card/${PLAN_B[item.id].to}`} className="mt-3 flex items-center justify-between gap-3 rounded-2xl px-4 py-3 text-sm ring-1 ring-stone-200 active:bg-stone-50">
+            <span className="min-w-0">
+              <span className="block text-[11px] font-semibold tracking-wide text-stone-400 uppercase">If that doesn&apos;t work</span>
+              <span className="block font-semibold text-ink">{PLAN_B[item.id].text}</span>
+            </span>
+            <ArrowRight size={15} className="shrink-0 text-stone-500" />
+          </Link>
+        ) : null}
       </div>
 
       <footer className="flex items-center justify-between gap-3 border-t border-stone-100 px-5 py-3 text-xs text-stone-500">
@@ -232,6 +246,26 @@ export function Card({ item, say, meta, onNotThis, h1 }: { item: CatalogItem; sa
 
       {showing && ja ? <ShowSheet ja={ja} en={en} big={big} context={item.title} onClose={() => setShowing(false)} /> : null}
     </article>
+  );
+}
+
+const MAP_SOURCES = new Set(["Google Maps", "Coin Locker Navi"]);
+
+// Decodes the Japanese the traveller will see on the spot (panel buttons, bin labels).
+function SignTable({ id }: { id: string }) {
+  const t = SIGNS[id];
+  return (
+    <section className="mt-5">
+      <Overline className="text-stone-400">What the signs say · {t.title}</Overline>
+      <dl className="mt-2 divide-y divide-stone-100 overflow-hidden rounded-2xl ring-1 ring-stone-200">
+        {t.rows.map((r) => (
+          <div key={r.ja} className={`grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-3 px-4 py-2.5 ${r.warn ? "bg-red-50" : "bg-white"}`}>
+            <dt lang="ja" className="text-[17px] font-bold text-ink">{r.ja}</dt>
+            <dd className={`text-sm ${r.warn ? "font-semibold text-red-700" : "text-stone-600"}`}>{r.en}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 }
 

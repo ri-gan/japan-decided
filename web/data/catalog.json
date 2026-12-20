@@ -212,12 +212,12 @@
   "category": "shop_money",
   "card": "use",
   "title": "Store your luggage",
-  "first_step": "Open the map and go to the nearest coin locker.",
+  "first_step": "Open Coin Locker Navi and allow location. It lists lockers and luggage storage near you (site in Japanese).",
   "show_ja": "コインロッカーはどこにありますか？",
-  "url": "https://www.google.com/maps/search/?api=1&query=coin+locker",
-  "source": "Google Maps",
-  "url_note": "Google Maps URL scheme, no API key; not a fixed page, opens a live search near the user. Pattern returned HTTP 200 via curl on 2026-12-18.",
-  "checked_at": "2026-12-18",
+  "url": "https://www.coinlocker-navi.com/search/gps/",
+  "source": "Coin Locker Navi",
+  "url_note": "Dedicated locker search by current location (GPS). Fetched 2026-12-20: HTTP 200, title 現在地からコインロッカーを探す. Japanese only; /en/ paths return 404. Replaces the generic Google Maps search.",
+  "checked_at": "2026-12-20",
   "sponsored": false
  },
  {
