@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { catalog, catalogById } from "@/lib/catalog";
-import { CATEGORIES, EXAMPLES, PHONE } from "@/lib/constants";
+import { CATEGORY_IDS, EXAMPLES, PHONE } from "@/lib/constants";
 import { nowHHMM, useStore, useVoiceInput } from "@/lib/client";
 import { ResultNudge, RightNow } from "./components/TimeNudge";
 import { EngineNotice } from "./components/EngineNotice";
@@ -11,10 +11,12 @@ import type { RouteResponse } from "@/lib/types";
 import { Card, CallButton, ItemRow } from "./components/Card";
 import { ArrowLeft, ArrowRight, ArrowUp, CATEGORY_ICON, Check, Clock, Info, Mic, Shield } from "./components/Icons";
 import { hue } from "@/lib/theme";
-import { LANGS, t as tr, type Lang } from "@/lib/i18n";
+import { LANGS, fmt, itemText, useT, type Lang } from "@/lib/strings";
 import { CategorySheet } from "./components/CategorySheet";
 
-const STAGES = ["Safety check", "Reading your message", "Picking the official service"];
+// Home "What changed this year": where each row of content.changed leads (same order).
+const CHANGED_HREF = ["/card/taxfree_refund", "/card/departure_tax", "/leaving"];
+const CHECKED = "2026-12-20";
 
 export default function Home() {
   const [text, setText] = useState("");
@@ -27,7 +29,7 @@ export default function Home() {
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const store = useStore();
-  const T = tr(store.lang);
+  const { t: T, c } = useT();
   const voice = useVoiceInput((t, final) => {
     setText(t);
     if (final) ask(t);
@@ -96,7 +98,7 @@ export default function Home() {
   return (
     <main className="pb-nav mx-auto flex w-full max-w-md flex-1 flex-col px-4">
       <header className="sticky top-0 z-30 -mx-4 flex items-center justify-between bg-background/85 px-5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 backdrop-blur-xl">
-        <button type="button" onClick={reset} className="flex items-center gap-2 text-left" aria-label="Japan, decided. Home">
+        <button type="button" onClick={reset} className="flex items-center gap-2 text-left" aria-label={T.home.homeAria}>
           <span className="relative flex h-8 w-8 items-center justify-center rounded-[10px] bg-ai">
             <span className="h-3.5 w-3.5 rounded-full bg-shu" />
           </span>
@@ -108,7 +110,7 @@ export default function Home() {
           <select
             value={store.lang}
             onChange={(e) => store.setLang(e.target.value as Lang)}
-            aria-label="Language"
+            aria-label={T.common.language}
             className="rounded-full bg-white px-2.5 py-1.5 text-xs font-semibold text-stone-600 ring-1 ring-stone-200 outline-none"
           >
             {LANGS.map((l) => (
@@ -117,8 +119,8 @@ export default function Home() {
               </option>
             ))}
           </select>
-          <Link href="/how" aria-label="How it works" className="flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1.5 text-xs font-semibold text-stone-600 ring-1 ring-stone-200">
-            <Info size={15} /> <span className="hidden min-[400px]:inline">How it works</span>
+          <Link href="/how" aria-label={T.common.howItWorks} className="flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1.5 text-xs font-semibold text-stone-600 ring-1 ring-stone-200">
+            <Info size={15} /> <span className="hidden min-[400px]:inline">{T.common.howItWorks}</span>
           </Link>
         </div>
       </header>
@@ -141,7 +143,7 @@ export default function Home() {
           </>
         ) : (
           <button type="button" onClick={reset} className="mb-2 flex items-center gap-1 px-1 text-sm font-semibold text-stone-600">
-            <ArrowLeft size={16} /> New question
+            <ArrowLeft size={16} /> {T.home.newQuestion}
           </button>
         )}
 
@@ -153,7 +155,7 @@ export default function Home() {
           className={`${active ? "" : "mt-6"} rounded-[20px] bg-white p-1.5 ring-1 ring-stone-300 transition focus-within:ring-2 focus-within:ring-ai`}
         >
           <label htmlFor="q" className="sr-only">
-            Describe your problem in one line
+            {T.home.inputLabel}
           </label>
           <textarea
             id="q"
@@ -167,20 +169,20 @@ export default function Home() {
                 ask(text);
               }
             }}
-            placeholder={voice.listening ? "Listening…" : T.placeholder}
+            placeholder={voice.listening ? T.home.listening : T.placeholder}
             className="block w-full resize-none bg-transparent px-3 pt-2.5 pb-1 text-[17px] leading-normal text-ink outline-none placeholder:text-stone-400"
             autoComplete="off"
             enterKeyHint="go"
             maxLength={300}
           />
           <div className="flex items-center justify-between pt-1 pl-3">
-            <span className="text-xs text-stone-400">{text.length > 240 ? `${300 - text.length} left` : "Any English is fine"}</span>
+            <span className="text-xs text-stone-400">{text.length > 240 ? fmt(T.home.charsLeft, { count: 300 - text.length }) : T.home.anyEnglish}</span>
             <div className="flex items-center gap-1.5">
               {voice.supported ? (
                 <button
                   type="button"
                   onClick={voice.toggle}
-                  aria-label={voice.listening ? "Stop listening" : "Speak instead"}
+                  aria-label={voice.listening ? T.home.stopListening : T.home.speakInstead}
                   aria-pressed={voice.listening}
                   className={`flex h-10 w-10 items-center justify-center rounded-full ${voice.listening ? "pulse-ring bg-shu text-white" : "bg-stone-100 text-stone-700 hover:bg-stone-200"}`}
                 >
@@ -190,7 +192,7 @@ export default function Home() {
               <button
                 type="submit"
                 disabled={loading || !text.trim()}
-                aria-label="Find the right service"
+                aria-label={T.home.submitAria}
                 className="flex h-10 w-10 items-center justify-center rounded-full bg-ai text-white transition active:brightness-110 disabled:bg-stone-200 disabled:text-stone-400"
               >
                 <ArrowUp />
@@ -207,16 +209,12 @@ export default function Home() {
             <div className="flex items-baseline justify-between border-b border-stone-100 px-4 pt-3.5 pb-3">
               <h2 id="changed" className="text-[13px] font-bold text-ink">
                 <span className="tnum mr-2 rounded bg-ink px-1.5 py-0.5 text-[11px] text-white">2026</span>
-                What changed this year
+                {T.home.changedTitle}
               </h2>
-              <span className="text-[11px] text-stone-500">checked 2026-12-20</span>
+              <span className="text-[11px] text-stone-500">{fmt(T.home.checked, { date: CHECKED })}</span>
             </div>
-            {[
-              { href: "/card/taxfree_refund", k: "Nov", t: "Tax-free is now a refund", d: "Pay tax in store; customs check at the airport" },
-              { href: "/card/departure_tax", k: "Jul", t: "Departure tax is ¥3,000", d: "Each time you leave Japan" },
-              { href: "/leaving", k: "→", t: "Leaving soon? Checklist", d: "Steps + 90-day countdown per purchase" },
-            ].map((r) => (
-              <Link key={r.href} href={r.href} className="flex items-center gap-3 border-b border-stone-100 px-4 py-3 last:border-b-0 active:bg-stone-50">
+            {c.changed.map((r, i) => (
+              <Link key={CHANGED_HREF[i]} href={CHANGED_HREF[i]} className="flex items-center gap-3 border-b border-stone-100 px-4 py-3 last:border-b-0 active:bg-stone-50">
                 <span className="tnum w-8 shrink-0 text-xs font-bold text-stone-500">{r.k}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-[15px] font-semibold text-ink">{r.t}</span>
@@ -251,15 +249,15 @@ export default function Home() {
           <section className="mt-9">
             <SectionTitle>{T.byTopic}</SectionTitle>
             <div className="mt-3 grid grid-cols-2 gap-3">
-              {CATEGORIES.map((c) => {
-                const Icon = CATEGORY_ICON[c.id];
-                const h = hue(c.id);
-                const n = catalog.filter((x) => x.category === c.id).length;
+              {CATEGORY_IDS.map((id) => {
+                const Icon = CATEGORY_ICON[id];
+                const h = hue(id);
+                const n = catalog.filter((x) => x.category === id).length;
                 return (
                   <button
-                    key={c.id}
+                    key={id}
                     type="button"
-                    onClick={() => setSheet(c.id)}
+                    onClick={() => setSheet(id)}
                     className="group relative flex min-h-[7.25rem] flex-col justify-between overflow-hidden rounded-[18px] bg-white p-4 text-left ring-1 ring-stone-200 transition active:scale-[0.98] active:bg-stone-50"
                   >
                     <span className={`absolute inset-x-4 top-0 h-[3px] rounded-b-full ${h.bar}`} aria-hidden />
@@ -270,8 +268,8 @@ export default function Home() {
                       <span className="tnum pt-0.5 text-xs font-semibold text-stone-400">{n}</span>
                     </span>
                     <span>
-                      <span className="block text-[15px] leading-tight font-bold text-ink">{c.label}</span>
-                      <span className="mt-1 block text-xs text-stone-500">{c.blurb}</span>
+                      <span className="block text-[15px] leading-tight font-bold text-ink">{c.categories[id].label}</span>
+                      <span className="mt-1 block text-xs text-stone-500">{c.categories[id].blurb}</span>
                     </span>
                   </button>
                 );
@@ -284,7 +282,7 @@ export default function Home() {
               <div className="flex items-center justify-between">
                 <SectionTitle>{T.recent}</SectionTitle>
                 <button type="button" onClick={store.clearRecent} className="text-xs font-semibold text-stone-500">
-                  Clear
+                  {T.common.clear}
                 </button>
               </div>
               <ul className="mt-3 divide-y divide-stone-100 overflow-hidden rounded-[18px] bg-white ring-1 ring-stone-200">
@@ -297,7 +295,7 @@ export default function Home() {
                         <Clock size={16} className="shrink-0 text-stone-400" />
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-[15px] text-stone-800">{r.q}</span>
-                          {it ? <span className={`mt-0.5 block truncate text-xs font-semibold ${h.ink}`}>{it.title}</span> : null}
+                          {it ? <span className={`mt-0.5 block truncate text-xs font-semibold ${h.ink}`}>{itemText(c, it).title}</span> : null}
                         </span>
                       </button>
                     </li>
@@ -312,8 +310,8 @@ export default function Home() {
               <Shield size={18} />
             </span>
             <span className="text-[13px] leading-relaxed text-stone-600">
-              <span className="block font-semibold text-ink">Picks, never invents</span>
-              Chooses from {catalog.length} checked official services. No made-up places, prices or phone numbers. No location sent.
+              <span className="block font-semibold text-ink">{T.home.picksTitle}</span>
+              {fmt(T.home.picksBody, { count: catalog.length })}
             </span>
             <ArrowRight size={15} className="mt-1 shrink-0 text-stone-300" />
           </Link>
@@ -327,7 +325,7 @@ export default function Home() {
               <div className="h-full bg-ai transition-all duration-700" style={{ width: `${(stage + 1) * 33}%` }} />
             </div>
             <ol className="flex flex-col gap-3 p-5">
-              {STAGES.map((s, i) => (
+              {T.home.stages.map((s, i) => (
                 <li key={s} className={`flex items-center gap-3 text-[15px] ${i <= stage ? "font-medium text-ink" : "text-stone-400"}`}>
                   <span className={`flex h-7 w-7 items-center justify-center rounded-full ${i < stage ? "bg-ink text-white" : i === stage ? "bg-ai-soft text-ai" : "bg-stone-100"}`}>
                     {i < stage ? (
@@ -353,13 +351,13 @@ export default function Home() {
             {callHits.length ? (
               <section className="rise flex flex-col gap-2 rounded-3xl bg-shu-soft p-4 ring-1 ring-shu/20">
                 <p className="flex items-center gap-2 px-1 text-sm font-bold text-shu">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-shu" /> Don&apos;t wait. Call now.
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-shu" /> {T.home.callNow}
                 </p>
                 {callHits.map((k) => (
                   <CallButton key={k} kind={k} big />
                 ))}
                 <Link href="/sos" className="px-1 pt-1 text-sm font-medium text-shu underline underline-offset-2">
-                  Lines to show people nearby →
+                  {T.home.linesNearby}
                 </Link>
               </section>
             ) : null}
@@ -379,7 +377,7 @@ export default function Home() {
             {!shownItem && !offline ? (
               <section className="rise flex flex-col gap-3">
                 <p className="px-1 text-[17px] font-bold text-ink">
-                  {skipped.length ? "Sorry. Is it one of these?" : res.result?.item_id === "none" ? "Sounds like you're OK. Need something? Which is closest?" : "Which is closest?"}
+                  {skipped.length ? T.home.sorryOneOfThese : res.result?.item_id === "none" ? T.home.okWhichClosest : T.home.whichClosest}
                 </p>
                 {alternatives.length ? (
                   <ul className="divide-y divide-stone-100 overflow-hidden rounded-[18px] bg-white ring-1 ring-stone-200">
@@ -391,10 +389,10 @@ export default function Home() {
                   </ul>
                 ) : null}
                 <div className="flex flex-wrap gap-2">
-                  {CATEGORIES.map((c) => (
-                    <button key={c.id} type="button" onClick={() => setSheet(c.id)} className="flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-ink ring-1 ring-stone-200 active:bg-stone-50">
-                      <span className={`h-1.5 w-1.5 rounded-full ${hue(c.id).dot}`} />
-                      {c.label}
+                  {CATEGORY_IDS.map((id) => (
+                    <button key={id} type="button" onClick={() => setSheet(id)} className="flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-ink ring-1 ring-stone-200 active:bg-stone-50">
+                      <span className={`h-1.5 w-1.5 rounded-full ${hue(id).dot}`} />
+                      {c.categories[id].label}
                     </button>
                   ))}
                 </div>
@@ -404,11 +402,11 @@ export default function Home() {
 
             {offline ? (
               <section className="rise flex flex-col gap-3">
-                <p className="px-1 text-[15px] font-medium text-ink">You seem to be offline. These still work:</p>
+                <p className="px-1 text-[15px] font-medium text-ink">{T.home.offline}</p>
                 <CallButton kind="call_119" />
                 <CallButton kind="call_110" />
                 <a href={`tel:${PHONE.jnto_hotline}`} className="block rounded-2xl bg-ai px-5 py-4 text-center font-semibold text-white">
-                  Visitor hotline (24h, English) {PHONE.jnto_hotline}
+                  {fmt(T.home.hotlineOffline, { phone: PHONE.jnto_hotline })}
                 </a>
               </section>
             ) : null}

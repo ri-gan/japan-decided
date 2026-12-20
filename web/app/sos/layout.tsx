@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
+import { en } from "@/lib/content/en";
 
-export const metadata: Metadata = {
-  title: "Emergency — 119, 110",
-  description: "Call 119 or 110 and show Japanese to people nearby. Works offline.",
-};
+export const metadata: Metadata = en.meta.sos;
 
 export default function Layout({ children }: LayoutProps<"/sos">) {
   return children;

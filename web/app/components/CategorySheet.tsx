@@ -2,17 +2,19 @@
 
 import { useEffect } from "react";
 import { catalog } from "@/lib/catalog";
-import { CATEGORIES, CATEGORY_LABEL } from "@/lib/constants";
+import { at, categoryLabel, fmt, useT } from "@/lib/strings";
 import { hue } from "@/lib/theme";
 import { ItemRow } from "./Card";
 import { CATEGORY_ICON, X } from "./Icons";
 
 // Bottom sheet listing one topic's services. Browsing works without typing anything.
 export function CategorySheet({ category, onClose, onPick }: { category: string; onClose: () => void; onPick?: (id: string) => void }) {
-  const items = catalog.filter((c) => c.category === category);
+  const items = catalog.filter((x) => x.category === category);
   const Icon = CATEGORY_ICON[category] ?? CATEGORY_ICON.none;
   const h = hue(category);
-  const blurb = CATEGORIES.find((c) => c.id === category)?.blurb;
+  const { t, c } = useT();
+  const label = categoryLabel(c, category);
+  const blurb = at<{ readonly label: string; readonly blurb?: string }>(c.categories, category)?.blurb;
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -25,7 +27,7 @@ export function CategorySheet({ category, onClose, onPick }: { category: string;
   }, [onClose]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center" role="dialog" aria-modal="true" aria-label={CATEGORY_LABEL[category]}>
+    <div className="fixed inset-0 z-50 flex items-end justify-center" role="dialog" aria-modal="true" aria-label={label}>
       <button type="button" aria-hidden="true" tabIndex={-1} onClick={onClose} className="absolute inset-0 bg-black/30 backdrop-blur-[2px]" />
       <div className="rise relative max-h-[80vh] w-full max-w-md overflow-y-auto rounded-t-[28px] bg-background pb-safe">
         <div className={`sticky top-0 flex items-center justify-between border-b border-stone-100 bg-white px-5 pt-3 pb-4`}>
@@ -35,13 +37,13 @@ export function CategorySheet({ category, onClose, onPick }: { category: string;
               <Icon size={21} />
             </span>
             <span>
-              <span className="block text-lg leading-tight font-bold">{CATEGORY_LABEL[category]}</span>
+              <span className="block text-lg leading-tight font-bold">{label}</span>
               <span className={`block text-xs font-semibold ${h.ink}`}>
-                {items.length} services · {blurb}
+                {blurb ? fmt(t.categorySheet.count, { count: items.length, blurb }) : items.length}
               </span>
             </span>
           </h2>
-          <button type="button" onClick={onClose} className="mt-4 flex h-9 w-9 items-center justify-center rounded-full bg-white ring-1 ring-stone-200" aria-label="Close">
+          <button type="button" onClick={onClose} className="mt-4 flex h-9 w-9 items-center justify-center rounded-full bg-white ring-1 ring-stone-200" aria-label={t.common.close}>
             <X size={18} />
           </button>
         </div>

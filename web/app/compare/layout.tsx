@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
+import { en } from "@/lib/content/en";
 
-export const metadata: Metadata = {
-  title: "Before vs after training",
-  description: "The same 4B model before and after Adaption training, side by side.",
-};
+export const metadata: Metadata = en.meta.compare;
 
 export default function Layout({ children }: LayoutProps<"/compare">) {
   return children;

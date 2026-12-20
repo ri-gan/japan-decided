@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
+import { en } from "@/lib/content/en";
 
-export const metadata: Metadata = {
-  title: "Leaving Japan checklist",
-  description: "Tax-free refund steps since 1 Nov 2026 and a 90-day customs countdown.",
-};
+export const metadata: Metadata = en.meta.leaving;
 
 export default function Layout({ children }: LayoutProps<"/leaving">) {
   return children;

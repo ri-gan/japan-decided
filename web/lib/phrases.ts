@@ -1,100 +1,78 @@
-// English meaning of each card's Japanese line, so the traveller knows what they are showing.
-// Translations of the fixed catalog text (data/catalog.json, show_ja).
-export const SHOW_EN: Record<string, string> = {
-  connectivity: "Where can I buy a SIM card or a Wi-Fi router?",
-  cash_atm: "Where is an ATM that accepts foreign cards?",
-  route: "I want to go here. Which train should I take?",
-  ic_card: "I'd like to buy an IC card. Where can I get one?",
-  last_train: "What time is the last train?",
-  taxi: "Please take me here.",
-  lost_on_train: "I left something on the train. Could you look for it?",
-  ticket_machine: "I don't know how to buy a meal ticket. Could you show me?",
-  allergy: "I have a food allergy. Do you have dishes without this ingredient?",
-  diet: "I can't eat meat or fish. Is there anything I can eat?",
-  taxfree_refund: "I'd like the tax-free procedure, please.",
-  card_declined: "Can I use this card? Is there another way to pay?",
-  coin_locker: "Where are the coin lockers?",
-  luggage_delivery: "I'd like to send this luggage to my hotel.",
-  trash: "Where is a trash bin?",
-  trash_sorting: "Could you tell me how to sort the trash?",
-  toilet: "Where is the toilet?",
-  onsen: "I have a tattoo. May I use the bath?",
-  smoking: "Where is the smoking area?",
-  medical_find: "I need a hospital. Could you tell me a nearby one?",
-  pharmacy: "I feel unwell. Could you recommend medicine for my symptoms?",
-  lost_item: "I lost something. Could you check whether it was handed in?",
-  theft: "I was robbed. I'd like to file a theft report.",
-  embassy: "I lost my passport. I'd like to file a loss report.",
-  typhoon: "Is this train running?",
-  heat: "I feel sick from the heat. Is there somewhere I can rest?",
-  taxfree_airport: "Where is the tax-free procedure kiosk?",
-  leftover_cash: "Can I pay in cash and put the rest on a card?",
-};
+// The Japanese side of everything shown to staff or people nearby. Same in every UI language.
+// What each line means to the traveller is in lib/content/<lang>.ts (show, sos, allergens, diets,
+// phrase, staffReplies).
+import { fmt } from "./strings/fmt";
+import type { ContentStrings } from "./strings/types";
 
-// Lines to show people around you in an emergency (SOS screen).
-export const SOS_PHRASES: { ja: string; en: string }[] = [
-  { ja: "救急車を呼んでください。", en: "Please call an ambulance." },
-  { ja: "警察を呼んでください。", en: "Please call the police." },
-  { ja: "助けてください。", en: "Please help me." },
-  { ja: "日本語が話せません。英語を話せる人はいますか？", en: "I can't speak Japanese. Does anyone speak English?" },
-  { ja: "ここの住所を教えてください。", en: "Please tell me the address of this place." },
+// Lines to show people around you in an emergency (SOS screen). Meanings: content sos, same order.
+export const SOS_PHRASES: { ja: string }[] = [
+  { ja: "救急車を呼んでください。" },
+  { ja: "警察を呼んでください。" },
+  { ja: "助けてください。" },
+  { ja: "日本語が話せません。英語を話せる人はいますか？" },
+  { ja: "ここの住所を教えてください。" },
 ];
 
 // ---------- Phrase builders: the traveller fills a blank from a fixed list; nothing is generated ----------
-export type Opt = { id: string; ja: string; en: string };
+export type Opt = { id: string; ja: string };
+type AllergenId = keyof ContentStrings["allergens"];
+type DietId = keyof ContentStrings["diets"];
+type ReplyId = keyof ContentStrings["staffReplies"];
 
 // Japan's 9 mandatory allergen labels (incl. cashew from Apr 2026) + common extras.
-export const ALLERGENS: Opt[] = [
-  { id: "peanut", ja: "落花生（ピーナッツ）", en: "peanuts" },
-  { id: "shrimp", ja: "えび", en: "shrimp" },
-  { id: "crab", ja: "かに", en: "crab" },
-  { id: "walnut", ja: "くるみ", en: "walnuts" },
-  { id: "cashew", ja: "カシューナッツ", en: "cashews" },
-  { id: "wheat", ja: "小麦", en: "wheat" },
-  { id: "buckwheat", ja: "そば", en: "buckwheat (soba)" },
-  { id: "egg", ja: "卵", en: "eggs" },
-  { id: "milk", ja: "乳製品", en: "dairy" },
-  { id: "soy", ja: "大豆", en: "soy" },
-  { id: "sesame", ja: "ごま", en: "sesame" },
-  { id: "fish", ja: "魚", en: "fish" },
-  { id: "shellfish", ja: "貝類", en: "shellfish" },
+export const ALLERGENS: { id: AllergenId; ja: string }[] = [
+  { id: "peanut", ja: "落花生（ピーナッツ）" },
+  { id: "shrimp", ja: "えび" },
+  { id: "crab", ja: "かに" },
+  { id: "walnut", ja: "くるみ" },
+  { id: "cashew", ja: "カシューナッツ" },
+  { id: "wheat", ja: "小麦" },
+  { id: "buckwheat", ja: "そば" },
+  { id: "egg", ja: "卵" },
+  { id: "milk", ja: "乳製品" },
+  { id: "soy", ja: "大豆" },
+  { id: "sesame", ja: "ごま" },
+  { id: "fish", ja: "魚" },
+  { id: "shellfish", ja: "貝類" },
 ];
 
-export const DIETS: Opt[] = [
-  { id: "vegetarian", ja: "肉と魚は食べられません。", en: "I can't eat meat or fish." },
-  { id: "vegan", ja: "肉、魚、卵、乳製品は食べられません。", en: "I can't eat meat, fish, eggs or dairy." },
-  { id: "halal", ja: "豚肉とアルコールは食べられません。", en: "I can't eat pork or anything with alcohol." },
+export const DIETS: { id: DietId; ja: string }[] = [
+  { id: "vegetarian", ja: "肉と魚は食べられません。" },
+  { id: "vegan", ja: "肉、魚、卵、乳製品は食べられません。" },
+  { id: "halal", ja: "豚肉とアルコールは食べられません。" },
 ];
 
-export type Built = { ja: string; en: string; big?: string };
+// ja: shown to staff. meaning: the same line in the traveller's language. big: e.g. a taxi address.
+export type Built = { ja: string; meaning: string; big?: string };
 
-export function buildAllergy(ids: string[], severe: boolean): Built | null {
+export function buildAllergy(ids: string[], severe: boolean, c: ContentStrings): Built | null {
   const picked = ALLERGENS.filter((a) => ids.includes(a.id));
   if (!picked.length) return null;
   const ja = picked.map((a) => a.ja).join("・");
-  const en = picked.map((a) => a.en).join(", ");
+  const list = picked.map((a) => c.allergens[a.id]).join(c.phrase.listSeparator);
+  const meaning = [fmt(c.phrase.allergy, { list }), severe ? c.phrase.allergySevere : "", c.phrase.allergyAsk].filter(Boolean).join(c.phrase.sentenceSeparator);
   return {
     ja: `${ja}のアレルギーがあります。${severe ? "少量でも危険です。" : ""}${ja}を使っていない料理はありますか？`,
-    en: `I'm allergic to ${en}.${severe ? " Even a small amount is dangerous." : ""} Do you have dishes without it?`,
+    meaning,
   };
 }
 
-export function buildDiet(id: string): Built | null {
+export function buildDiet(id: string, c: ContentStrings): Built | null {
   const d = DIETS.find((x) => x.id === id);
-  return d ? { ja: `${d.ja}食べられる料理はありますか？`, en: `${d.en} Is there anything I can eat?` } : null;
+  return d ? { ja: `${d.ja}食べられる料理はありますか？`, meaning: c.diets[d.id].meaning + c.phrase.sentenceSeparator + c.phrase.dietAsk } : null;
 }
 
-export function buildTaxi(dest: string): Built | null {
+export function buildTaxi(dest: string, c: ContentStrings): Built | null {
   const d = dest.trim();
-  return d ? { ja: "ここまでお願いします。", en: "Please take me here.", big: d } : null;
+  return d ? { ja: "ここまでお願いします。", meaning: c.show.taxi, big: d } : null;
 }
 
-// Staff answer by tapping; the traveller reads the English.
-export const STAFF_REPLIES: Opt[] = [
-  { id: "yes", ja: "はい", en: "Yes" },
-  { id: "no", ja: "いいえ", en: "No" },
-  { id: "wait", ja: "少々お待ちください", en: "Please wait a moment" },
-  { id: "there", ja: "あちらです", en: "It's over there (follow their hand)" },
-  { id: "none", ja: "ありません", en: "We don't have it" },
-  { id: "unknown", ja: "わかりません", en: "I don't know" },
+// Staff answer by tapping; the traveller reads the meaning in their language (content staffReplies).
+export const STAFF_REPLIES: { id: ReplyId; ja: string }[] = [
+  { id: "yes", ja: "はい" },
+  { id: "no", ja: "いいえ" },
+  { id: "wait", ja: "少々お待ちください" },
+  { id: "there", ja: "あちらです" },
+  { id: "none", ja: "ありません" },
+  { id: "unknown", ja: "わかりません" },
 ];

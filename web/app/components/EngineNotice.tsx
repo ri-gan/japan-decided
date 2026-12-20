@@ -2,15 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useStore } from "@/lib/client";
-import { t } from "@/lib/i18n";
+import { useT } from "@/lib/strings";
 
 type Health = { mode: "demo" | "live"; model: string | null };
 
 // One honest line on the home page: is the trained AI answering, or the demo fallback?
 export function EngineNotice() {
   const [h, setH] = useState<Health | null>(null);
-  const T = t(useStore().lang);
+  const { t: T } = useT();
   useEffect(() => {
     let alive = true;
     fetch("/api/health")

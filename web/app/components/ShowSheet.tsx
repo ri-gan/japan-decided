@@ -2,27 +2,30 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { speak, SPEAK_MSG } from "@/lib/client";
+import { speak } from "@/lib/client";
+import { useT } from "@/lib/strings";
 import { STAFF_REPLIES } from "@/lib/phrases";
 import { Copy, Check, Rotate, Speaker, X } from "./Icons";
 
 // Full-screen "show this to staff" mode. Big Japanese text, flips 180° for the person across
-// the counter, read aloud, copy. Staff can answer by tapping; the traveller sees the English.
+// the counter, read aloud, copy. Staff can answer by tapping; the traveller sees the meaning
+// in their own language.
 export function ShowSheet({
   ja,
-  en,
+  meaning,
   big,
   context,
   replies = true,
   onClose,
 }: {
   ja: string;
-  en?: string;
+  meaning?: string;
   big?: string;
   context?: string;
   replies?: boolean;
   onClose: () => void;
 }) {
+  const { t, c } = useT();
   const [flipped, setFlipped] = useState(false);
   const [copied, setCopied] = useState(false);
   const [reply, setReply] = useState<string | null>(null);
@@ -42,7 +45,7 @@ export function ShowSheet({
   function play() {
     const r = speak(big ? `${big}。${ja}` : ja);
     if (r !== "ok") {
-      setNotice(SPEAK_MSG[r]);
+      setNotice(t.speak[r]);
       setTimeout(() => setNotice(null), 3500);
     }
   }
@@ -52,12 +55,12 @@ export function ShowSheet({
   // Portal to <body>: a transformed ancestor (the card's entrance animation) would otherwise
   // become the containing block and the "full screen" sheet would only cover the card.
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label="Show this to staff" className="fixed inset-0 z-50 flex flex-col bg-kin">
+    <div role="dialog" aria-modal="true" aria-label={t.showSheet.title} className="fixed inset-0 z-50 flex flex-col bg-kin">
       <div className="flex items-center justify-between px-4 pt-[max(1rem,env(safe-area-inset-top))]">
-        <button type="button" onClick={onClose} className="flex h-11 w-11 items-center justify-center rounded-full bg-white/80 shadow-sm" aria-label="Close">
+        <button type="button" onClick={onClose} className="flex h-11 w-11 items-center justify-center rounded-full bg-white/80 shadow-sm" aria-label={t.common.close}>
           <X size={22} />
         </button>
-        <p className="truncate px-3 text-sm font-semibold text-stone-600">{context ?? "Show this to staff"}</p>
+        <p className="truncate px-3 text-sm font-semibold text-stone-600">{context ?? t.showSheet.title}</p>
         <span className="w-11" />
       </div>
 
@@ -100,15 +103,15 @@ export function ShowSheet({
         {answered ? (
           <div className="rise mb-3 flex items-center justify-between gap-3 rounded-2xl bg-ai px-4 py-3 text-white" aria-live="polite">
             <span>
-              <span className="block text-[11px] font-bold tracking-wider uppercase opacity-80">Staff answered</span>
-              <span className="block text-xl font-bold">{answered.en}</span>
+              <span className="block text-[11px] font-bold tracking-wider uppercase opacity-80">{t.showSheet.staffAnswered}</span>
+              <span className="block text-xl font-bold">{c.staffReplies[answered.id]}</span>
             </span>
             <button type="button" onClick={() => setReply(null)} className="rounded-full bg-white/20 px-3 py-1 text-xs font-semibold">
-              Clear
+              {t.common.clear}
             </button>
           </div>
-        ) : en ? (
-          <p className="mb-3 text-center text-sm leading-relaxed text-stone-600">“{en}”</p>
+        ) : meaning ? (
+          <p className="mb-3 text-center text-sm leading-relaxed text-stone-600">“{meaning}”</p>
         ) : null}
         {notice ? (
           <p className="rise mb-3 rounded-xl bg-ink px-4 py-2.5 text-center text-sm text-white" role="status">
@@ -119,10 +122,10 @@ export function ShowSheet({
 
       <div className="grid grid-cols-3 gap-2 px-4 pb-safe">
         <button type="button" onClick={() => setFlipped((f) => !f)} className="flex flex-col items-center gap-1 rounded-2xl bg-white py-3 text-sm font-semibold shadow-sm active:bg-stone-100">
-          <Rotate /> {flipped ? "Turn back" : "Flip for staff"}
+          <Rotate /> {flipped ? t.showSheet.turnBack : t.showSheet.flip}
         </button>
         <button type="button" onClick={play} className="flex flex-col items-center gap-1 rounded-2xl bg-white py-3 text-sm font-semibold shadow-sm active:bg-stone-100">
-          <Speaker /> Play aloud
+          <Speaker /> {t.showSheet.playAloud}
         </button>
         <button
           type="button"
@@ -132,13 +135,13 @@ export function ShowSheet({
               setCopied(true);
               setTimeout(() => setCopied(false), 1500);
             } catch {
-              setNotice("Copy needs a secure (https) page.");
+              setNotice(t.showSheet.copyNeedsHttps);
               setTimeout(() => setNotice(null), 3000);
             }
           }}
           className="flex flex-col items-center gap-1 rounded-2xl bg-white py-3 text-sm font-semibold shadow-sm active:bg-stone-100"
         >
-          {copied ? <Check /> : <Copy />} {copied ? "Copied" : "Copy"}
+          {copied ? <Check /> : <Copy />} {copied ? t.common.copied : t.common.copy}
         </button>
       </div>
     </div>,

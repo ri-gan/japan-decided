@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { catalogById } from "@/lib/catalog";
 import { useStore } from "@/lib/client";
+import { useT } from "@/lib/strings";
 import { Card } from "../components/Card";
 import { Bookmark } from "../components/Icons";
 import { MyCards } from "./MyCards";
@@ -10,13 +11,14 @@ import { MyCards } from "./MyCards";
 // Cards the traveller kept. Stored only in this browser.
 export default function SavedPage() {
   const { saved } = useStore();
+  const { t } = useT();
   const items = saved.map((id) => catalogById.get(id)).filter((x) => !!x);
   return (
     <main className="pb-nav mx-auto w-full max-w-md px-4 pt-[max(1.25rem,env(safe-area-inset-top))]">
-      <h1 className="px-1 text-3xl font-bold tracking-tight text-ink">Saved</h1>
-      <p className="mt-1 px-1 text-[15px] text-stone-600">Your details and the cards you kept. Stored only on this phone.</p>
+      <h1 className="px-1 text-3xl font-bold tracking-tight text-ink">{t.saved}</h1>
+      <p className="mt-1 px-1 text-[15px] text-stone-600">{t.savedPage.sub}</p>
       <MyCards />
-      {items.length ? <h2 className="mt-8 px-1 text-xs font-bold tracking-wider text-stone-500 uppercase">Saved cards</h2> : null}
+      {items.length ? <h2 className="mt-8 px-1 text-xs font-bold tracking-wider text-stone-500 uppercase">{t.savedPage.savedCards}</h2> : null}
       {items.length ? (
         <div className="mt-3 flex flex-col gap-4">
           {items.map((it) => (
@@ -28,10 +30,10 @@ export default function SavedPage() {
           <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-ai-soft text-ai">
             <Bookmark size={26} />
           </span>
-          <p className="mt-4 text-lg font-bold text-ink">Nothing saved yet</p>
-          <p className="mt-1 max-w-[28ch] text-[15px] leading-relaxed text-stone-600">Tap the bookmark on any card, like the allergy or taxi card, to keep it here.</p>
+          <p className="mt-4 text-lg font-bold text-ink">{t.savedPage.emptyTitle}</p>
+          <p className="mt-1 max-w-[28ch] text-[15px] leading-relaxed text-stone-600">{t.savedPage.emptyBody}</p>
           <Link href="/" className="mt-5 rounded-full bg-ai px-5 py-2.5 text-sm font-semibold text-white">
-            Ask something
+            {t.savedPage.askSomething}
           </Link>
         </div>
       )}

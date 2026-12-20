@@ -2,7 +2,7 @@
 
 // Browser-only helpers: saved cards + recent questions (localStorage, never sent anywhere),
 // text-to-speech for the Japanese line, and voice input.
-import type { Lang } from "./i18n";
+import type { Lang } from "./strings/types";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 // ---------- localStorage store ----------
@@ -52,7 +52,7 @@ export function useStore() {
   const clearRecent = useCallback(() => write({ ...read(), recent: [] }), []);
   const addPurchase = useCallback((shop: string, date: string) => {
     const s = read();
-    const p = { id: `${Date.now()}`, shop: shop.trim() || "Tax-free shop", date };
+    const p = { id: `${Date.now()}`, shop: shop.trim(), date };
     write({ ...s, purchases: [...s.purchases, p].sort((a, b) => a.date.localeCompare(b.date)) });
   }, []);
   const removePurchase = useCallback((id: string) => {
@@ -91,10 +91,7 @@ export function speak(text: string, lang = "ja-JP"): SpeakResult {
   return "ok";
 }
 
-export const SPEAK_MSG: Record<Exclude<SpeakResult, "ok">, string> = {
-  no_voice: "This device has no Japanese voice. Show the screen instead.",
-  unsupported: "Audio isn't available in this browser. Show the screen instead.",
-};
+// The messages for "no_voice" and "unsupported" are in lib/strings (speak).
 
 // ---------- speech in ----------
 type Rec = {
@@ -122,6 +119,7 @@ export function useVoiceInput(onText: (t: string, final: boolean) => void) {
     const Ctor = w.SpeechRecognition ?? w.webkitSpeechRecognition;
     if (!Ctor) return;
     const r = new Ctor();
+    // Voice input stays English in every UI language: the router is trained on English.
     r.lang = "en-US";
     r.interimResults = true;
     r.continuous = false;

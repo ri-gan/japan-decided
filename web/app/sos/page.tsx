@@ -5,8 +5,8 @@ import { useState } from "react";
 import { PHONE } from "@/lib/constants";
 import { catalogById } from "@/lib/catalog";
 import { SOS_PHRASES } from "@/lib/phrases";
-import { speak, SPEAK_MSG, useStore } from "@/lib/client";
-import { SOS_MEANING, t } from "@/lib/i18n";
+import { speak } from "@/lib/client";
+import { fmt, useT } from "@/lib/strings";
 import { CallButton } from "../components/Card";
 import { ArrowLeft, Expand, External, Phone, Speaker } from "../components/Icons";
 import { ShowSheet } from "../components/ShowSheet";
@@ -15,20 +15,19 @@ import { ShowSheet } from "../components/ShowSheet";
 export default function SosPage() {
   const [show, setShow] = useState<number | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const { lang } = useStore();
-  const T = t(lang);
-  const meaning = (i: number) => SOS_MEANING[lang]?.[i] ?? SOS_PHRASES[i].en;
+  const { t: T, c, lang } = useT();
+  const meaning = (i: number) => c.sos[i] ?? "";
   function play(ja: string) {
     const r = speak(ja);
     if (r !== "ok") {
-      setNotice(SPEAK_MSG[r]);
+      setNotice(T.speak[r]);
       setTimeout(() => setNotice(null), 3500);
     }
   }
   return (
     <main className="pb-nav mx-auto w-full max-w-md px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
       <Link href="/" className="flex items-center gap-1 text-sm font-medium text-stone-500">
-        <ArrowLeft size={16} /> Back
+        <ArrowLeft size={16} /> {T.common.back}
       </Link>
       {lang === "en" ? (
         <p lang="ja" className="mt-4 text-[13px] font-bold tracking-[0.12em] text-shu">
@@ -46,7 +45,7 @@ export default function SosPage() {
             <Phone size={22} />
             <span>
               <span className="block text-lg font-bold leading-none">{PHONE.jnto_hotline}</span>
-              <span className="mt-1 block text-sm opacity-90">Japan Visitor Hotline · {T.hotline} · not an emergency line</span>
+              <span className="mt-1 block text-sm opacity-90">{T.sosPage.hotlineName} · {T.hotline} · {T.sosPage.notEmergency}</span>
             </span>
           </span>
         </a>
@@ -63,7 +62,7 @@ export default function SosPage() {
         <ul className="mt-3 divide-y divide-amber-200/70 overflow-hidden rounded-[18px] bg-kin ring-1 ring-amber-200/70">
           {SOS_PHRASES.map((p, i) => (
             <li key={p.ja} className="flex items-center gap-2 py-1 pr-2">
-              <button type="button" onClick={() => setShow(i)} className="min-w-0 flex-1 px-4 py-2.5 text-left active:bg-amber-100/60" aria-label={`Show full screen: ${meaning(i)}`}>
+              <button type="button" onClick={() => setShow(i)} className="min-w-0 flex-1 px-4 py-2.5 text-left active:bg-amber-100/60" aria-label={fmt(T.sosPage.showFullAria, { meaning: meaning(i) })}>
                 <span lang="ja" className="block text-[1.15rem] leading-snug font-bold text-ink">
                   {p.ja}
                 </span>
@@ -78,7 +77,7 @@ export default function SosPage() {
             </li>
           ))}
         </ul>
-        <p className="mt-2 text-xs text-stone-500">Tap a line to show it full screen. People nearby can answer by tapping.</p>
+        <p className="mt-2 text-xs text-stone-500">{T.sosPage.tapHint}</p>
       </section>
 
       <a
@@ -88,13 +87,13 @@ export default function SosPage() {
         className="mt-8 flex items-center justify-between rounded-2xl bg-white px-5 py-4 ring-1 ring-stone-200"
       >
         <span>
-          <span className="block font-semibold text-ink">Earthquake, tsunami, typhoon</span>
-          <span className="block text-sm text-stone-500">Official alerts: Safety tips (Japan Tourism Agency)</span>
+          <span className="block font-semibold text-ink">{T.sosPage.quakeTitle}</span>
+          <span className="block text-sm text-stone-500">{T.sosPage.quakeSub}</span>
         </span>
         <External size={18} />
       </a>
 
-      {show !== null ? <ShowSheet ja={SOS_PHRASES[show].ja} en={meaning(show)} context={T.emergency} onClose={() => setShow(null)} /> : null}
+      {show !== null ? <ShowSheet ja={SOS_PHRASES[show].ja} meaning={meaning(show)} context={T.emergency} onClose={() => setShow(null)} /> : null}
     </main>
   );
 }

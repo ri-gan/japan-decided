@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Noto_Sans_JP } from "next/font/google";
+import { en } from "@/lib/content/en";
 import { BottomNav } from "./components/BottomNav";
+import { LangSync } from "./components/LangSync";
 import { ServiceWorker } from "./components/ServiceWorker";
 import "./globals.css";
 
@@ -28,10 +30,10 @@ const site = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL
 export const metadata: Metadata = {
   metadataBase: new URL(site ? `https://${site}` : "http://localhost:3000"),
   title: { default: "Japan, decided.", template: "%s · Japan, decided." },
-  description: "Stuck in Japan? Type one line. Get the one official service that solves it, and Japanese to show staff.",
+  description: en.meta.home.description,
   openGraph: {
     title: "Japan, decided.",
-    description: "Type one line. Get the one official service, Japanese to show staff, and an SOS screen that works offline.",
+    description: en.meta.share.description,
     type: "website",
   },
   twitter: { card: "summary_large_image" },
@@ -51,6 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         {children}
         <BottomNav />
+        <LangSync />
         <ServiceWorker />
       </body>
     </html>
