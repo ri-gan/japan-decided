@@ -43,6 +43,25 @@ npm --prefix web run dev -- -p 3123
 
 GPU のない PC で、どの入力にも分類のチップしか出ないときは、モデルの答えが 2.5 秒に間に合っていない。`web/.env.local` に `ROUTER_TIMEOUT_MS=8000` を足して、アプリを起動し直す。
 
+## 画面
+| URL | 中身 |
+|---|---|
+| `/` | 一行入力（音声入力あり）、例文、8つのトピック、保存したカード、最近の質問 |
+| `/sos` | 119 / 110 / 訪日客ホットライン、周りの人に見せる日本語（全画面・読み上げ） |
+| `/catalog` | 40件の行き先を検索 |
+| `/card/<id>` | カード1枚（共有用の URL） |
+| `/how` | 仕組みと数字（審査員向け） |
+| `/compare` | 学習前と後の比較、その場でライブ実行 |
+
+## モデルなしで動かすとき（デモモード）
+`web/.env.local` に `ROUTER_BASE_URL` がない、または `DEMO_MODE=on` のとき、アプリはモデルを呼ばずに動く。答えは次の順で出る。カードの下の帯に、どれで答えたかが出る。
+1. 評価用151件と同じ文なら、学習後モデルの記録済みの答え（Recorded model answer）
+2. それ以外は、学習データ1,956件の近傍検索（Demo matcher · not AI）
+
+固定ルール層（119/110/防災）は、どのモードでも同じに動く。モデルが答えたが検証で落ちたとき、2.5 秒に間に合わなかったときは、これまでどおりトピックから選ぶ画面になる（近傍検索ではごまかさない）。
+
+学習データを変えたら `python3 scripts/make_demo_index.py` で `web/data/demo_index.json` を作り直す。
+
 ## 評価をやり直すとき（Python 3）
 ```bash
 python3 scripts/eval_openai.py ollama_q4km --base http://127.0.0.1:11434/v1 --model japan-decided --system off

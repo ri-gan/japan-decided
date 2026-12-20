@@ -23,10 +23,18 @@ export type RouterOutput = {
   say: string;
 };
 
+// model: the Adaption-trained router answered live.
+// replay: model not reachable; this is its recorded answer to the same eval message.
+// matcher: model not reachable; nearest training messages (not AI). See lib/matcher.ts.
+export type Engine = "model" | "replay" | "matcher";
+
 export type RouteResponse = {
   emergency: ("call_119" | "call_110" | "safety_tips")[];
   result: RouterOutput | null;
-  // why result is null: timeout, invalid JSON, unknown item_id, router not configured
+  // why the live model gave no result: timeout, invalid JSON, unknown item_id, router not configured
   error: string | null;
+  engine: Engine | null;
+  // other likely destinations, best first (for "Not this")
+  alternatives: string[];
   ms: number;
 };

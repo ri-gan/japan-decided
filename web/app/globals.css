@@ -2,14 +2,20 @@
 
 /* Light only: cards are shown to shop staff and read in daylight. */
 :root {
-  --background: #f4f4f5;
-  --foreground: #18181b;
+  --background: #f5f2ec; /* washi */
+  --foreground: #1b1a17;
   color-scheme: light;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-ink: #1b1a17;
+  --color-ai: #233c8f; /* indigo */
+  --color-ai-soft: #e7ebf7;
+  --color-shu: #d33a26; /* vermilion */
+  --color-shu-soft: #fbe9e5;
+  --color-kin: #fff3d1; /* panel for Japanese text */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -18,4 +24,31 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
 }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgb(211 58 38 / 0.45); }
+  100% { box-shadow: 0 0 0 14px rgb(211 58 38 / 0); }
+}
+.pulse-ring { animation: pulse-ring 1.6s ease-out infinite; }
+
+@keyframes dots { 0%, 20% { opacity: 0.2 } 50% { opacity: 1 } 100% { opacity: 0.2 } }
+.dot { animation: dots 1.2s infinite; }
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .pulse-ring, .dot { animation: none; }
+}
+
+.pb-safe { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+
+/* Japanese: break at phrase boundaries instead of leaving one character on a line. */
+[lang="ja"] { word-break: auto-phrase; text-wrap: balance; }

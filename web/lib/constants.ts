@@ -10,18 +10,41 @@ export const PHONE = {
 // 2.5 s by default (design doc). A PC without a GPU may need more: set ROUTER_TIMEOUT_MS in web/.env.local.
 export const ROUTER_TIMEOUT_MS = Number(process.env.ROUTER_TIMEOUT_MS) || 2500;
 
-export const CATEGORIES: { id: string; label: string }[] = [
-  { id: "arrival", label: "Arrival" },
-  { id: "transport", label: "Getting around" },
-  { id: "food", label: "Food" },
-  { id: "shop_money", label: "Shopping & money" },
-  { id: "manners", label: "Manners & daily life" },
-  { id: "health_trouble", label: "Health & trouble" },
-  { id: "disaster", label: "Disaster & weather" },
-  { id: "departure", label: "Leaving Japan" },
+export const CATEGORIES: { id: string; label: string; blurb: string }[] = [
+  { id: "arrival", label: "Arrival", blurb: "Entry, SIM, cash" },
+  { id: "transport", label: "Getting around", blurb: "Trains, IC card, taxi" },
+  { id: "food", label: "Food", blurb: "Order, allergy, diet" },
+  { id: "shop_money", label: "Shopping & money", blurb: "Tax refund, cards" },
+  { id: "manners", label: "Manners & daily life", blurb: "Trash, toilet, onsen" },
+  { id: "health_trouble", label: "Health & trouble", blurb: "Clinic, theft, lost" },
+  { id: "disaster", label: "Disaster & weather", blurb: "Quake, typhoon, heat" },
+  { id: "departure", label: "Leaving Japan", blurb: "Refund, airport, tax" },
 ];
 
+export const CATEGORY_LABEL: Record<string, string> = {
+  ...Object.fromEntries(CATEGORIES.map((c) => [c.id, c.label])),
+  emergency: "Emergency",
+  none: "Anything else",
+};
+
+export const URGENCY_LABEL = {
+  low: "No rush",
+  medium: "Soon",
+  high: "Urgent",
+  emergency: "Emergency",
+} as const;
+
+export const CONSTRAINT_LABEL: Record<string, string> = {
+  stroller: "With stroller",
+  wheelchair: "Wheelchair",
+  open_now: "Needs it open now",
+  cash_only: "Cash only",
+  no_japanese: "No Japanese",
+  child: "With a child",
+};
+
 export const EXAMPLES = [
+  "man follow me from bar, he grab my arm",
   "Don Quijote charged me tax. Scam?",
   "finished my coffee an hour ago and still holding the cup",
   "how do i order here, there's a machine",
