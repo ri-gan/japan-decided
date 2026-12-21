@@ -3,7 +3,7 @@
 // Tap-to-fill blanks for the symptom sheet (hospital / pharmacy cards) and the lost-item message
 // (left-on-train / lost-item cards). The Japanese is put together in lib/phrases.ts.
 import { useT } from "@/lib/strings";
-import { LOST_COLOR, LOST_WHAT, LOST_WHEN, LOST_WHERE, SINCE, SYMPTOMS, type LostPick, type MedPick } from "@/lib/phrases";
+import { ASK_STAFF, LOST_COLOR, LOST_WHAT, LOST_WHEN, LOST_WHERE, SINCE, SYMPTOMS, type LostPick, type MedPick } from "@/lib/phrases";
 
 function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
@@ -101,6 +101,22 @@ export function LostBuilder({ value, onChange, fixedWhere }: { value: LostPick; 
       <p className="mt-2.5 rounded-xl bg-white/70 px-3 py-2 text-xs leading-relaxed text-stone-700 ring-1 ring-amber-200/70">
         <span className="font-semibold">{t.card.lostGoLabel}:</span> {c.lostGo[where.id]}
       </p>
+    </div>
+  );
+}
+
+export function AskBuilder({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const { t, c } = useT();
+  return (
+    <div className="px-4 pt-2">
+      <p className="text-xs font-semibold text-stone-600">{t.card.askLabel}</p>
+      <div className="mt-2 flex flex-wrap gap-1.5">
+        {ASK_STAFF.map((q) => (
+          <Chip key={q.id} on={value === q.id} onClick={() => onChange(q.id)}>
+            {c.askStaff[q.id]}
+          </Chip>
+        ))}
+      </div>
     </div>
   );
 }

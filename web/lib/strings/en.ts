@@ -119,6 +119,7 @@ export const en = {
     lostWhen: "When",
     lostWhere: "Where",
     lostGoLabel: "Who to show",
+    askLabel: "Pick your question:",
     taxiLabel: "Paste where you're going (Japanese works best):",
     toMyHotel: "To my hotel",
     saveAsHotel: "Save as my hotel",

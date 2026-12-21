@@ -1,0 +1,213 @@
+[
+{
+"slot": 9001,
+"item_id": "bus",
+"style": "plain"
+},
+{
+"slot": 9002,
+"item_id": "waiting_list",
+"style": "multi"
+},
+{
+"slot": 9003,
+"item_id": "hotel_help",
+"style": "tricky"
+},
+{
+"slot": 9004,
+"item_id": "bus",
+"style": "broken"
+},
+{
+"slot": 9005,
+"item_id": "ask_staff",
+"style": "broken"
+},
+{
+"slot": 9006,
+"item_id": "waiting_list",
+"style": "indirect"
+},
+{
+"slot": 9007,
+"item_id": "hotel_help",
+"style": "plain"
+},
+{
+"slot": 9008,
+"item_id": "hotel_help",
+"style": "plain"
+},
+{
+"slot": 9009,
+"item_id": "phone_booking",
+"style": "indirect"
+},
+{
+"slot": 9010,
+"item_id": "fallback",
+"topic": "power bank rental",
+"style": "tricky"
+},
+{
+"slot": 9011,
+"item_id": "fallback",
+"topic": "sold out / closed today / fully booked / long wait / rainy-day plan",
+"style": "broken"
+},
+{
+"slot": 9012,
+"item_id": "hotel_help",
+"style": "plain"
+},
+{
+"slot": 9013,
+"item_id": "menu_help",
+"style": "broken"
+},
+{
+"slot": 9014,
+"item_id": "express_ticket",
+"style": "broken"
+},
+{
+"slot": 9015,
+"item_id": "express_ticket",
+"style": "broken"
+},
+{
+"slot": 9016,
+"item_id": "menu_help",
+"style": "broken"
+},
+{
+"slot": 9017,
+"item_id": "express_ticket",
+"style": "broken"
+},
+{
+"slot": 9018,
+"item_id": "bus",
+"style": "broken"
+},
+{
+"slot": 9019,
+"item_id": "ask_staff",
+"style": "plain"
+},
+{
+"slot": 9020,
+"item_id": "waiting_list",
+"style": "plain"
+},
+{
+"slot": 9021,
+"item_id": "waiting_list",
+"style": "broken"
+},
+{
+"slot": 9022,
+"item_id": "fallback",
+"topic": "clothing or shoe size conversion",
+"style": "indirect"
+},
+{
+"slot": 9023,
+"item_id": "phone_booking",
+"style": "conditional"
+},
+{
+"slot": 9024,
+"item_id": "menu_help",
+"style": "multi"
+},
+{
+"slot": 9025,
+"item_id": "fallback",
+"topic": "clothing or shoe size conversion",
+"style": "plain"
+},
+{
+"slot": 9026,
+"item_id": "menu_help",
+"style": "conditional"
+},
+{
+"slot": 9027,
+"item_id": "fallback",
+"topic": "sold out / closed today / fully booked / long wait / rainy-day plan",
+"style": "plain"
+},
+{
+"slot": 9028,
+"item_id": "phone_booking",
+"style": "broken"
+},
+{
+"slot": 9029,
+"item_id": "express_ticket",
+"style": "conditional"
+},
+{
+"slot": 9030,
+"item_id": "fallback",
+"topic": "power bank rental",
+"style": "broken"
+},
+{
+"slot": 9031,
+"item_id": "phone_booking",
+"style": "broken"
+},
+{
+"slot": 9032,
+"item_id": "waiting_list",
+"style": "conditional"
+},
+{
+"slot": 9033,
+"item_id": "ask_staff",
+"style": "multi"
+},
+{
+"slot": 9034,
+"item_id": "ask_staff",
+"style": "indirect"
+},
+{
+"slot": 9035,
+"item_id": "express_ticket",
+"style": "conditional"
+},
+{
+"slot": 9036,
+"item_id": "bus",
+"style": "indirect"
+},
+{
+"slot": 9037,
+"item_id": "ask_staff",
+"style": "indirect"
+},
+{
+"slot": 9038,
+"item_id": "menu_help",
+"style": "multi"
+},
+{
+"slot": 9039,
+"item_id": "phone_booking",
+"style": "conditional"
+},
+{
+"slot": 9040,
+"item_id": "hotel_help",
+"style": "broken"
+},
+{
+"slot": 9041,
+"item_id": "bus",
+"style": "conditional"
+}
+]

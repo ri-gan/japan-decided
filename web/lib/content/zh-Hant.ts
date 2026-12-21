@@ -200,6 +200,34 @@ export const zhHant: ContentStrings = {
       first_step: "撥打訪日旅客熱線 (Japan Visitor Hotline)，24小時提供英語協助。",
       source: "日本國家旅遊局 (JNTO)",
     },
+    express_ticket: {
+      title: "特急券和座位券",
+      first_step: "閱讀新幹線官方指南。搭乘特急列車需要另買特急券。",
+    },
+    bus: {
+      title: "搭乘當地公車",
+      first_step: "閱讀日本公車搭乘方式的官方指南。",
+    },
+    hotel_help: {
+      title: "問櫃台怎麼用",
+      first_step: "把這則訊息給飯店櫃台看。",
+    },
+    menu_help: {
+      title: "看不懂菜單",
+      first_step: "把這則訊息給店員看。",
+    },
+    ask_staff: {
+      title: "問店員一個小問題",
+      first_step: "選好要問的，給店員看。",
+    },
+    waiting_list: {
+      title: "登記候位名單",
+      first_step: "把這則訊息給門口的店員看。",
+    },
+    phone_booking: {
+      title: "請飯店幫忙打電話",
+      first_step: "把這則訊息給飯店櫃台看。",
+    },
   },
   // ---- topics, urgency, constraints ----
   categories: {
@@ -280,6 +308,13 @@ export const zhHant: ContentStrings = {
     safety_tips: ["開啟通知，才收得到警報。", "收到警報時，請聽從工作人員和當地廣播的指示。"],
     typhoon: ["也請確認航空公司的航班狀況。", "暴風雨通過期間請待在室內。"],
     heat: ["到涼爽的地方，喝水並休息。", "意識不清或無法喝水？請撥打 119。"],
+    express_ticket: ["快速和急行列車一般只需普通車票。", "不確定的話，上車前把這句日文給車站人員看。"],
+    bus: ["大城市通常從前門上車，付固定票價。", "其他地方從中門上車並抽整理券，下車時在前面付款。", "到站前按下車鈴。"],
+    hotel_help: ["指著遙控器或面板，或給他們看照片。"],
+    menu_help: ["指著圖片菜單或螢幕上的餐點。"],
+    ask_staff: ["店員可以在全螢幕上點選回答。"],
+    waiting_list: ["用英文字母寫名字和人數。", "在附近等，會依序叫名字。"],
+    phone_booking: ["準備好店名、日期、時間和人數。"],
   },
 
   // ---- the next card to try when the first step does not work, per card id ----
@@ -345,6 +380,13 @@ export const zhHant: ContentStrings = {
     heat: "我熱到身體不舒服。有可以休息的地方嗎？",
     taxfree_airport: "免稅自助機台在哪裡？",
     leftover_cash: "可以用現金付一部分，剩下的刷卡嗎？",
+    express_ticket: "搭乘這班列車需要特急券嗎？",
+    bus: "這班公車有到這裡嗎？",
+    hotel_help: "我不會用房間裡的設備，可以教我一下嗎？",
+    menu_help: "有附圖片或英文的菜單嗎？有什麼推薦的？",
+    ask_staff: "這個會辣嗎？",
+    waiting_list: "是寫名字候位嗎？要等多久？",
+    phone_booking: "可以幫我打電話給這家店訂位嗎？",
   },
 
   // ---- meaning of the SOS lines, same order as SOS_PHRASES in lib/phrases.ts ----
@@ -437,6 +479,13 @@ export const zhHant: ContentStrings = {
     taxi: "打電話給收據上的計程車公司，或在派出所（交番）出示。",
     shop: "給店員看。",
     street: "在最近的派出所（交番）出示。",
+  },
+  askStaff: {
+    spicy: "這個會辣嗎？",
+    receipt: "請給我收據。",
+    hold: "可以幫我保留這個嗎？",
+    tryOn: "可以試穿嗎？",
+    bag: "不需要袋子。",
   },
   phrase: {
     // put between the allergens in {list}, and between two sentences of one line

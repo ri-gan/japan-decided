@@ -119,6 +119,7 @@ export const ja: UiStrings = {
     lostWhen: "いつ",
     lostWhere: "どこで",
     lostGoLabel: "見せる相手",
+    askLabel: "聞きたいことを選んでください：",
     taxiLabel: "行き先を貼り付けてください（日本語が最適です）。",
     toMyHotel: "宿泊先のホテルへ",
     saveAsHotel: "宿泊先のホテルとして保存",

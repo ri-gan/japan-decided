@@ -200,6 +200,34 @@ export const zhHans: ContentStrings = {
       first_step: "拨打访日游客热线，24小时可用英语求助。",
       source: "日本国家旅游局 (JNTO)",
     },
+    express_ticket: {
+      title: "特急券和座位券",
+      first_step: "阅读新干线官方指南。乘坐特急列车需要另买特急券。",
+    },
+    bus: {
+      title: "乘坐当地公交车",
+      first_step: "阅读日本公交车乘车方法的官方指南。",
+    },
+    hotel_help: {
+      title: "问前台怎么用",
+      first_step: "把这条信息给酒店前台看。",
+    },
+    menu_help: {
+      title: "看不懂菜单",
+      first_step: "把这条信息给店员看。",
+    },
+    ask_staff: {
+      title: "问店员一个小问题",
+      first_step: "选好要问的，给店员看。",
+    },
+    waiting_list: {
+      title: "登记排队名单",
+      first_step: "把这条信息给门口的店员看。",
+    },
+    phone_booking: {
+      title: "请酒店帮忙打电话",
+      first_step: "把这条信息给酒店前台看。",
+    },
   },
   // ---- topics, urgency, constraints ----
   categories: {
@@ -280,6 +308,13 @@ export const zhHans: ContentStrings = {
     safety_tips: ["打开通知，以便收到警报。", "收到警报时，请听从工作人员和当地广播的指示。"],
     typhoon: ["也请查看航空公司的航班状态。", "风暴过境期间请待在室内。"],
     heat: ["转移到凉爽的地方，喝水并休息。", "意识不清或无法喝水？请拨打119。"],
+    express_ticket: ["快速和急行列车一般只需普通车票。", "不确定的话，上车前把这句日语给车站工作人员看。"],
+    bus: ["大城市一般从前门上车，按统一票价付款。", "其他地方从中门上车并取整理券，下车时在前面付款。", "到站前按下车铃。"],
+    hotel_help: ["指着遥控器或面板，或给他们看照片。"],
+    menu_help: ["指着图片菜单或屏幕上的菜。"],
+    ask_staff: ["店员可以在全屏上点选回答。"],
+    waiting_list: ["用字母写名字和人数。", "在附近等，会按顺序叫名字。"],
+    phone_booking: ["准备好店名、日期、时间和人数。"],
   },
 
   // ---- the next card to try when the first step does not work, per card id ----
@@ -345,6 +380,13 @@ export const zhHans: ContentStrings = {
     heat: "我热得不舒服。有可以休息的地方吗？",
     taxfree_airport: "办理免税手续的自助机在哪里？",
     leftover_cash: "可以用现金付一部分，剩下的刷卡吗？",
+    express_ticket: "乘坐这趟列车需要特急券吗？",
+    bus: "这辆公交车去这里吗？",
+    hotel_help: "我不会用房间里的设备，可以教我一下吗？",
+    menu_help: "有带图片或英文的菜单吗？有什么推荐的？",
+    ask_staff: "这个辣吗？",
+    waiting_list: "是写名字排队吗？要等多久？",
+    phone_booking: "可以帮我打电话给这家店预约吗？",
   },
 
   // ---- meaning of the SOS lines, same order as SOS_PHRASES in lib/phrases.ts ----
@@ -437,6 +479,13 @@ export const zhHans: ContentStrings = {
     taxi: "打电话给收据上的出租车公司，或在派出所（交番）出示。",
     shop: "给店员看。",
     street: "在最近的派出所（交番）出示。",
+  },
+  askStaff: {
+    spicy: "这个辣吗？",
+    receipt: "请给我收据。",
+    hold: "可以帮我把这个留着吗？",
+    tryOn: "可以试穿吗？",
+    bag: "不需要袋子。",
   },
   phrase: {
     // put between the allergens in {list}, and between two sentences of one line

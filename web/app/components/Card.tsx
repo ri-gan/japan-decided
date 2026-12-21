@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 import type { CatalogItem, Engine, Urgency } from "@/lib/types";
 import { PHONE } from "@/lib/constants";
-import { ALLERGENS, DIETS, NO_MED, buildAllergy, buildDiet, buildLost, buildMedical, buildTaxi, type LostPick, type MedPick } from "@/lib/phrases";
-import { LostBuilder, MedicalBuilder } from "./FormBuilders";
+import { ALLERGENS, DIETS, NO_MED, buildAllergy, buildAsk, buildDiet, buildLost, buildMedical, buildTaxi, type LostPick, type MedPick } from "@/lib/phrases";
+import { AskBuilder, LostBuilder, MedicalBuilder } from "./FormBuilders";
 import { hue } from "@/lib/theme";
 import { catalogById } from "@/lib/catalog";
 import { PLAN_B, SIGNS } from "@/lib/signs";
@@ -69,6 +69,7 @@ export function Card({ item, say, meta, onNotThis, h1 }: { item: CatalogItem; sa
   const { profile } = useStore();
   const [med, setMed] = useState<MedPick>(NO_MED);
   const [lost, setLost] = useState<LostPick>({ what: null, color: null, when: null, where: "train" });
+  const [ask, setAsk] = useState("spicy");
   const isMed = item.id === "medical_find" || item.id === "pharmacy";
   const isLost = item.id === "lost_on_train" || item.id === "lost_item";
   // Allergy and diet come from "My cards" so they are remembered; the taxi destination, symptoms
@@ -78,6 +79,7 @@ export function Card({ item, say, meta, onNotThis, h1 }: { item: CatalogItem; sa
     : item.id === "diet" ? (profile.diet ? buildDiet(profile.diet, c) : null)
     : isMed ? buildMedical(med, profile.allergies, item.id === "pharmacy" ? "pharmacy" : "doctor", c)
     : isLost ? buildLost(lost, c)
+    : item.id === "ask_staff" ? buildAsk(ask, c)
     : taxiDest ? buildTaxi(taxiDest, c) : null;
   const [notice, setNotice] = useState<string | null>(null);
   const ja = built?.ja ?? item.show_ja;
@@ -192,6 +194,7 @@ export function Card({ item, say, meta, onNotThis, h1 }: { item: CatalogItem; sa
               </Overline>
             </div>
             <Builder id={item.id} onDest={setTaxiDest} />
+            {item.id === "ask_staff" ? <AskBuilder value={ask} onChange={setAsk} /> : null}
             {isMed ? <MedicalBuilder value={med} onChange={setMed} /> : null}
             {isLost ? <LostBuilder value={lost} onChange={setLost} fixedWhere={item.id === "lost_on_train"} /> : null}
             {big ? <p className="mx-4 mt-2 rounded-xl bg-white px-3 py-2 text-2xl font-bold break-words text-ink">{big}</p> : null}

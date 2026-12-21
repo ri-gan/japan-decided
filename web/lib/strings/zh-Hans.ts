@@ -119,6 +119,7 @@ export const zhHans: UiStrings = {
     lostWhen: "什么时候",
     lostWhere: "在哪里",
     lostGoLabel: "给谁看",
+    askLabel: "选择要问的问题：",
     taxiLabel: "粘贴你要去的地方（用日语最好）：",
     toMyHotel: "去我的酒店",
     saveAsHotel: "保存为我的酒店",

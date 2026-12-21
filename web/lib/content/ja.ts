@@ -200,6 +200,34 @@ export const ja: ContentStrings = {
       first_step: "Japan Visitor Hotline に電話します。24時間、英語で相談できます。",
       source: "日本政府観光局 (JNTO)",
     },
+    express_ticket: {
+      title: "特急券と座席の券",
+      first_step: "新幹線の公式ガイドを読みます。特急に乗るには特急券が別に要ります。",
+    },
+    bus: {
+      title: "路線バスに乗る",
+      first_step: "日本のバスの乗り方の公式ガイドを読みます。",
+    },
+    hotel_help: {
+      title: "フロントに使い方を聞く",
+      first_step: "このメッセージをホテルのフロントに見せます。",
+    },
+    menu_help: {
+      title: "メニューが読めない",
+      first_step: "このメッセージを店員に見せます。",
+    },
+    ask_staff: {
+      title: "店員にちょっと聞く",
+      first_step: "聞きたいことを選んで、店員に見せます。",
+    },
+    waiting_list: {
+      title: "順番待ちの名簿に書く",
+      first_step: "このメッセージを入口の店員に見せます。",
+    },
+    phone_booking: {
+      title: "ホテルに電話を頼む",
+      first_step: "このメッセージをホテルのフロントに見せます。",
+    },
   },
   // ---- topics, urgency, constraints ----
   categories: {
@@ -280,6 +308,13 @@ export const ja: ContentStrings = {
     safety_tips: ["警報が届くように通知をオンにします。", "警報が届いたら、係員と現地の放送の指示に従ってください。"],
     typhoon: ["航空会社の運航状況も確認します。", "嵐が過ぎるまで屋内にいてください。"],
     heat: ["涼しい場所に移り、水を飲んで休みます。", "意識がはっきりしない、または水を飲めない場合は 119 に電話してください。"],
+    express_ticket: ["快速や急行は、ふつうは乗車券だけで乗れます。", "迷ったら、乗る前に駅員にこの日本語を見せます。"],
+    bus: ["大都市では、前から乗って決まった運賃を払うことが多いです。", "それ以外では中ほどのドアから乗って整理券を取り、降りるときに前で払います。", "降りる停留所の前で降車ボタンを押します。"],
+    hotel_help: ["リモコンやパネルを指さすか、写真を見せます。"],
+    menu_help: ["写真のメニューや画面の料理を指さします。"],
+    ask_staff: ["店員は全画面の返事をタップして答えられます。"],
+    waiting_list: ["名前をアルファベットで、人数と一緒に書きます。", "近くで待ちます。名前は順番に呼ばれます。"],
+    phone_booking: ["店の名前、日付、時刻、人数を用意しておきます。"],
   },
 
   // ---- the next card to try when the first step does not work, per card id ----
@@ -345,6 +380,13 @@ export const ja: ContentStrings = {
     heat: "暑さで気分が悪いです。休める場所はありますか。",
     taxfree_airport: "免税手続きの端末はどこですか。",
     leftover_cash: "現金で払って、残りをカードで払えますか。",
+    express_ticket: "この電車に乗るには、特急券が必要ですか？",
+    bus: "このバスはここに行きますか？",
+    hotel_help: "部屋の設備の使い方がわかりません。教えていただけますか？",
+    menu_help: "写真付きか英語のメニューはありますか？おすすめは何ですか？",
+    ask_staff: "これは辛いですか？",
+    waiting_list: "名前を書いて待つのですか？どのくらい待ちますか？",
+    phone_booking: "このお店に予約の電話をしていただけますか？",
   },
 
   // ---- meaning of the SOS lines, same order as SOS_PHRASES in lib/phrases.ts ----
@@ -437,6 +479,13 @@ export const ja: ContentStrings = {
     taxi: "領収書にあるタクシー会社に電話するか、交番で見せます。",
     shop: "お店の人に見せます。",
     street: "近くの交番で見せます。",
+  },
+  askStaff: {
+    spicy: "これは辛いですか？",
+    receipt: "領収書をください。",
+    hold: "これを取り置きしていただけますか？",
+    tryOn: "試着してもいいですか？",
+    bag: "袋はいりません。",
   },
   phrase: {
     // put between the allergens in {list}, and between two sentences of one line

@@ -180,3 +180,17 @@ export function buildLost(p: LostPick, c: ContentStrings): Built | null {
 function koObject(ch: string) {
   return (ch.charCodeAt(0) - 0xac00) % 28 ? "을" : "를";
 }
+
+// ---------- Quick questions for staff (ask_staff card) ----------
+type AskId = keyof ContentStrings["askStaff"];
+export const ASK_STAFF: { id: AskId; ja: string }[] = [
+  { id: "spicy", ja: "これは辛いですか？" },
+  { id: "receipt", ja: "領収書をください。" },
+  { id: "hold", ja: "これを取り置きしていただけますか？" },
+  { id: "tryOn", ja: "試着してもいいですか？" },
+  { id: "bag", ja: "袋はいりません。" },
+];
+export function buildAsk(id: string, c: ContentStrings): Built | null {
+  const q = ASK_STAFF.find((x) => x.id === id);
+  return q ? { ja: q.ja, meaning: c.askStaff[q.id] } : null;
+}

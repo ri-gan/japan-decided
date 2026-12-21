@@ -119,6 +119,7 @@ export const ko: UiStrings = {
     lostWhen: "언제",
     lostWhere: "어디서",
     lostGoLabel: "보여 줄 사람",
+    askLabel: "묻고 싶은 것을 고르세요:",
     taxiLabel: "목적지를 붙여 넣으세요(일본어가 가장 좋습니다):",
     toMyHotel: "내 호텔로",
     saveAsHotel: "내 호텔로 저장",

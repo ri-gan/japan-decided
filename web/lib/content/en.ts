@@ -201,6 +201,34 @@ export const en = {
       first_step: "Call the Japan Visitor Hotline for help in English, 24 hours.",
       source: "JNTO",
     },
+    express_ticket: {
+      title: "Limited express and seat tickets",
+      first_step: "Read the official Shinkansen guide. Limited express trains need an extra ticket.",
+    },
+    bus: {
+      title: "Ride a local bus",
+      first_step: "Read the official guide to riding buses in Japan.",
+    },
+    hotel_help: {
+      title: "Ask the front desk how to use it",
+      first_step: "Show this message to the hotel front desk.",
+    },
+    menu_help: {
+      title: "Can't read the menu",
+      first_step: "Show this message to the staff.",
+    },
+    ask_staff: {
+      title: "Ask staff a quick question",
+      first_step: "Pick your question and show it to the staff.",
+    },
+    waiting_list: {
+      title: "Join the waiting list",
+      first_step: "Show this message to the staff at the entrance.",
+    },
+    phone_booking: {
+      title: "Ask the hotel to call for you",
+      first_step: "Show this message to your hotel's front desk.",
+    },
   },
   // ---- topics, urgency, constraints ----
   categories: {
@@ -281,6 +309,13 @@ export const en = {
     safety_tips: ["Turn on notifications so alerts reach you.", "When an alert comes, follow staff and local announcements."],
     typhoon: ["Check your airline's flight status too.", "Stay indoors while the storm passes."],
     heat: ["Move somewhere cool, drink water and rest.", "Confused or can't drink? Call 119."],
+    express_ticket: ["Rapid and express trains usually need only the normal fare ticket.", "Not sure? Show the Japanese to station staff before you board."],
+    bus: ["In big cities you usually board at the front and pay a flat fare.", "Elsewhere, board at the middle door, take a numbered ticket and pay at the front when you get off.", "Press a stop button before your stop."],
+    hotel_help: ["Point at the remote or panel, or show a photo of it."],
+    menu_help: ["Point at the dish on the picture menu or screen."],
+    ask_staff: ["Staff can answer by tapping a reply on the full screen."],
+    waiting_list: ["Write your name in the alphabet and the number of people.", "Stay nearby. Names are called in order."],
+    phone_booking: ["Have the shop name, date, time and number of people ready."],
   },
 
   // ---- the next card to try when the first step does not work, per card id ----
@@ -346,6 +381,13 @@ export const en = {
     heat: "I feel sick from the heat. Is there somewhere I can rest?",
     taxfree_airport: "Where is the tax-free procedure kiosk?",
     leftover_cash: "Can I pay in cash and put the rest on a card?",
+    express_ticket: "Do I need a limited express ticket to ride this train?",
+    bus: "Does this bus go here?",
+    hotel_help: "I don't know how to use something in my room. Could you show me?",
+    menu_help: "Do you have a menu with pictures or in English? What do you recommend?",
+    ask_staff: "Is this spicy?",
+    waiting_list: "Do I write my name and wait? How long is the wait?",
+    phone_booking: "Could you call this restaurant to make a reservation for me?",
   },
 
   // ---- meaning of the SOS lines, same order as SOS_PHRASES in lib/phrases.ts ----
@@ -438,6 +480,13 @@ export const en = {
     taxi: "Call the taxi company on your receipt, or show this at a police box (koban).",
     shop: "Show this to the shop staff.",
     street: "Show this at the nearest police box (koban).",
+  },
+  askStaff: {
+    spicy: "Is this spicy?",
+    receipt: "A receipt, please.",
+    hold: "Could you hold this for me?",
+    tryOn: "May I try this on?",
+    bag: "I don't need a bag.",
   },
   phrase: {
     // put between the allergens in {list}, and between two sentences of one line

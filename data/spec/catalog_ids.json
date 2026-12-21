@@ -10,20 +10,26 @@
     "ic_card": "Buying / charging a transit IC card (Suica etc.)",
     "last_train": "Last train, moving late at night",
     "taxi": "Want to call / catch a taxi",
-    "lost_on_train": "Left something on a train"
+    "lost_on_train": "Left something on a train",
+    "express_ticket": "Train types and extra tickets: limited express / Shinkansen seat ticket needed?, rapid vs local vs express, reserved vs non-reserved cars",
+    "bus": "Riding a local bus: pay when getting on or off, numbered ticket, stop button, is this the right bus"
   },
   "food": {
     "food_search": "Want to eat X nearby",
     "ticket_machine": "How to use a meal ticket machine",
     "allergy": "Need to communicate a food allergy",
     "diet": "Vegetarian, vegan, halal",
-    "restaurant_manners": "Tipping, ordering, paying etiquette"
+    "restaurant_manners": "Tipping, ordering, paying etiquette",
+    "menu_help": "Can't read the menu: handwritten / no pictures / QR or tablet ordering only in Japanese",
+    "waiting_list": "Queue system at a restaurant: write your name on a waiting list, numbered ticket, where to line up",
+    "phone_booking": "A shop/restaurant takes reservations by phone only, change/cancel a booking, need someone to call in Japanese"
   },
   "shop_money": {
     "taxfree_refund": "Tax-free shopping / being charged tax in a store (refund system since Nov 2026)",
     "card_declined": "Card not working / declined",
     "coin_locker": "Want to store luggage",
-    "luggage_delivery": "Send luggage to hotel / airport"
+    "luggage_delivery": "Send luggage to hotel / airport",
+    "ask_staff": "Simple question for shop or restaurant staff: is it spicy, can I get a receipt, can you hold this item, can I try it on"
   },
   "manners": {
     "trash": "Want to throw something away, can't find a bin",
@@ -31,7 +37,8 @@
     "toilet": "Toilet, diaper changing",
     "onsen": "Onsen bathing rules, tattoos",
     "smoking": "Where to smoke",
-    "etiquette": "Shrine/temple/train manners"
+    "etiquette": "Shrine/temple/train manners",
+    "hotel_help": "Can't work something in the hotel room: air conditioner remote, washing machine, water heater, bath panel, TV"
   },
   "health_trouble": {
     "hotline": "Want to talk to someone (24h visitor hotline)",
@@ -57,7 +64,7 @@
     "call_110": "Ongoing violence, being followed, threats"
   },
   "none": {
-    "fallback": "A real need that matches no catalog item -> JNTO hotline card",
+    "fallback": "A real need that matches no catalog item -> JNTO hotline card (e.g. power bank rental, clothing/shoe size conversion, sold out / closed today / rainy-day alternative)",
     "none": "Not a request for help (metaphor, chit-chat, praise)"
   }
 }

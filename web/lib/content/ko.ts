@@ -200,6 +200,34 @@ export const ko: ContentStrings = {
       first_step: "Japan Visitor Hotline에 전화하면 24시간 영어로 도움을 받을 수 있습니다.",
       source: "일본정부관광국(JNTO)",
     },
+    express_ticket: {
+      title: "특급권과 좌석권",
+      first_step: "신칸센 공식 안내를 읽어요. 특급 열차는 특급권이 따로 필요해요.",
+    },
+    bus: {
+      title: "시내버스 타기",
+      first_step: "일본 버스 이용 방법 공식 안내를 읽어요.",
+    },
+    hotel_help: {
+      title: "프런트에 사용법 묻기",
+      first_step: "이 메시지를 호텔 프런트에 보여 주세요.",
+    },
+    menu_help: {
+      title: "메뉴를 못 읽겠어요",
+      first_step: "이 메시지를 직원에게 보여 주세요.",
+    },
+    ask_staff: {
+      title: "직원에게 간단히 묻기",
+      first_step: "묻고 싶은 것을 골라 직원에게 보여 주세요.",
+    },
+    waiting_list: {
+      title: "대기 명단에 이름 쓰기",
+      first_step: "이 메시지를 입구 직원에게 보여 주세요.",
+    },
+    phone_booking: {
+      title: "호텔에 전화 부탁하기",
+      first_step: "이 메시지를 호텔 프런트에 보여 주세요.",
+    },
   },
   // ---- topics, urgency, constraints ----
   categories: {
@@ -280,6 +308,13 @@ export const ko: ContentStrings = {
     safety_tips: ["경보를 받을 수 있도록 알림을 켜세요.", "경보가 오면 직원의 안내와 현지 방송에 따르세요."],
     typhoon: ["항공사의 운항 상황도 확인하세요.", "폭풍이 지나가는 동안 실내에 머무르세요."],
     heat: ["시원한 곳으로 이동해 물을 마시고 쉬세요.", "의식이 흐리거나 물을 마실 수 없나요? 119에 전화하세요."],
+    express_ticket: ["쾌속과 급행은 보통 일반 승차권만 있으면 돼요.", "헷갈리면 타기 전에 역무원에게 이 일본어를 보여 주세요."],
+    bus: ["대도시에서는 보통 앞문으로 타고 정해진 요금을 내요.", "그 밖의 지역에서는 가운데 문으로 타서 정리권을 뽑고, 내릴 때 앞에서 내요.", "내릴 정류장 전에 하차 버튼을 눌러요."],
+    hotel_help: ["리모컨이나 패널을 가리키거나 사진을 보여 주세요."],
+    menu_help: ["사진 메뉴나 화면의 요리를 가리키세요."],
+    ask_staff: ["직원은 전체 화면에서 대답을 눌러 답할 수 있어요."],
+    waiting_list: ["이름을 알파벳으로, 인원수와 함께 쓰세요.", "근처에서 기다리세요. 순서대로 이름을 불러요."],
+    phone_booking: ["가게 이름, 날짜, 시간, 인원수를 준비해 두세요."],
   },
 
   // ---- the next card to try when the first step does not work, per card id ----
@@ -345,6 +380,13 @@ export const ko: ContentStrings = {
     heat: "더위 때문에 몸이 안 좋습니다. 쉴 수 있는 곳이 있나요?",
     taxfree_airport: "면세 수속 키오스크는 어디에 있나요?",
     leftover_cash: "현금으로 내고 나머지는 카드로 결제할 수 있나요?",
+    express_ticket: "이 열차를 타려면 특급권이 필요한가요?",
+    bus: "이 버스 여기 가나요?",
+    hotel_help: "방에 있는 설비 사용법을 모르겠어요. 알려 주실 수 있나요?",
+    menu_help: "사진이 있거나 영어로 된 메뉴가 있나요? 추천 메뉴는 뭔가요?",
+    ask_staff: "이거 매운가요?",
+    waiting_list: "이름을 쓰고 기다리면 되나요? 얼마나 기다려야 하나요?",
+    phone_booking: "이 가게에 예약 전화를 해 주실 수 있나요?",
   },
 
   // ---- meaning of the SOS lines, same order as SOS_PHRASES in lib/phrases.ts ----
@@ -437,6 +479,13 @@ export const ko: ContentStrings = {
     taxi: "영수증에 있는 택시 회사에 전화하거나 파출소(고반)에서 보여 주세요.",
     shop: "가게 직원에게 보여 주세요.",
     street: "가까운 파출소(고반)에서 보여 주세요.",
+  },
+  askStaff: {
+    spicy: "이거 매운가요?",
+    receipt: "영수증 주세요.",
+    hold: "이거 따로 맡아 주실 수 있나요?",
+    tryOn: "입어 봐도 되나요?",
+    bag: "봉투는 필요 없어요.",
   },
   phrase: {
     // put between the allergens in {list}, and between two sentences of one line
