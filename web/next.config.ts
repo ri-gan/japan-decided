@@ -21,6 +21,8 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // Hide the dev-only "N" menu (English only) so the demo screen shows just the app.
+  devIndicators: false,
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
