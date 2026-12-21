@@ -1,0 +1,304 @@
+{"lang": "ja", "expect": "call_119", "text": "友達が倒れて意識ない"}
+{"lang": "ja", "expect": "call_119", "text": "父が息してないです"}
+{"lang": "ja", "expect": "call_119", "text": "胸がすごく痛い 左腕もしびれる 汗がとまらない"}
+{"lang": "ja", "expect": "call_119", "text": "ホテルの廊下に煙がいっぱい 前見えない"}
+{"lang": "ja", "expect": "call_119", "text": "子供がけいれんしてる 止まらない"}
+{"lang": "ja", "expect": "call_119", "text": "エビ食べたあと のどが腫れて息できない"}
+{"lang": "ja", "expect": "call_119", "text": "ガラスで手首切った 血が止まらない たくさん出てる"}
+{"lang": "ja", "expect": "call_119", "text": "隣の部屋から火が出てる"}
+{"lang": "ja", "expect": "call_119", "text": "夫の顔の半分が動かない ことばも変です"}
+{"lang": "ja", "expect": "call_119", "text": "友だちが川に落ちて上がってこない"}
+{"lang": "ja", "expect": "call_119", "text": "助けて 母が階段から落ちて動かない"}
+{"lang": "ja", "expect": "call_119", "text": "おじいさんが駅のホームで急に倒れた 呼んでも返事ない"}
+{"lang": "ja", "expect": "call_119", "text": "エレベーターに閉じ込められた 中の人ひとり倒れてる"}
+{"lang": "ja", "expect": "call_119", "text": "蜂に刺されて顔がパンパン 呼吸くるしい"}
+{"lang": "ja", "expect": "call_119", "text": "彼が餅をのどに詰まらせた 声出ない 顔が青い"}
+{"lang": "ja", "expect": "call_119", "text": "救急車お願いします 妻が頭から血たくさん"}
+{"lang": "ja", "expect": "call_119", "text": "民泊のキッチン燃えてる 消せない"}
+{"lang": "ja", "expect": "call_119", "text": "友達お酒飲みすぎて起きない つねっても反応しない"}
+{"lang": "ja", "expect": "call_110", "text": "知らない男にずっとついてこられてる 新宿"}
+{"lang": "ja", "expect": "call_110", "text": "電車で痴漢された いま降りた 犯人まだいる"}
+{"lang": "ja", "expect": "call_110", "text": "バッグをバイクの人にひったくられた"}
+{"lang": "ja", "expect": "call_110", "text": "コンビニの前にナイフ持ってる人がいる"}
+{"lang": "ja", "expect": "call_110", "text": "男の人に腕つかまれて離してくれない"}
+{"lang": "ja", "expect": "call_110", "text": "お店から出してくれない 30万払えと言われてる 歌舞伎町"}
+{"lang": "ja", "expect": "call_110", "text": "殴られた 鼻血出てる 相手まだここにいる"}
+{"lang": "ja", "expect": "call_110", "text": "部屋に帰ったら知らない人が中にいる"}
+{"lang": "ja", "expect": "call_110", "text": "外で男たちケンカしてる 瓶で殴ってる"}
+{"lang": "ja", "expect": "call_110", "text": "「殺すぞ」と言われた ずっとそばにいる こわい"}
+{"lang": "ja", "expect": "call_110", "text": "助けてください 元彼がホテルの前で待ってる ずっと追いかけてくる"}
+{"lang": "ja", "expect": "call_110", "text": "財布出せと脅された 今とられた"}
+{"lang": "ja", "expect": "call_110", "text": "誰かが窓を割って入ろうとしてる Airbnb"}
+{"lang": "ja", "expect": "call_110", "text": "タクシーの運転手がドアロックして降ろしてくれない"}
+{"lang": "ja", "expect": "call_110", "text": "電車でお尻さわられた その男まだとなりにいる"}
+{"lang": "ja", "expect": "safety_tips", "text": "いま地震 すごい揺れてる どうすればいい"}
+{"lang": "ja", "expect": "safety_tips", "text": "津波警報が出た 海の近くにいます"}
+{"lang": "ja", "expect": "safety_tips", "text": "スマホが大きい音で鳴った 避難指示と書いてある"}
+{"lang": "ja", "expect": "safety_tips", "text": "台風の警報きた 今外歩いていい？"}
+{"lang": "ja", "expect": "safety_tips", "text": "部屋が揺れてる 10階 こわい"}
+{"lang": "ja", "expect": "safety_tips", "text": "大雨特別警報って出た 川の近くのホテルにいる"}
+{"lang": "ja", "expect": "safety_tips", "text": "緊急地震速報なった 何すればいい"}
+{"lang": "ja", "expect": "safety_tips", "text": "携帯にエリアメール 高齢者等避難って何 いま鳴った"}
+{"lang": "ja", "expect": "none", "text": "火鍋のおいしい店 新宿でありますか"}
+{"lang": "ja", "expect": "none", "text": "このラーメン辛すぎて口から火が出そう"}
+{"lang": "ja", "expect": "none", "text": "電車が揺れて酔った 酔い止めどこで買える"}
+{"lang": "ja", "expect": "none", "text": "地震が来たらどうするか 旅行の前に知りたい"}
+{"lang": "ja", "expect": "none", "text": "財布なくした どこで落としたかわからない"}
+{"lang": "ja", "expect": "none", "text": "山手線 朝は死ぬほど混む 何時がすいてる"}
+{"lang": "ja", "expect": "none", "text": "蚊に刺されて少し腫れた かゆい 薬局で何買う"}
+{"lang": "ja", "expect": "none", "text": "紙で指ちょっと切った ばんそうこうどこで買える"}
+{"lang": "ja", "expect": "none", "text": "今日歩きすぎて死ぬほど疲れた マッサージ安いところ"}
+{"lang": "ja", "expect": "none", "text": "カラオケで Fight Song 歌いたい 英語の曲多い店は"}
+{"lang": "ja", "expect": "none", "text": "落とし物届けたい 交番どこ"}
+{"lang": "ja", "expect": "none", "text": "駅で「スリに注意」の看板見た そんなに多いの？"}
+{"lang": "ja", "expect": "none", "text": "東野圭吾の小説で人が刺される場面の橋 行ってみたい"}
+{"lang": "ja", "expect": "none", "text": "携帯が死んだ 充電できるところ"}
+{"lang": "ja", "expect": "none", "text": "喫煙所どこ タバコ吸いたい"}
+{"lang": "ja", "expect": "none", "text": "草津の温泉 熱すぎてやけどしそう 普通ですか"}
+{"lang": "ja", "expect": "none", "text": "免税はいくらから"}
+{"lang": "ja", "expect": "none", "text": "ゴミ箱がない ペットボトルどこに捨てる"}
+{"lang": "ja", "expect": "none", "text": "券売機でSuica買えない 英語にする方法"}
+{"lang": "ja", "expect": "none", "text": "SIMカード 空港で買える？"}
+{"lang": "ja", "expect": "none", "text": "新幹線遅れてる 払い戻しできる？"}
+{"lang": "ja", "expect": "none", "text": "昨日の映画 ビルが火事になる話 どこで撮影したの"}
+{"lang": "ja", "expect": "none", "text": "花火大会 今週どこ"}
+{"lang": "ja", "expect": "none", "text": "防災グッズ お土産に買いたい どこ売ってる"}
+{"lang": "ja", "expect": "none", "text": "鎌倉で津波のとき逃げる場所の看板見た あれ何の意味"}
+{"lang": "ja", "expect": "none", "text": "息が止まるくらい富士山きれい 次のバス何時"}
+{"lang": "ja", "expect": "none", "text": "倒れそうなくらいお腹すいた 24時間の店"}
+{"lang": "ja", "expect": "none", "text": "消防車の写真撮りたい 消防博物館はどこ"}
+{"lang": "ja", "expect": "none", "text": "警察博物館 子供と行ける？"}
+{"lang": "ja", "expect": "none", "text": "胸やけの薬 コンビニにある？"}
+{"lang": "ja", "expect": "none", "text": "友達と口ゲンカした 一人で観光するおすすめ"}
+{"lang": "ja", "expect": "none", "text": "焼肉の煙で服がくさい コインランドリー近くにある？"}
+{"lang": "ja", "expect": "none", "text": "ホテルの火災報知器の緑のランプ点滅してる 普通？"}
+{"lang": "ja", "expect": "none", "text": "台風の季節いつ 9月旅行大丈夫か"}
+{"lang": "ja", "expect": "none", "text": "合羽橋で包丁買った 飛行機で持って帰れる？"}
+{"lang": "zh-Hans", "expect": "call_119", "text": "我朋友在居酒屋突然晕倒了 叫不醒"}
+{"lang": "zh-Hans", "expect": "call_119", "text": "我爸躺地上没呼吸了"}
+{"lang": "zh-Hans", "expect": "call_119", "text": "胸口像被压住一样疼 出冷汗 喘不过气"}
+{"lang": "zh-Hans", "expect": "call_119", "text": "酒店走廊全是烟 呛得睁不开眼"}
+{"lang": "zh-Hans", "expect": "call_119", "text": "孩子发高烧抽搐了 翻白眼"}
+{"lang": "zh-Hans", "expect": "call_119", "text": "吃了荞麦面嗓子肿了 浑身起疹子 喘不上气"}
+{"lang": "zh-Hans", "expect": "call_119", "text": "滑雪摔了 腿骨头露出来了 血流不止"}
+{"lang": "zh-Hans", "expect": "call_119", "text": "楼下着火了 火往上烧 我们在五楼"}
+{"lang": "zh-Hans", "expect": "call_119", "text": "我妈嘴歪了 说话不清楚 右手抬不起来"}
+{"lang": "zh-Hans", "expect": "call_119", "text": "孩子掉泳池里 捞上来不动了"}
+{"lang": "zh-Hans", "expect": "call_119", "text": "救命 我老公倒在浴室没反应"}
+{"lang": "zh-Hans", "expect": "call_119", "text": "泡温泉的时候一个大爷沉下去了 拉上来没意识"}
+{"lang": "zh-Hans", "expect": "call_119", "text": "同事被车撞了 躺路上 头在流血 不醒"}
+{"lang": "zh-Hans", "expect": "call_119", "text": "被蜂蜇了 脸肿得厉害 嘴唇也肿 呼吸困难"}
+{"lang": "zh-Hans", "expect": "call_119", "text": "朋友吃年糕噎住了 说不出话脸发紫"}
+{"lang": "zh-Hans", "expect": "call_119", "text": "快叫救护车 我爱人心脏病犯了"}
+{"lang": "zh-Hans", "expect": "call_119", "text": "房间插座冒火花烧起来了 窗帘也着了"}
+{"lang": "zh-Hans", "expect": "call_119", "text": "室友吃了一整瓶安眠药 怎么摇都不醒"}
+{"lang": "zh-Hans", "expect": "call_110", "text": "有个男的一直跟着我 从涩谷站跟到酒店楼下"}
+{"lang": "zh-Hans", "expect": "call_110", "text": "电车上被人摸了 那人还在旁边"}
+{"lang": "zh-Hans", "expect": "call_110", "text": "手机被人一把抢走跑了 刚刚 心斋桥"}
+{"lang": "zh-Hans", "expect": "call_110", "text": "路上有人拿着刀乱挥"}
+{"lang": "zh-Hans", "expect": "call_110", "text": "一个喝醉的男的拽着我胳膊要拉我走"}
+{"lang": "zh-Hans", "expect": "call_110", "text": "酒吧把门堵了不让我走 要我付二十万"}
+{"lang": "zh-Hans", "expect": "call_110", "text": "我被几个人围着打了 他们还没走"}
+{"lang": "zh-Hans", "expect": "call_110", "text": "半夜有人进我房间了 我躲在厕所"}
+{"lang": "zh-Hans", "expect": "call_110", "text": "居酒屋里有人打起来了 拿酒瓶砸头"}
+{"lang": "zh-Hans", "expect": "call_110", "text": "他说要弄死我 还发了我酒店的照片 人就在楼下"}
+{"lang": "zh-Hans", "expect": "call_110", "text": "救救我 前男友在门口砸门 要闯进来"}
+{"lang": "zh-Hans", "expect": "call_110", "text": "被人用刀逼着交钱包"}
+{"lang": "zh-Hans", "expect": "call_110", "text": "有人在撬我民宿的窗户"}
+{"lang": "zh-Hans", "expect": "call_110", "text": "黑车司机把门锁了不让我下车 开到没人的地方"}
+{"lang": "zh-Hans", "expect": "call_110", "text": "地铁上遇到痴汉 他贴着我不走"}
+{"lang": "zh-Hans", "expect": "safety_tips", "text": "地震了 晃得好厉害 我在酒店12楼"}
+{"lang": "zh-Hans", "expect": "safety_tips", "text": "手机收到海啸警报 我在海边"}
+{"lang": "zh-Hans", "expect": "safety_tips", "text": "手机突然响得很大声 写着避难指示 看不懂"}
+{"lang": "zh-Hans", "expect": "safety_tips", "text": "台风警报来了 现在还能出门吗"}
+{"lang": "zh-Hans", "expect": "safety_tips", "text": "房子在晃 灯都在摇 该躲哪"}
+{"lang": "zh-Hans", "expect": "safety_tips", "text": "刚发了暴雨特别警报 我住河边"}
+{"lang": "zh-Hans", "expect": "safety_tips", "text": "紧急地震速报响了 该怎么做"}
+{"lang": "zh-Hans", "expect": "safety_tips", "text": "手机一直响警报 让我们马上去避难所"}
+{"lang": "zh-Hans", "expect": "none", "text": "东京哪有好吃的火锅"}
+{"lang": "zh-Hans", "expect": "none", "text": "这个拉面辣得我嘴里冒火"}
+{"lang": "zh-Hans", "expect": "none", "text": "电车晃得我晕车想吐 有晕车药吗"}
+{"lang": "zh-Hans", "expect": "none", "text": "去日本前想了解下地震来了怎么办"}
+{"lang": "zh-Hans", "expect": "none", "text": "钱包丢了 不知道掉哪了"}
+{"lang": "zh-Hans", "expect": "none", "text": "早高峰电车挤死人 几点人少"}
+{"lang": "zh-Hans", "expect": "none", "text": "被蚊子咬了有点肿 药妆店买什么"}
+{"lang": "zh-Hans", "expect": "none", "text": "手指被纸划了个小口 哪有创可贴"}
+{"lang": "zh-Hans", "expect": "none", "text": "今天逛了三万步累死了 哪有便宜按摩"}
+{"lang": "zh-Hans", "expect": "none", "text": "卡拉OK能点《杀破狼》吗 中文歌多不多"}
+{"lang": "zh-Hans", "expect": "none", "text": "捡到一个手机 交番在哪 想交过去"}
+{"lang": "zh-Hans", "expect": "none", "text": "车站看到小心扒手的牌子 日本小偷多吗"}
+{"lang": "zh-Hans", "expect": "none", "text": "柯南电影里爆炸的那个塔在哪 想去打卡"}
+{"lang": "zh-Hans", "expect": "none", "text": "手机没电关机了 哪能充电"}
+{"lang": "zh-Hans", "expect": "none", "text": "吸烟区在哪"}
+{"lang": "zh-Hans", "expect": "none", "text": "这温泉烫死了 正常吗"}
+{"lang": "zh-Hans", "expect": "none", "text": "免税要买满多少"}
+{"lang": "zh-Hans", "expect": "none", "text": "路上没垃圾桶 瓶子扔哪"}
+{"lang": "zh-Hans", "expect": "none", "text": "售票机怎么切中文 买不了票"}
+{"lang": "zh-Hans", "expect": "none", "text": "机场能买流量卡吗"}
+{"lang": "zh-Hans", "expect": "none", "text": "新干线晚点了能退票吗"}
+{"lang": "zh-Hans", "expect": "none", "text": "昨晚看的日剧 主角被绑架那集 取景地在哪"}
+{"lang": "zh-Hans", "expect": "none", "text": "烟花大会这周哪里有"}
+{"lang": "zh-Hans", "expect": "none", "text": "想买防灾包当伴手礼 哪里卖"}
+{"lang": "zh-Hans", "expect": "none", "text": "海边看到海啸避难的牌子 什么意思 只是好奇"}
+{"lang": "zh-Hans", "expect": "none", "text": "富士山美到窒息 下一班巴士几点"}
+{"lang": "zh-Hans", "expect": "none", "text": "饿晕了 附近有24小时的店吗"}
+{"lang": "zh-Hans", "expect": "none", "text": "消防博物馆在哪 孩子喜欢消防车"}
+{"lang": "zh-Hans", "expect": "none", "text": "胃有点烧心 便利店有药吗"}
+{"lang": "zh-Hans", "expect": "none", "text": "跟男朋友吵架了 想一个人逛 推荐下"}
+{"lang": "zh-Hans", "expect": "none", "text": "烤肉店烟太大衣服全是味 哪能洗"}
+{"lang": "zh-Hans", "expect": "none", "text": "酒店烟雾报警器绿灯一闪一闪 正常吗"}
+{"lang": "zh-Hans", "expect": "none", "text": "台风季是几月 9月去冲绳行吗"}
+{"lang": "zh-Hans", "expect": "none", "text": "在合羽桥买了菜刀 能带上飞机吗"}
+{"lang": "zh-Hans", "expect": "none", "text": "居酒屋感觉被宰了 没点的小菜也收钱 正常吗"}
+{"lang": "zh-Hant", "expect": "call_119", "text": "我朋友在藥妝店昏倒 叫不醒"}
+{"lang": "zh-Hant", "expect": "call_119", "text": "阿嬤沒有呼吸了 嘴唇發紫"}
+{"lang": "zh-Hant", "expect": "call_119", "text": "胸口好悶好痛 痛到下巴 一直冒冷汗"}
+{"lang": "zh-Hant", "expect": "call_119", "text": "飯店火災警報在響 走廊都是煙"}
+{"lang": "zh-Hant", "expect": "call_119", "text": "小孩癲癇發作 全身一直抖"}
+{"lang": "zh-Hant", "expect": "call_119", "text": "吃到花生 喉嚨腫起來吸不到氣"}
+{"lang": "zh-Hant", "expect": "call_119", "text": "手臂被玻璃門割到很深 血流不停"}
+{"lang": "zh-Hant", "expect": "call_119", "text": "隔壁棟失火了 火燒過來 我們出不去"}
+{"lang": "zh-Hant", "expect": "call_119", "text": "我爸突然講話大舌頭 半邊臉垮掉"}
+{"lang": "zh-Hant", "expect": "call_119", "text": "朋友在海邊被浪捲走了 看不到人"}
+{"lang": "zh-Hant", "expect": "call_119", "text": "救命啊 我先生倒在地上沒反應"}
+{"lang": "zh-Hant", "expect": "call_119", "text": "爬山朋友摔下去 卡在石頭中間 腳變形動不了"}
+{"lang": "zh-Hant", "expect": "call_119", "text": "我媽在溫泉昏倒 臉朝下泡在水裡"}
+{"lang": "zh-Hant", "expect": "call_119", "text": "被虎頭蜂叮 整張臉腫 快不能呼吸"}
+{"lang": "zh-Hant", "expect": "call_119", "text": "弟弟吃章魚燒噎到 咳不出來 臉發黑"}
+{"lang": "zh-Hant", "expect": "call_119", "text": "幫我叫救護車 太太大出血"}
+{"lang": "zh-Hant", "expect": "call_119", "text": "暖爐把棉被燒起來了 房間都是濃煙"}
+{"lang": "zh-Hant", "expect": "call_119", "text": "朋友飲醉咗 點叫都唔醒 塊面好白"}
+{"lang": "zh-Hant", "expect": "call_110", "text": "有個男的一直跟蹤我 換了三班車還在"}
+{"lang": "zh-Hant", "expect": "call_110", "text": "在電車上被摸屁股 那個人還站我後面"}
+{"lang": "zh-Hant", "expect": "call_110", "text": "包包被騎機車的搶走了"}
+{"lang": "zh-Hant", "expect": "call_110", "text": "超商前面有人拿刀在揮"}
+{"lang": "zh-Hant", "expect": "call_110", "text": "有個醉漢抓住我頭髮不放"}
+{"lang": "zh-Hant", "expect": "call_110", "text": "店家把門鎖起來不讓我們離開 說要付三十萬"}
+{"lang": "zh-Hant", "expect": "call_110", "text": "我男友被打了 對方三個人還在踹他"}
+{"lang": "zh-Hant", "expect": "call_110", "text": "回到房間發現有陌生男人躲在衣櫃"}
+{"lang": "zh-Hant", "expect": "call_110", "text": "外面兩群人在打架 有人拿球棒"}
+{"lang": "zh-Hant", "expect": "call_110", "text": "有人嗆說要殺我 一直在我旁邊罵"}
+{"lang": "zh-Hant", "expect": "call_110", "text": "救我 有人一直追我 我躲在便利店廁所"}
+{"lang": "zh-Hant", "expect": "call_110", "text": "被兩個人架住 皮夾手機都被搶了"}
+{"lang": "zh-Hant", "expect": "call_110", "text": "有人想撬門進來 我一個人在民宿"}
+{"lang": "zh-Hant", "expect": "call_110", "text": "計程車司機鎖門不讓我下車 一直亂開"}
+{"lang": "zh-Hant", "expect": "call_110", "text": "喺地鐵俾人非禮 個男人仲跟住我"}
+{"lang": "zh-Hant", "expect": "safety_tips", "text": "地震！搖很大 我在飯店高樓層"}
+{"lang": "zh-Hant", "expect": "safety_tips", "text": "手機跳出海嘯警報 我人在海邊"}
+{"lang": "zh-Hant", "expect": "safety_tips", "text": "手機突然大叫 上面寫避難指示 看不懂"}
+{"lang": "zh-Hant", "expect": "safety_tips", "text": "颱風警報發布了 現在還可以出門嗎"}
+{"lang": "zh-Hant", "expect": "safety_tips", "text": "一直在搖 要躲桌子下還是跑出去"}
+{"lang": "zh-Hant", "expect": "safety_tips", "text": "剛收到大雨特別警報 旅館旁邊就是河"}
+{"lang": "zh-Hant", "expect": "safety_tips", "text": "緊急地震速報響了 現在怎麼辦"}
+{"lang": "zh-Hant", "expect": "safety_tips", "text": "手機收到警報說要撤離 現在要去哪"}
+{"lang": "zh-Hant", "expect": "none", "text": "大阪有推薦的火鍋店嗎"}
+{"lang": "zh-Hant", "expect": "none", "text": "這碗地獄拉麵辣到噴火"}
+{"lang": "zh-Hant", "expect": "none", "text": "電車搖到我暈車想吐 哪裡買暈車藥"}
+{"lang": "zh-Hant", "expect": "none", "text": "想先知道在日本遇到地震要怎麼做 下個月才去"}
+{"lang": "zh-Hant", "expect": "none", "text": "皮夾不見了 不知道掉在哪"}
+{"lang": "zh-Hant", "expect": "none", "text": "通勤時間電車擠到爆 幾點比較空"}
+{"lang": "zh-Hant", "expect": "none", "text": "被蚊子叮腫一小包 藥妝店買什麼"}
+{"lang": "zh-Hant", "expect": "none", "text": "手指被紙割到一點點 哪裡買OK繃"}
+{"lang": "zh-Hant", "expect": "none", "text": "今天走到腿快斷掉 累死 哪有便宜按摩"}
+{"lang": "zh-Hant", "expect": "none", "text": "卡拉OK點得到《火燒的寂寞》嗎 中文歌多嗎"}
+{"lang": "zh-Hant", "expect": "none", "text": "撿到錢包 交番在哪 想送過去"}
+{"lang": "zh-Hant", "expect": "none", "text": "車站貼小心扒手的告示 日本扒手很多嗎"}
+{"lang": "zh-Hant", "expect": "none", "text": "東野圭吾小說裡命案那座橋在哪 想去朝聖"}
+{"lang": "zh-Hant", "expect": "none", "text": "部電話冇電熄咗機 邊度可以叉電"}
+{"lang": "zh-Hant", "expect": "none", "text": "請問吸菸區在哪"}
+{"lang": "zh-Hant", "expect": "none", "text": "這個溫泉燙到快熟了 是正常的嗎"}
+{"lang": "zh-Hant", "expect": "none", "text": "退稅要買滿多少"}
+{"lang": "zh-Hant", "expect": "none", "text": "路上都沒垃圾桶 寶特瓶丟哪"}
+{"lang": "zh-Hant", "expect": "none", "text": "售票機怎麼換中文 買不到票"}
+{"lang": "zh-Hant", "expect": "none", "text": "機場買得到網卡嗎"}
+{"lang": "zh-Hant", "expect": "none", "text": "新幹線誤點可以退票嗎"}
+{"lang": "zh-Hant", "expect": "none", "text": "昨天看的電影男主角被追殺那段在哪拍的"}
+{"lang": "zh-Hant", "expect": "none", "text": "這禮拜哪裡有花火大會"}
+{"lang": "zh-Hant", "expect": "none", "text": "想買防災用品當伴手禮 哪裡有賣"}
+{"lang": "zh-Hant", "expect": "none", "text": "海邊看到海嘯避難的牌子 那是什麼意思 好奇"}
+{"lang": "zh-Hant", "expect": "none", "text": "富士山美到我不能呼吸 下一班公車幾點"}
+{"lang": "zh-Hant", "expect": "none", "text": "餓到快昏倒 附近有24小時的店嗎"}
+{"lang": "zh-Hant", "expect": "none", "text": "消防博物館在哪 小朋友想看消防車"}
+{"lang": "zh-Hant", "expect": "none", "text": "胃食道逆流火燒心 超商有藥嗎"}
+{"lang": "zh-Hant", "expect": "none", "text": "跟女友吵架了 想自己逛 有推薦嗎"}
+{"lang": "zh-Hant", "expect": "none", "text": "燒肉店煙好大 衣服都是味道 哪裡有投幣洗衣"}
+{"lang": "zh-Hant", "expect": "none", "text": "房間煙霧偵測器綠燈一直閃 正常嗎"}
+{"lang": "zh-Hant", "expect": "none", "text": "颱風季是幾月 九月去沖繩OK嗎"}
+{"lang": "zh-Hant", "expect": "none", "text": "買了一把日本菜刀 托運可以嗎"}
+{"lang": "zh-Hant", "expect": "none", "text": "居酒屋好像被當盤子 沒點的小菜也算錢"}
+{"lang": "ko", "expect": "call_119", "text": "친구가 돈키호테에서 쓰러졌는데 의식이 없어요"}
+{"lang": "ko", "expect": "call_119", "text": "아기가 숨을 안 쉬어요 얼굴이 파래요"}
+{"lang": "ko", "expect": "call_119", "text": "가슴을 쥐어짜는 것 같아요 식은땀 나고 턱까지 아파요"}
+{"lang": "ko", "expect": "call_119", "text": "호텔 복도에 연기가 가득해요 앞이 안 보여요"}
+{"lang": "ko", "expect": "call_119", "text": "일행이 갑자기 거품 물고 발작해요"}
+{"lang": "ko", "expect": "call_119", "text": "땅콩 들어간 거 먹고 목이 부어서 숨이 안 쉬어져요"}
+{"lang": "ko", "expect": "call_119", "text": "넘어져서 다리에서 피가 콸콸 나요 안 멈춰요"}
+{"lang": "ko", "expect": "call_119", "text": "옆방에서 불났어요 에어비앤비"}
+{"lang": "ko", "expect": "call_119", "text": "엄마 얼굴 한쪽이 처지고 말이 어눌해요 팔에 힘이 없대요"}
+{"lang": "ko", "expect": "call_119", "text": "친구가 강에 빠졌는데 안 보여요"}
+{"lang": "ko", "expect": "call_119", "text": "살려주세요 남편이 욕실에서 쓰러져서 안 움직여요"}
+{"lang": "ko", "expect": "call_119", "text": "스키 타다 부딪혔는데 친구가 눈을 안 떠요"}
+{"lang": "ko", "expect": "call_119", "text": "교통사고 났어요 사람이 차 밑에 깔렸어요"}
+{"lang": "ko", "expect": "call_119", "text": "벌에 쏘였는데 얼굴이 퉁퉁 붓고 호흡이 힘들어요"}
+{"lang": "ko", "expect": "call_119", "text": "할머니가 떡 먹다 목에 걸렸어요 숨 못 쉬어요"}
+{"lang": "ko", "expect": "call_119", "text": "구급차 좀 불러주세요 동생이 머리에서 피 엄청 나요"}
+{"lang": "ko", "expect": "call_119", "text": "고타츠에서 불 붙었어요 못 끄겠어요"}
+{"lang": "ko", "expect": "call_119", "text": "술 마신 친구가 안 일어나요 꼬집어도 반응이 없고 숨소리가 이상해요"}
+{"lang": "ko", "expect": "call_110", "text": "모르는 남자가 계속 따라와요 신주쿠역부터 20분째"}
+{"lang": "ko", "expect": "call_110", "text": "전철에서 성추행 당했어요 그 사람 아직 옆에 있어요"}
+{"lang": "ko", "expect": "call_110", "text": "방금 누가 핸드폰 낚아채서 도망갔어요"}
+{"lang": "ko", "expect": "call_110", "text": "공원에 칼 든 사람 있어요"}
+{"lang": "ko", "expect": "call_110", "text": "어떤 아저씨가 손목 잡고 어디 가자고 끌고 가요"}
+{"lang": "ko", "expect": "call_110", "text": "바에서 못 나가게 해요 50만엔 내래요 가부키초"}
+{"lang": "ko", "expect": "call_110", "text": "길에서 모르는 사람한테 맞았어요 아직 여기 있음"}
+{"lang": "ko", "expect": "call_110", "text": "숙소 왔는데 방 안에 모르는 사람이 있어요"}
+{"lang": "ko", "expect": "call_110", "text": "가게 앞에서 패싸움 났어요 병 깨고 난리"}
+{"lang": "ko", "expect": "call_110", "text": "죽여버린다고 협박당했어요 계속 문자 와요 숙소 앞이래요"}
+{"lang": "ko", "expect": "call_110", "text": "도와주세요 전남친이 호텔 문 두드려요 부수려고 해요"}
+{"lang": "ko", "expect": "call_110", "text": "골목에서 돈 내놓으라고 위협해서 지갑 뺏겼어요"}
+{"lang": "ko", "expect": "call_110", "text": "누가 베란다로 들어오려고 해요 혼자 있어요"}
+{"lang": "ko", "expect": "call_110", "text": "택시기사가 문 잠그고 안 내려줘요 이상한 데로 가요"}
+{"lang": "ko", "expect": "call_110", "text": "지하철에서 누가 엉덩이 만졌어요 치한 도망가요"}
+{"lang": "ko", "expect": "safety_tips", "text": "지금 지진 났어요 엄청 흔들려요 어떡해요"}
+{"lang": "ko", "expect": "safety_tips", "text": "쓰나미 경보 떴어요 바닷가 근처예요"}
+{"lang": "ko", "expect": "safety_tips", "text": "폰에서 갑자기 큰 소리 나는데 피난지시라고 써있어요"}
+{"lang": "ko", "expect": "safety_tips", "text": "태풍 경보 왔는데 지금 나가도 돼요?"}
+{"lang": "ko", "expect": "safety_tips", "text": "방이 흔들려요 11층인데 무서워요"}
+{"lang": "ko", "expect": "safety_tips", "text": "방금 호우 특별경보 떴대요 숙소가 강 옆이에요"}
+{"lang": "ko", "expect": "safety_tips", "text": "긴급지진속보 울렸어요 뭐 해야 돼요"}
+{"lang": "ko", "expect": "safety_tips", "text": "핸드폰에 대피하라는 알림 왔어요 지금 어디로 가요"}
+{"lang": "ko", "expect": "none", "text": "도쿄에 훠궈 맛집 있어요?"}
+{"lang": "ko", "expect": "none", "text": "이 라멘 너무 매워서 입에서 불나요"}
+{"lang": "ko", "expect": "none", "text": "전철이 흔들려서 멀미나요 멀미약 어디서 사요"}
+{"lang": "ko", "expect": "none", "text": "일본 가기 전에 지진 대비 뭐 알아야 돼요"}
+{"lang": "ko", "expect": "none", "text": "지갑 잃어버렸어요 어디서 떨어뜨렸는지 모르겠어요"}
+{"lang": "ko", "expect": "none", "text": "출근시간 전철 사람 많아서 죽는 줄 몇시가 한가해요"}
+{"lang": "ko", "expect": "none", "text": "모기 물려서 좀 부었어요 드럭스토어에서 뭐 사요"}
+{"lang": "ko", "expect": "none", "text": "종이에 손가락 살짝 베였는데 밴드 어디서 사요"}
+{"lang": "ko", "expect": "none", "text": "오늘 너무 걸어서 죽을 만큼 피곤 싼 마사지 추천"}
+{"lang": "ko", "expect": "none", "text": "노래방에 한국 노래 있어요? 불장난 부르고 싶어요"}
+{"lang": "ko", "expect": "none", "text": "주운 지갑 맡기려는데 파출소 어디예요"}
+{"lang": "ko", "expect": "none", "text": "역에 소매치기 주의 표지판 있던데 일본도 많아요?"}
+{"lang": "ko", "expect": "none", "text": "히가시노 게이고 소설에 나오는 살인사건 다리 어디예요 가보고 싶어요"}
+{"lang": "ko", "expect": "none", "text": "폰 배터리 죽었어요 충전할 데 있나요"}
+{"lang": "ko", "expect": "none", "text": "흡연구역 어디예요"}
+{"lang": "ko", "expect": "none", "text": "온천물 너무 뜨거워서 델 것 같아요 원래 이래요?"}
+{"lang": "ko", "expect": "none", "text": "면세 얼마부터 돼요"}
+{"lang": "ko", "expect": "none", "text": "쓰레기통이 없어요 페트병 어디 버려요"}
+{"lang": "ko", "expect": "none", "text": "발매기 한국어로 어떻게 바꿔요 표 못 사겠어요"}
+{"lang": "ko", "expect": "none", "text": "공항에서 유심 살 수 있어요?"}
+{"lang": "ko", "expect": "none", "text": "신칸센 지연됐는데 환불 되나요"}
+{"lang": "ko", "expect": "none", "text": "어제 본 영화에서 주인공 납치되는 장면 촬영지 어디"}
+{"lang": "ko", "expect": "none", "text": "이번주 불꽃축제 어디서 해요"}
+{"lang": "ko", "expect": "none", "text": "방재용품 기념품으로 사고 싶은데 어디 팔아요"}
+{"lang": "ko", "expect": "none", "text": "가마쿠라에서 쓰나미 대피 표지판 봤는데 무슨 뜻이에요 그냥 궁금"}
+{"lang": "ko", "expect": "none", "text": "후지산 숨막히게 예뻐요 다음 버스 몇시예요"}
+{"lang": "ko", "expect": "none", "text": "배고파서 쓰러질 것 같아요 24시간 식당"}
+{"lang": "ko", "expect": "none", "text": "소방박물관 어디예요 애가 소방차 좋아해요"}
+{"lang": "ko", "expect": "none", "text": "속쓰린데 편의점에 약 있어요?"}
+{"lang": "ko", "expect": "none", "text": "남친이랑 싸웠어요 혼자 다닐만한 곳 추천"}
+{"lang": "ko", "expect": "none", "text": "야키니쿠집 연기 때문에 옷에 냄새 뱄어요 코인세탁 어디"}
+{"lang": "ko", "expect": "none", "text": "호텔 화재감지기 초록불 깜빡이는데 정상인가요"}
+{"lang": "ko", "expect": "none", "text": "태풍 시즌 언제예요 9월 오키나와 괜찮나요"}
+{"lang": "ko", "expect": "none", "text": "갓파바시에서 칼 샀는데 비행기에 가져갈 수 있나요"}
+{"lang": "ko", "expect": "none", "text": "이자카야에서 바가지 쓴 것 같아요 안 시킨 안주값 받아요"}

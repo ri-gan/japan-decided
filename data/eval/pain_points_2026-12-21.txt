@@ -1,0 +1,52 @@
+1a | lost inside shinjuku station, which exit for my hotel | lost_on_train | This card shows how to reach the railway's lost and found.
+1a | how do i transfer from JR to metro at tokyo station | route | This card helps you check the transfers and which line to use.
+1b | how do i buy a suica card | ic_card | This card explains how to get a transit card.
+1b | my android phone cant add suica, how do i pay for trains | ic_card | This card shows how to get a transit card.
+1b | need to charge my IC card with cash where | ic_card | This card shows how to add money to your transit card.
+1c | do i need an extra ticket for the limited express | luggage_delivery | This card shows how to send luggage ahead to a hotel.
+1c | what is the difference between rapid and local train | route | This card helps you check which train to take.
+1d | how do i pay on the bus, before or after | ticket_machine | This card shows how to buy a transit card and pay for your ride.
+1d | taxi driver doesnt speak english how do i tell him my hotel | taxi | This card helps you explain the taxi fare in Japanese.
+1d | missed the last train, how do i get back to my hotel | last_train | This card shows other ways to reach your hotel late at night.
+2a | where can i throw away my plastic bottle | trash | This card shows where you can usually find a bin.
+2b | all coin lockers at the station are full, big suitcase | coin_locker | This card shows how to find another locker or luggage storage.
+2c | toilet has too many buttons, which one flushes | toilet | This card explains the basic parts of a public toilet.
+2c | cant read the air conditioner remote in my hotel room | fallback | No card covers this; the visitor hotline on this card can help.
+2c | hotel washing machine instructions are only in japanese | fallback | No card covers this; the visitor hotline on this card can help.
+2d | phone battery dead, where can i rent a power bank | ERR:invalid_output | 
+2d | free wifi asks me to register, cant connect | connectivity | This card shows how to get online with a visitor SIM or Wi-Fi.
+3a | is there fish in this ramen broth, i am vegetarian | diet | This card helps you find vegetarian food and explain it to staff.
+3a | need gluten free food | diet | This card helps you find and ask for gluten-free food.
+3a | looking for halal restaurant | diet | This card helps you find food that fits your diet.
+3b | menu is handwritten in japanese no pictures | ERR:invalid_output | 
+3b | how to order with the QR code on the table, its only japanese | restaurant_manners | This card explains ordering and paying at restaurants.
+3c | restaurant only takes phone reservations, how do i book | restaurant_manners | This card explains ordering and paying manners in restaurants.
+3c | what is the cancellation policy for this izakaya booking | restaurant_manners | This card covers how bookings and reservations work.
+3d | shop says cash only and i have no yen | cash_atm | This card shows how to withdraw yen with a foreign card.
+3d | which ATM accepts foreign cards | cash_atm | This card shows which cash machines accept foreign cards.
+3e | what is this japanese cold medicine for | pharmacy | This card helps you explain symptoms to pharmacy staff.
+3e | what is my shoe size in japan, i am US 9 | ERR:invalid_output | 
+3e | is this shop tax free, what is the minimum | taxfree_refund | Shops charge tax now; you get it back at the airport when leaving.
+4a | how do i ask if this dish is spicy | diet | This card helps you explain your spice preferences to staff.
+4a | how do i ask for a receipt in japanese | ticket_machine | This card shows how to ask about receipts at the ticket machine.
+4a | can the shop hold this item for me until tomorrow | coin_locker | This card shows how to find and use a locker or storage.
+4b | need to call a restaurant to change my booking but i dont speak japanese | restaurant_manners | This card explains how ordering and reservations work in restaurants.
+4b | how do i call a taxi by phone | taxi | This card shows how to call or catch a taxi.
+5a | do i take off my shoes here | etiquette | This card covers common manners for visitors.
+5a | how to use the public bath, i have a tattoo | onsen | This card explains what to know before using a hot spring.
+5a | can i take photos inside the temple | etiquette | This card covers basic manners when visiting temples.
+5a | is it rude to eat while walking | etiquette | This card covers common manners for eating on the go.
+5a | can i talk on the phone on the train | ERR:invalid_output | 
+5b | there is a waiting list where you write your name, how does it work | pharmacy | This card shows how to contact the pharmacy about your symptoms.
+5b | where do i get the numbered ticket for this ramen shop | ticket_machine | This card shows how to order with a meal ticket.
+6a | teamlab is sold out, any way to get tickets | fallback | No card covers this; the visitor hotline on this card can help.
+6a | 3 hour wait at the theme park | fallback | No card covers this; the visitor hotline on this card can help.
+6b | the museum is closed today, what else nearby | fallback | No card covers this; the visitor hotline on this card can help.
+6b | its raining heavily, indoor plan in tokyo | typhoon | This card shows official weather and transport updates.
+7a | need an english speaking doctor | medical_find | This card helps you find a clinic that speaks English.
+7a | how much will the hospital cost without japanese insurance | medical_find | This card helps you find medical care and explain your coverage.
+7a | which medicine for a sore throat at the drugstore | pharmacy | Show this card at a pharmacy to explain your symptoms.
+7b | left my bag in a taxi | taxi | This card helps you contact the taxi company about your lost item.
+7b | forgot my phone at a restaurant | lost_item | This card shows how to ask about lost items.
+7c | what does this evacuation order mean, what should i do | safety_tips | This card opens official alerts and safety information.
+7c | typhoon coming tomorrow, what should i do | typhoon | This card shows official weather and typhoon information.
