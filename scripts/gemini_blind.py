@@ -19,7 +19,8 @@ guide = (open("data/spec/system_prompt.txt").read()
          + "\nCatalog (category -> item_id: meaning):\n" + open("data/spec/catalog_ids.json").read()
          + "\nitem_id 'fallback' = real need with no catalog item; 'none' = not a request for help.\n"
          + rubric + "\nurgency_table.json:\n" + open("data/spec/urgency_table.json").read()
-         + "\nconstraints: subset of [stroller, wheelchair, open_now, cash_only, no_japanese, child]; only when clearly implied.\n")
+         + "\nconstraints: subset of [stroller, wheelchair, open_now, cash_only, no_japanese, child]; only when clearly implied.\n"
+         + (open("data/spec/v2_cards.md").read() if os.path.exists("data/spec/v2_cards.md") else ""))
 
 os.makedirs("data/verify", exist_ok=True)
 out = []
