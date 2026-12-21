@@ -13,6 +13,14 @@ export const en = {
   placeholder: "e.g. my card keeps getting declined",
   langHint: "",
   tryAsking: "Try asking",
+  // Home "Try asking" rows, in the order of EXAMPLE_CATS in lib/constants.ts. Written as a visitor would type them.
+  examples: [
+    "Don Quijote charged me tax. Scam?",
+    "how do i order here, there's a machine",
+    "finished my coffee an hour ago and still holding the cup",
+    "everything is shaking",
+    "man follow me from bar, he grab my arm",
+  ],
   byTopic: "Browse by topic",
   recent: "Recent",
   emergency: "Emergency",

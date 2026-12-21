@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { catalog, catalogById } from "@/lib/catalog";
-import { CATEGORY_IDS, EXAMPLES, PHONE } from "@/lib/constants";
+import { CATEGORY_IDS, EXAMPLE_CATS, PHONE } from "@/lib/constants";
 import { nowHHMM, useStore, useVoiceInput } from "@/lib/client";
 import { ResultNudge, RightNow } from "./components/TimeNudge";
 import { EngineNotice } from "./components/EngineNotice";
@@ -228,16 +228,17 @@ export default function Home() {
           <section className="mt-9">
             <SectionTitle>{T.tryAsking}</SectionTitle>
             <ul className="mt-3 divide-y divide-stone-100 overflow-hidden rounded-[18px] bg-white ring-1 ring-stone-200">
-              {EXAMPLES.map((ex) => {
-                const h = hue(ex.cat);
-                const Icon = CATEGORY_ICON[ex.cat] ?? CATEGORY_ICON.none;
+              {T.examples.map((q, i) => {
+                const cat = EXAMPLE_CATS[i] ?? "none";
+                const h = hue(cat);
+                const Icon = CATEGORY_ICON[cat] ?? CATEGORY_ICON.none;
                 return (
-                  <li key={ex.q}>
-                    <button type="button" onClick={() => ask(ex.q)} className="flex w-full items-center gap-3 px-4 py-3 text-left active:bg-stone-50">
+                  <li key={q}>
+                    <button type="button" onClick={() => ask(q)} className="flex w-full items-center gap-3 px-4 py-3 text-left active:bg-stone-50">
                       <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${h.tint} ${h.ink}`}>
                         <Icon size={16} />
                       </span>
-                      <span className="min-w-0 flex-1 text-[15px] leading-snug text-stone-800">“{ex.q}”</span>
+                      <span className="min-w-0 flex-1 text-[15px] leading-snug text-stone-800">“{q}”</span>
                       <ArrowUp size={15} className="shrink-0 rotate-45 text-stone-300" />
                     </button>
                   </li>
