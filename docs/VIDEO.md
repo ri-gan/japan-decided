@@ -1,6 +1,6 @@
 # 紹介動画
 
-**完成版：`docs/video/komatta.mp4`**（78秒、1920×1080、日本語ナレーション＋日本語字幕を焼き込み済み）。字幕ファイル `docs/video/komatta.srt` も YouTube にそのまま上げられる。
+**完成版：`docs/video/komatta.mp4`（動画はリポジトリに入れない。ナレーション音声と台本・タイミングは build/ に入れてある）**（78秒、1920×1080、日本語ナレーション＋日本語字幕を焼き込み済み）。字幕ファイル `docs/video/komatta.srt` も YouTube にそのまま上げられる。
 
 作り直す手順（アプリを `DEMO_MODE=on npx next start -p 3123` で起動してから）：
 1. `cd web && node scripts/record_scenes.mjs` … 場面ごとの画面録画（docs/video/build/raw-*）
