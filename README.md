@@ -1,12 +1,13 @@
-# Japan, decided.
+# Komatta（困った）
 
-**日本で困ったら、一行打つだけ。いま開くべき公式サービスを一つに決めて、その先まで手伝う。**
+**日本で困ったら、一行打つだけ。**
+いま開くべきサービスを一つに決めて、その先まで手伝う。
 Type one line about your problem in Japan. We pick the one service that solves it, then help you after the link.
 
 ShipLab Hackathon 2026（テーマ「2026」）提出作品。
 
 - **公開デモ**：https://japan-decided-app.vercel.app （スマホで開くのがおすすめ。デモモード、下記）
-- 紹介動画：（YouTube の URL をここに）
+- 紹介動画：（YouTube の URL をここに）　ファイルは [docs/video/komatta.mp4](docs/video/komatta.mp4)
 
 ![ホーム・緊急時・近くのゴミ箱・店員に見せる画面](docs/img/screens.png)
 

@@ -82,7 +82,7 @@ export default function ComparePage() {
                   <Verdict pred={ex.base} gold={ex.gold} />
                 </div>
                 <div className="flex flex-col">
-                  <p className="mb-2 text-xs font-semibold text-ai">After · Japan, decided.</p>
+                  <p className="mb-2 text-xs font-semibold text-ai">After · Komatta</p>
                   <Verdict pred={ex.trained} gold={ex.gold} />
                 </div>
               </div>

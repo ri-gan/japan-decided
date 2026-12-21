@@ -96,12 +96,12 @@ export default function Home() {
   return (
     <main className="pb-nav mx-auto flex w-full max-w-md flex-1 flex-col px-4">
       <header className="sticky top-0 z-30 -mx-4 flex items-center justify-between bg-background/85 px-5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 backdrop-blur-xl">
-        <button type="button" onClick={reset} className="flex items-center gap-2 text-left" aria-label="Japan, decided. Home">
+        <button type="button" onClick={reset} className="flex items-center gap-2 text-left" aria-label="Komatta Home">
           <span className="relative flex h-8 w-8 items-center justify-center rounded-[10px] bg-ai">
             <span className="h-3.5 w-3.5 rounded-full bg-shu" />
           </span>
           <span className="text-[19px] font-bold tracking-tight text-ink">
-            Japan, <span className="text-ai">decided.</span>
+            Komatta <span lang="ja" className="ml-0.5 text-[13px] font-bold text-ai">困った</span>
           </span>
         </button>
         <div className="flex items-center gap-1.5">
@@ -128,7 +128,7 @@ export default function Home() {
         {!active ? (
           <>
             <p lang="ja" className="text-[13px] font-bold tracking-[0.12em] text-shu">
-              一行で、決まる。
+              日本で困ったら、一行打つだけ。
             </p>
             <h1 className="mt-2 text-[2.3rem] leading-[1.06] font-bold tracking-[-0.025em] text-ink">
               {T.heroA}

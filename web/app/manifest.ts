@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Japan, decided.",
-    short_name: "Decided",
-    description: "One line. The right official service in Japan.",
+    name: "Komatta",
+    short_name: "Komatta",
+    description: "Stuck in Japan? Just type one line.",
     start_url: "/",
     display: "standalone",
     background_color: "#f5f2ec",

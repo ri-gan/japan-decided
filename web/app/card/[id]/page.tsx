@@ -14,7 +14,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/card/[id]">): Promise<Metadata> {
   const { id } = await params;
   const item = catalogById.get(id);
-  return item ? { title: `${item.title} · Japan, decided.`, description: item.first_step } : {};
+  return item ? { title: `${item.title} · Komatta`, description: item.first_step } : {};
 }
 
 export default function CardPage({ params }: PageProps<"/card/[id]">) {

@@ -5,7 +5,8 @@ const { chromium, devices } = createRequire(import.meta.url)("playwright");
 
 const BASE = process.argv[2] ?? "http://localhost:3123";
 const OUT = process.argv[3] ?? "demo-video";
-const browser = await chromium.launch();
+// Without the flag the recording draws a 1x page into the top-left quarter of the 2x frame.
+const browser = await chromium.launch({ args: ["--force-device-scale-factor=2"] });
 const ctx = await browser.newContext({ ...devices["iPhone 14"], deviceScaleFactor: 2, geolocation: { latitude: 35.6909, longitude: 139.7003 }, permissions: ["geolocation"], recordVideo: { dir: OUT, size: { width: 390 * 2, height: 664 * 2 } } });
 // Fixed Overpass reply so the "Bins near me" scene looks the same every take (the live app queries OSM).
 await ctx.route("https://overpass-api.de/**", (r) => r.fulfill({ contentType: "application/json", body: JSON.stringify({ elements: [
