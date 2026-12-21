@@ -76,3 +76,107 @@ export const STAFF_REPLIES: { id: ReplyId; ja: string }[] = [
   { id: "none", ja: "ありません" },
   { id: "unknown", ja: "わかりません" },
 ];
+
+// ---------- Symptom sheet (hospital and pharmacy cards). Picks are not saved: health is per visit ----------
+type SymptomId = keyof ContentStrings["symptoms"];
+type SinceId = keyof ContentStrings["since"];
+export const SYMPTOMS: { id: SymptomId; ja: string }[] = [
+  { id: "fever", ja: "熱" },
+  { id: "cough", ja: "咳" },
+  { id: "throat", ja: "喉の痛み" },
+  { id: "headache", ja: "頭痛" },
+  { id: "stomach", ja: "腹痛" },
+  { id: "diarrhea", ja: "下痢" },
+  { id: "nausea", ja: "吐き気" },
+  { id: "dizzy", ja: "めまい" },
+  { id: "rash", ja: "発疹" },
+  { id: "tooth", ja: "歯の痛み" },
+  { id: "injury", ja: "けが" },
+];
+export const SINCE: { id: SinceId; ja: string }[] = [
+  { id: "today", ja: "今日" },
+  { id: "yesterday", ja: "昨日" },
+  { id: "days", ja: "2〜3日前" },
+  { id: "week", ja: "1週間以上前" },
+];
+export type MedPick = { symptoms: string[]; since: string | null; chronic: boolean; meds: boolean };
+export const NO_MED: MedPick = { symptoms: [], since: null, chronic: false, meds: false };
+
+export function buildMedical(p: MedPick, allergyIds: string[], kind: "doctor" | "pharmacy", c: ContentStrings): Built | null {
+  const sy = SYMPTOMS.filter((s) => p.symptoms.includes(s.id));
+  if (!sy.length) return null;
+  const since = SINCE.find((s) => s.id === p.since);
+  const al = ALLERGENS.filter((a) => allergyIds.includes(a.id));
+  const ja = [
+    `${sy.map((s) => s.ja).join("・")}があります。`,
+    since ? `${since.ja}からです。` : "",
+    p.chronic ? "持病があります。" : "",
+    p.meds ? "いつも飲んでいる薬があります。" : "",
+    al.length ? `${al.map((a) => a.ja).join("・")}のアレルギーがあります。` : "",
+    kind === "pharmacy" ? "合う薬を教えていただけますか？" : "診察を受けたいです。",
+  ].join("");
+  const meaning = [
+    fmt(c.phrase.symptoms, { list: sy.map((s) => c.symptoms[s.id]).join(c.phrase.listSeparator) }),
+    since ? c.since[since.id] : "",
+    p.chronic ? c.phrase.chronic : "",
+    p.meds ? c.phrase.meds : "",
+    al.length ? fmt(c.phrase.allergy, { list: al.map((a) => c.allergens[a.id]).join(c.phrase.listSeparator) }) : "",
+    kind === "pharmacy" ? c.phrase.askPharmacy : c.phrase.askDoctor,
+  ].filter(Boolean).join(c.phrase.sentenceSeparator);
+  return { ja, meaning };
+}
+
+// ---------- Lost item message (left-on-train and lost-item cards) ----------
+type LostWhatId = keyof ContentStrings["lostWhat"];
+type LostColorId = keyof ContentStrings["lostColor"];
+type LostWhenId = keyof ContentStrings["lostWhen"];
+export type LostWhereId = keyof ContentStrings["lostWhere"];
+export const LOST_WHAT: { id: LostWhatId; ja: string }[] = [
+  { id: "wallet", ja: "財布" },
+  { id: "phone", ja: "スマートフォン" },
+  { id: "bag", ja: "かばん" },
+  { id: "umbrella", ja: "傘" },
+  { id: "passport", ja: "パスポート" },
+  { id: "camera", ja: "カメラ" },
+  { id: "keys", ja: "鍵" },
+  { id: "ic", ja: "交通系ICカード" },
+];
+export const LOST_COLOR: { id: LostColorId; ja: string }[] = [
+  { id: "black", ja: "黒い" },
+  { id: "white", ja: "白い" },
+  { id: "red", ja: "赤い" },
+  { id: "blue", ja: "青い" },
+  { id: "brown", ja: "茶色の" },
+  { id: "silver", ja: "銀色の" },
+];
+export const LOST_WHEN: { id: LostWhenId; ja: string }[] = [
+  { id: "hour", ja: "1時間ほど前に" },
+  { id: "morning", ja: "今朝" },
+  { id: "today", ja: "今日" },
+  { id: "yesterday", ja: "昨日" },
+];
+export const LOST_WHERE: { id: LostWhereId; ja: string }[] = [
+  { id: "train", ja: "電車に" },
+  { id: "taxi", ja: "タクシーに" },
+  { id: "shop", ja: "お店に" },
+  { id: "street", ja: "道で" },
+];
+export type LostPick = { what: string | null; color: string | null; when: string | null; where: string };
+
+export function buildLost(p: LostPick, c: ContentStrings): Built | null {
+  const what = LOST_WHAT.find((x) => x.id === p.what);
+  if (!what) return null;
+  const color = LOST_COLOR.find((x) => x.id === p.color);
+  const when = LOST_WHEN.find((x) => x.id === p.when);
+  const where = LOST_WHERE.find((x) => x.id === p.where) ?? LOST_WHERE[0];
+  const verb = where.id === "street" ? "落としました" : "忘れました";
+  const ja = `${when ? `${when.ja}、` : ""}${where.ja}${color?.ja ?? ""}${what.ja}を${verb}。届いていないか調べていただけますか？`;
+  const thing = color ? fmt(c.phrase.lostThingColor, { color: c.lostColor[color.id], item: c.lostWhat[what.id] }) : fmt(c.phrase.lostThing, { item: c.lostWhat[what.id] });
+  const meaning = fmt(c.phrase.lost, { thing, where: c.phrase.lostAt[where.id], when: when ? c.phrase.lostWhenText[when.id] : "" }).replace(/\s+([.,。])/g, "$1").replace(/\s{2,}/g, " ").trim().replace(/([가-힣])을\(를\)/g, (_, ch: string) => ch + koObject(ch));
+  return { ja, meaning };
+}
+
+// Korean object particle: 을 after a syllable that ends in a consonant, 를 after a vowel.
+function koObject(ch: string) {
+  return (ch.charCodeAt(0) - 0xac00) % 28 ? "을" : "를";
+}

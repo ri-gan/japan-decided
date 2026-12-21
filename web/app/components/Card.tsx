@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 import type { CatalogItem, Engine, Urgency } from "@/lib/types";
 import { PHONE } from "@/lib/constants";
-import { ALLERGENS, DIETS, buildAllergy, buildDiet, buildTaxi } from "@/lib/phrases";
+import { ALLERGENS, DIETS, NO_MED, buildAllergy, buildDiet, buildLost, buildMedical, buildTaxi, type LostPick, type MedPick } from "@/lib/phrases";
+import { LostBuilder, MedicalBuilder } from "./FormBuilders";
 import { hue } from "@/lib/theme";
 import { catalogById } from "@/lib/catalog";
 import { PLAN_B, SIGNS } from "@/lib/signs";
@@ -66,8 +67,18 @@ export function Card({ item, say, meta, onNotThis, h1 }: { item: CatalogItem; sa
   const h = hue(item.category);
   const [taxiDest, setTaxiDest] = useState("");
   const { profile } = useStore();
-  // Allergy and diet come from "My cards" so they are remembered; the taxi destination is per ride.
-  const built = item.id === "allergy" ? buildAllergy(profile.allergies, profile.severe, c) : item.id === "diet" ? (profile.diet ? buildDiet(profile.diet, c) : null) : taxiDest ? buildTaxi(taxiDest, c) : null;
+  const [med, setMed] = useState<MedPick>(NO_MED);
+  const [lost, setLost] = useState<LostPick>({ what: null, color: null, when: null, where: "train" });
+  const isMed = item.id === "medical_find" || item.id === "pharmacy";
+  const isLost = item.id === "lost_on_train" || item.id === "lost_item";
+  // Allergy and diet come from "My cards" so they are remembered; the taxi destination, symptoms
+  // and lost item are per use.
+  const built =
+    item.id === "allergy" ? buildAllergy(profile.allergies, profile.severe, c)
+    : item.id === "diet" ? (profile.diet ? buildDiet(profile.diet, c) : null)
+    : isMed ? buildMedical(med, profile.allergies, item.id === "pharmacy" ? "pharmacy" : "doctor", c)
+    : isLost ? buildLost(lost, c)
+    : taxiDest ? buildTaxi(taxiDest, c) : null;
   const [notice, setNotice] = useState<string | null>(null);
   const ja = built?.ja ?? item.show_ja;
   // A Japanese reader already reads the Japanese line itself: no second line with the same meaning.
@@ -181,6 +192,8 @@ export function Card({ item, say, meta, onNotThis, h1 }: { item: CatalogItem; sa
               </Overline>
             </div>
             <Builder id={item.id} onDest={setTaxiDest} />
+            {isMed ? <MedicalBuilder value={med} onChange={setMed} /> : null}
+            {isLost ? <LostBuilder value={lost} onChange={setLost} fixedWhere={item.id === "lost_on_train"} /> : null}
             {big ? <p className="mx-4 mt-2 rounded-xl bg-white px-3 py-2 text-2xl font-bold break-words text-ink">{big}</p> : null}
             <p lang="ja" className="px-4 pt-2 text-[1.35rem] leading-[1.55] font-bold text-ink">
               {ja}
