@@ -54,7 +54,7 @@ export const en = {
   },
 
   home: {
-    homeAria: "Japan, decided. Home",
+    homeAria: "Komatta Home",
     newQuestion: "New question",
     inputLabel: "Describe your problem in one line",
     listening: "Listening…",
@@ -266,7 +266,7 @@ export const en = {
     wrong: "✗ WRONG",
     noAnswer: "No answer",
     before: "Before training",
-    after: "After · Japan, decided.",
+    after: "After · Komatta",
     runLive: "Run it live",
     noCard: "No card ({error})",
     ruleLayer: "rule layer: {hits}",

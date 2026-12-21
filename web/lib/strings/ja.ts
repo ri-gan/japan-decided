@@ -8,7 +8,7 @@ export const ja: UiStrings = {
   browse: "一覧",
   saved: "保存",
   heroA: "日本で困ったら",
-  heroB: "一行で入力。",
+  heroB: "一行打つだけ。",
   heroSub: "解決できる公式サービスを一つ選び、スタッフに見せる日本語も表示します。",
   placeholder: "例：カードが何度も使えない",
   langHint: "英語で入力すると最も正確です。",
@@ -54,7 +54,7 @@ export const ja: UiStrings = {
   },
 
   home: {
-    homeAria: "Japan, decided. ホーム",
+    homeAria: "Komatta ホーム",
     newQuestion: "新しい質問",
     inputLabel: "困っていることを一行で入力",
     listening: "聞き取り中…",
@@ -266,7 +266,7 @@ export const ja: UiStrings = {
     wrong: "✗ 不正解",
     noAnswer: "回答なし",
     before: "学習前",
-    after: "学習後・Japan, decided.",
+    after: "学習後・Komatta",
     runLive: "その場で実行",
     noCard: "カードなし（{error}）",
     ruleLayer: "ルール層：{hits}",

@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import { catalogById } from "@/lib/catalog";
 import { itemText, useT } from "@/lib/strings";
 
-const BRAND = "Japan, decided.";
+const BRAND = "Komatta";
 const PAGE: Record<string, "saved" | "leaving" | "how" | "catalog" | "compare" | "sos"> = {
   "/saved": "saved",
   "/leaving": "leaving",

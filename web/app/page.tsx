@@ -32,7 +32,7 @@ export default function Home() {
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const store = useStore();
-  const { t: T, c } = useT();
+  const { t: T, c, lang } = useT();
   const voice = useVoiceInput((t, final) => {
     setText(t);
     if (final) ask(t);
@@ -109,7 +109,7 @@ export default function Home() {
             <span className="h-3.5 w-3.5 rounded-full bg-shu" />
           </span>
           <span className="text-[19px] font-bold tracking-tight text-ink">
-            Japan, <span className="text-ai">decided.</span>
+            Komatta <span lang="ja" className="ml-0.5 text-[13px] font-bold text-ai">困った</span>
           </span>
         </button>
         <div className="flex items-center gap-1.5">
@@ -135,9 +135,12 @@ export default function Home() {
       <section className={`rise ${active ? "mt-1" : "mt-3"}`}>
         {!active ? (
           <>
-            <p lang="ja" className="text-[13px] font-bold tracking-[0.12em] text-shu">
-              一行で、決まる。
-            </p>
+            {/* The Japanese tagline; in the Japanese UI the heading below already says it. */}
+            {lang === "ja" ? null : (
+              <p lang="ja" className="text-[13px] font-bold tracking-[0.12em] text-shu">
+                日本で困ったら、一行打つだけ。
+              </p>
+            )}
             <h1 className="mt-2 text-[2.3rem] leading-[1.06] font-bold tracking-[-0.025em] text-ink">
               {T.heroA}
               <br />

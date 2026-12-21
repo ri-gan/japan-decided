@@ -54,7 +54,7 @@ export const zhHant: UiStrings = {
   },
 
   home: {
-    homeAria: "Japan, decided. 首頁",
+    homeAria: "Komatta 首頁",
     newQuestion: "新問題",
     inputLabel: "用一句話描述你的問題",
     listening: "聆聽中…",
@@ -266,7 +266,7 @@ export const zhHant: UiStrings = {
     wrong: "✗ 錯誤",
     noAnswer: "沒有回答",
     before: "訓練前",
-    after: "訓練後 · Japan, decided.",
+    after: "訓練後 · Komatta",
     runLive: "即時執行",
     noCard: "沒有卡片（{error}）",
     ruleLayer: "規則層：{hits}",

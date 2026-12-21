@@ -54,7 +54,7 @@ export const ko: UiStrings = {
   },
 
   home: {
-    homeAria: "Japan, decided. 홈",
+    homeAria: "Komatta 홈",
     newQuestion: "새 질문",
     inputLabel: "문제를 한 줄로 적어 주세요",
     listening: "듣는 중…",
@@ -266,7 +266,7 @@ export const ko: UiStrings = {
     wrong: "✗ 오답",
     noAnswer: "답변 없음",
     before: "학습 전",
-    after: "학습 후 · Japan, decided.",
+    after: "학습 후 · Komatta",
     runLive: "실시간으로 실행",
     noCard: "카드 없음({error})",
     ruleLayer: "규칙 계층: {hits}",

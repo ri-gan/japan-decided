@@ -31,7 +31,7 @@ const URL = /https?:\/\/\S+/g;
 // runs that contain kana are compared; pure-kanji staff text is covered by the proofread.
 const KANA = /[\u3040-\u30ff][\u3040-\u30ff\u4e00-\u9fff々ー・]*/g;
 // Strings that may legitimately stay identical to English (brand, signal words, units, tokens).
-const SAME_OK = /^(Japan, decided\.|SOS|119|110|IC|QR|ATM|SIM|Wi-Fi|OK|ms|s|m|km|¥|[\s\d.,:;!?·•—–\-/()+%¥{}*a-z_→←↑↓]*)$/;
+const SAME_OK = /^(Komatta|SOS|119|110|IC|QR|ATM|SIM|Wi-Fi|OK|ms|s|m|km|¥|[\s\d.,:;!?·•—–\-/()+%¥{}*a-z_→←↑↓]*)$/;
 // Product and service names that are written in English in every language.
 const NAMES_OK = new Set(["Coin Locker Navi", "Adaptive Data", "AutoScientist", "Visit Japan Web", "Safety tips", "Toilet Search", "Google Maps", "OpenStreetMap", "Adaption", "Ollama", "LoRA", "JSON", "Qwen3-4B-Base", "Japan Visitor Hotline", "7-Eleven", "ATM"]);
 // "1 Nov 2026" may become "2026年11月1日": a month name in English may turn into its number.
