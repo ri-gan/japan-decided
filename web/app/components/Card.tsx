@@ -12,7 +12,7 @@ import { speak, useStore } from "@/lib/client";
 import { at, categoryLabel, fmt, itemText, useT } from "@/lib/strings";
 import { ArrowRight, Bookmark, CATEGORY_ICON, Expand, External, Phone, Share, Speaker } from "./Icons";
 import { ShowSheet } from "./ShowSheet";
-import { NearbyBins } from "./NearbyBins";
+import { Nearby } from "./Nearby";
 
 const URGENCY_CLS: Record<Urgency, string> = {
   low: "bg-stone-100 text-stone-600",
@@ -202,7 +202,7 @@ export function Card({ item, say, meta, onNotThis, h1 }: { item: CatalogItem; sa
           </div>
         ) : null}
 
-        {item.id === "trash" ? <NearbyBins /> : null}
+        {item.id === "trash" ? <Nearby mode="trash" /> : item.id === "toilet" ? <Nearby mode="toilet" /> : item.id === "cash_atm" || item.id === "card_declined" ? <Nearby mode="atm" /> : null}
 
         {SIGNS[item.id] ? <SignTable id={item.id} /> : null}
 

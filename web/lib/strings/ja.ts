@@ -155,6 +155,39 @@ export const ja: UiStrings = {
     none: "{radius} m 以内に登録された場所がありません。駅を探すか、下の地図ボタンを使ってください。",
     credit: "地図データ © OpenStreetMap contributors・不完全な場合があります・位置情報はこの検索だけに使います",
   },
+  toilets: {
+    title: "近くのトイレ",
+    sub: "{radius} m 以内の、地図に登録されたトイレとコンビニ",
+    listAria: "最寄りのトイレ",
+    kind: {
+      toilet: "公衆トイレ",
+      store: "コンビニ",
+    },
+    storeHint: "コンビニ・たいていトイレを借りられます",
+    publicToilet: "地図上の公衆トイレ",
+    tag: {
+      wheelchair: "車椅子可",
+      baby: "おむつ替え台",
+      free: "無料",
+      paid: "有料",
+    },
+    none: "{radius} m 以内に登録された場所がありません。駅やデパートを探すか、下のボタンを使ってください。",
+  },
+  atms: {
+    title: "近くの ATM",
+    sub: "{radius} m 以内。海外のカードが使えることが多い ATM を先に出します",
+    listAria: "最寄りの ATM",
+    kind: {
+      atm: "ATM",
+      seven: "セブン-イレブン",
+      post: "郵便局",
+    },
+    sevenHint: "店内にセブン銀行 ATM・海外のカードが使えます",
+    postHint: "ゆうちょ ATM・海外のカードが使えます",
+    foreignOk: "海外のカードが使えることが多い",
+    foreignMaybe: "海外のカードは使えないことがあります",
+    none: "{radius} m 以内に登録された場所がありません。セブン-イレブンか郵便局を探すか、下のボタンを使ってください。",
+  },
 
   categorySheet: {
     count: "{count} 件のサービス・{blurb}",

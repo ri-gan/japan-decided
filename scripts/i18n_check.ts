@@ -33,10 +33,12 @@ const KANA = /[\u3040-\u30ff][\u3040-\u30ff\u4e00-\u9fff々ー・]*/g;
 // Strings that may legitimately stay identical to English (brand, signal words, units, tokens).
 const SAME_OK = /^(Japan, decided\.|SOS|119|110|IC|QR|ATM|SIM|Wi-Fi|OK|ms|s|m|km|¥|[\s\d.,:;!?·•—–\-/()+%¥{}*a-z_→←↑↓]*)$/;
 // Product and service names that are written in English in every language.
-const NAMES_OK = new Set(["Coin Locker Navi", "Adaptive Data", "AutoScientist", "Visit Japan Web", "Safety tips", "Toilet Search", "Google Maps", "OpenStreetMap", "Adaption", "Ollama", "LoRA", "JSON", "Qwen3-4B-Base", "Japan Visitor Hotline"]);
+const NAMES_OK = new Set(["Coin Locker Navi", "Adaptive Data", "AutoScientist", "Visit Japan Web", "Safety tips", "Toilet Search", "Google Maps", "OpenStreetMap", "Adaption", "Ollama", "LoRA", "JSON", "Qwen3-4B-Base", "Japan Visitor Hotline", "7-Eleven", "ATM"]);
 // "1 Nov 2026" may become "2026年11月1日": a month name in English may turn into its number.
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+// Brand names whose digits a translation may spell out (セブン-イレブン, 세븐일레븐).
 function digitsOk(e: string, t: string) {
+  if (e.includes("7-Eleven") && /セブン|세븐|7-Eleven/.test(t)) { e = e.replaceAll("7-Eleven", ""); t = t.replaceAll("7-Eleven", ""); }
   const want = (e.match(DIG) ?? []).slice();
   const got = (t.match(DIG) ?? []).slice();
   for (const d of want) { const i = got.indexOf(d); if (i < 0) return false; got.splice(i, 1); }

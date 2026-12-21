@@ -155,6 +155,39 @@ export const zhHant: UiStrings = {
     none: "{radius} 公尺內沒有標示的地點。請到車站找找，或使用下方的地圖按鈕。",
     credit: "地圖資料 © OpenStreetMap 貢獻者 · 可能不完整 · 你的位置只用於這次搜尋",
   },
+  toilets: {
+    title: "附近的廁所",
+    sub: "{radius} 公尺內地圖上標示的廁所和便利商店",
+    listAria: "最近的廁所",
+    kind: {
+      toilet: "公共廁所",
+      store: "便利商店",
+    },
+    storeHint: "便利商店 · 大多可以借用廁所",
+    publicToilet: "地圖上的公共廁所",
+    tag: {
+      wheelchair: "無障礙",
+      baby: "尿布台",
+      free: "免費",
+      paid: "收費",
+    },
+    none: "{radius} 公尺內沒有標示的地點。可以找車站或百貨公司，或使用下方的按鈕。",
+  },
+  atms: {
+    title: "附近的 ATM",
+    sub: "{radius} 公尺內，通常可用海外金融卡的 ATM 排在前面",
+    listAria: "最近的 ATM",
+    kind: {
+      atm: "ATM",
+      seven: "7-Eleven",
+      post: "郵局",
+    },
+    sevenHint: "店內有 Seven Bank ATM · 可用海外金融卡",
+    postHint: "日本郵政 ATM · 可用海外金融卡",
+    foreignOk: "通常可用海外金融卡",
+    foreignMaybe: "可能無法使用海外金融卡",
+    none: "{radius} 公尺內沒有標示的地點。可以找 7-Eleven 或郵局，或使用下方的按鈕。",
+  },
 
   categorySheet: {
     count: "{count} 項服務 · {blurb}",

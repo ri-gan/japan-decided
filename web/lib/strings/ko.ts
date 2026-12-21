@@ -155,6 +155,39 @@ export const ko: UiStrings = {
     none: "{radius}m 이내에 지도에 등록된 곳이 없습니다. 역에서 찾아보거나 아래 지도 버튼을 사용하세요.",
     credit: "지도 데이터 © OpenStreetMap 기여자 · 누락이 있을 수 있습니다 · 위치 정보는 이 검색에만 사용됩니다",
   },
+  toilets: {
+    title: "근처 화장실",
+    sub: "{radius} m 안의 지도에 등록된 화장실과 편의점",
+    listAria: "가장 가까운 화장실",
+    kind: {
+      toilet: "공중화장실",
+      store: "편의점",
+    },
+    storeHint: "편의점 · 대부분 화장실을 빌릴 수 있어요",
+    publicToilet: "지도에 있는 공중화장실",
+    tag: {
+      wheelchair: "휠체어 가능",
+      baby: "기저귀 교환대",
+      free: "무료",
+      paid: "유료",
+    },
+    none: "{radius} m 안에 등록된 곳이 없어요. 역이나 백화점을 찾거나 아래 버튼을 쓰세요.",
+  },
+  atms: {
+    title: "근처 ATM",
+    sub: "{radius} m 안. 해외 카드를 쓸 수 있는 경우가 많은 ATM을 먼저 보여 줘요",
+    listAria: "가장 가까운 ATM",
+    kind: {
+      atm: "ATM",
+      seven: "세븐일레븐",
+      post: "우체국",
+    },
+    sevenHint: "매장 안에 세븐은행 ATM · 해외 카드 사용 가능",
+    postHint: "유초은행 ATM · 해외 카드 사용 가능",
+    foreignOk: "해외 카드를 쓸 수 있는 경우가 많아요",
+    foreignMaybe: "해외 카드가 안 될 수 있어요",
+    none: "{radius} m 안에 등록된 곳이 없어요. 세븐일레븐이나 우체국을 찾거나 아래 버튼을 쓰세요.",
+  },
 
   categorySheet: {
     count: "서비스 {count}개 · {blurb}",

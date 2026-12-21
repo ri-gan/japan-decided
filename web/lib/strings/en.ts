@@ -155,6 +155,39 @@ export const en = {
     none: "Nothing mapped within {radius} m. Try a station, or use the map button below.",
     credit: "Map data © OpenStreetMap contributors · may be incomplete · your location is used only for this search",
   },
+  toilets: {
+    title: "Toilets near me",
+    sub: "Mapped toilets and convenience stores within {radius} m",
+    listAria: "Nearest toilets",
+    kind: {
+      toilet: "Public toilet",
+      store: "Convenience store",
+    },
+    storeHint: "Convenience store · most let you use the toilet",
+    publicToilet: "Public toilet on the map",
+    tag: {
+      wheelchair: "Accessible",
+      baby: "Baby changing",
+      free: "Free",
+      paid: "Paid",
+    },
+    none: "Nothing mapped within {radius} m. Try a station or department store, or use the button below.",
+  },
+  atms: {
+    title: "ATMs near me",
+    sub: "ATMs that usually take foreign cards come first, within {radius} m",
+    listAria: "Nearest ATMs",
+    kind: {
+      atm: "ATM",
+      seven: "7-Eleven",
+      post: "Post office",
+    },
+    sevenHint: "Seven Bank ATM inside · takes foreign cards",
+    postHint: "Japan Post ATM · takes foreign cards",
+    foreignOk: "Usually takes foreign cards",
+    foreignMaybe: "May not take foreign cards",
+    none: "Nothing mapped within {radius} m. Try a 7-Eleven or post office, or use the button below.",
+  },
 
   categorySheet: {
     count: "{count} services · {blurb}",
