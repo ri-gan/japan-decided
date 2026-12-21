@@ -135,7 +135,9 @@ export function Nearby({ mode }: { mode: NearbyMode }) {
   async function search(lat: number, lon: number) {
     setSt({ s: "loading" });
     const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), 8000);
+    // Where a saved copy covers this spot, give the live server 2.5 s, then show the copy.
+    const covered = await fromSnapshot(lat, lon).then(() => true, () => false);
+    const timer = setTimeout(() => ctl.abort(), covered ? 2500 : 8000);
     try {
       setSt({ s: "done", ...(await findNearby(mode, lat, lon, t, ctl.signal)) });
     } catch {

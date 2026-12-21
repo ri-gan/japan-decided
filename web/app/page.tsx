@@ -8,6 +8,7 @@ import { nowHHMM, useStore, useVoiceInput } from "@/lib/client";
 import { ResultNudge, RightNow } from "./components/TimeNudge";
 import { EngineNotice } from "./components/EngineNotice";
 import type { RouteResponse } from "@/lib/types";
+import { detectEmergency, type EmergencyHit } from "@/lib/emergency";
 import { Card, CallButton, ItemRow } from "./components/Card";
 import { ArrowLeft, ArrowRight, ArrowUp, CATEGORY_ICON, Check, Clock, Info, Mic, Shield } from "./components/Icons";
 import { hue } from "@/lib/theme";
@@ -26,6 +27,8 @@ export default function Home() {
   const [override, setOverride] = useState<string | null>(null);
   const [skipped, setSkipped] = useState<string[]>([]);
   const [sheet, setSheet] = useState<string | null>(null);
+  // Fixed rule layer, run in the browser the moment the traveller sends: no network, no model.
+  const [instant, setInstant] = useState<EmergencyHit[]>([]);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const store = useStore();
@@ -56,6 +59,7 @@ export default function Home() {
     const m = message.trim();
     if (!m || loading) return;
     setText(m);
+    setInstant(detectEmergency(m));
     setStage(0);
     setLoading(true);
     setRes(null);
@@ -81,6 +85,7 @@ export default function Home() {
 
   function reset() {
     setText("");
+    setInstant([]);
     setRes(null);
     setOverride(null);
     setSkipped([]);
@@ -93,7 +98,8 @@ export default function Home() {
   const fromRouter = shownItem && !override && res?.result?.item_id === shownItem.id;
   const alternatives = (res?.alternatives ?? []).filter((id) => !skipped.includes(id) && id !== routedId).map((id) => catalogById.get(id)!).filter(Boolean);
   const active = loading || !!res;
-  const callHits = (res?.emergency ?? []).filter((e): e is "call_119" | "call_110" => e !== "safety_tips");
+  const emergency = [...new Set([...instant, ...(res?.emergency ?? [])])];
+  const callHits = emergency.filter((e): e is "call_119" | "call_110" => e !== "safety_tips");
 
   return (
     <main className="pb-nav mx-auto flex w-full max-w-md flex-1 flex-col px-4">
@@ -320,6 +326,25 @@ export default function Home() {
       ) : null}
 
       <div ref={resultRef} className="scroll-mt-20">
+        {/* ① Fixed rule layer: shown the moment the message is sent, before the model answers */}
+        {callHits.length ? (
+          <section className="rise mt-4 flex flex-col gap-2 rounded-3xl bg-shu-soft p-4 ring-1 ring-shu/20" aria-live="assertive">
+            <p className="flex items-center gap-2 px-1 text-sm font-bold text-shu">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-shu" /> {T.home.callNow}
+            </p>
+            {callHits.map((k) => (
+              <CallButton key={k} kind={k} big />
+            ))}
+            <Link href="/sos" className="px-1 pt-1 text-sm font-medium text-shu underline underline-offset-2">
+              {T.home.linesNearby}
+            </Link>
+          </section>
+        ) : null}
+        {loading && instant.includes("safety_tips") && catalogById.get("safety_tips") ? (
+          <div className="mt-4">
+            <Card item={catalogById.get("safety_tips")!} />
+          </div>
+        ) : null}
         {loading ? (
           <div className="rise mt-4 overflow-hidden rounded-[22px] bg-white ring-1 ring-stone-200" aria-live="polite">
             <div className="h-1 w-full overflow-hidden bg-stone-100">
@@ -348,21 +373,7 @@ export default function Home() {
         {res ? (
           <div className="mt-4 flex flex-col gap-4" aria-live="polite">
 
-            {/* ① Fixed rule layer: shown first, never waits for the model */}
-            {callHits.length ? (
-              <section className="rise flex flex-col gap-2 rounded-3xl bg-shu-soft p-4 ring-1 ring-shu/20">
-                <p className="flex items-center gap-2 px-1 text-sm font-bold text-shu">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-shu" /> {T.home.callNow}
-                </p>
-                {callHits.map((k) => (
-                  <CallButton key={k} kind={k} big />
-                ))}
-                <Link href="/sos" className="px-1 pt-1 text-sm font-medium text-shu underline underline-offset-2">
-                  {T.home.linesNearby}
-                </Link>
-              </section>
-            ) : null}
-            {res.emergency.includes("safety_tips") && shownItem?.id !== "safety_tips" && catalogById.get("safety_tips") ? <Card item={catalogById.get("safety_tips")!} /> : null}
+            {emergency.includes("safety_tips") && shownItem?.id !== "safety_tips" && catalogById.get("safety_tips") ? <Card item={catalogById.get("safety_tips")!} /> : null}
 
             {shownItem ? <ResultNudge id={shownItem.id} /> : null}
             {shownItem && !(shownItem.card === "call" && callHits.includes(shownItem.id as "call_119" | "call_110")) ? (
