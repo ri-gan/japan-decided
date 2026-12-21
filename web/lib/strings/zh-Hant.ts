@@ -153,6 +153,7 @@ export const zhHant: UiStrings = {
     dir: { N: "北", NE: "東北", E: "東", SE: "東南", S: "南", SW: "西南", W: "西", NW: "西北" },
     walk: "{dir} · {min} 分鐘",
     none: "{radius} 公尺內沒有標示的地點。請到車站找找，或使用下方的地圖按鈕。",
+    saved: "地圖伺服器忙碌中，此列表使用 {date} 儲存的地圖資料。",
     credit: "地圖資料 © OpenStreetMap 貢獻者 · 可能不完整 · 你的位置只用於這次搜尋",
   },
   toilets: {

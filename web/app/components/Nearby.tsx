@@ -7,7 +7,11 @@ import { fmt, useT } from "@/lib/strings";
 // public bins, toilets (with accessible / baby-changing tags), and ATMs that take foreign cards.
 // Data: OpenStreetMap via the Overpass API, queried from the phone only when the traveller taps.
 // The location goes to Overpass for this one query and nowhere else.
+// When Overpass is busy or offline, places near seven major Tokyo stations come from a saved copy
+// (public/nearby_snapshot.json, made by scripts/snapshot_nearby.py). ?near=shinjuku (or shibuya,
+// tokyo, ginza, akihabara, ueno, asakusa) on a card URL searches from that station instead of GPS.
 const OVERPASS = "https://overpass-api.de/api/interpreter";
+const SNAPSHOT = "/nearby_snapshot.json";
 const RADIUS = 600; // metres, about an 8-minute walk
 
 export type NearbyMode = "trash" | "toilet" | "atm";
@@ -15,9 +19,13 @@ export type NearbyMode = "trash" | "toilet" | "atm";
 type Dir = "N" | "NE" | "E" | "SE" | "S" | "SW" | "W" | "NW";
 // rank: lower is listed first (mapped bins/toilets and foreign-card ATMs before the fallbacks).
 type Place = { id: number; label: string; hint: string; dot: "green" | "grey"; rank: number; lat: number; lon: number; m: number; dir: Dir };
-type State = { s: "idle" } | { s: "locating" } | { s: "loading" } | { s: "done"; places: Place[] } | { s: "error"; msg: "errNoGeo" | "errData" | "errOff" };
+type State = { s: "idle" } | { s: "locating" } | { s: "loading" } | { s: "done"; places: Place[]; saved: string | null } | { s: "error"; msg: "errNoGeo" | "errData" | "errOff" };
 type OsmEl = { id: number; lat?: number; lon?: number; center?: { lat: number; lon: number }; tags?: Record<string, string> };
 type T = ReturnType<typeof useT>["t"];
+type Snapshot = { fetched: string; radius_m: number; areas: { key: string; lat: number; lon: number }[]; elements: OsmEl[] };
+
+let snapshot: Promise<Snapshot> | null = null;
+const loadSnapshot = (): Promise<Snapshot> => (snapshot ??= fetch(SNAPSHOT).then((r) => (r.ok ? (r.json() as Promise<Snapshot>) : Promise.reject(new Error("snapshot")))));
 
 function distance(lat1: number, lon1: number, lat2: number, lon2: number) {
   const R = 6371000;
@@ -72,14 +80,41 @@ function toPlace(mode: NearbyMode, e: OsmEl, t: T): Omit<Place, "lat" | "lon" | 
   return { label: g["name:en"] || g.operator || g.name || t.atms.kind.atm, hint: ok ? t.atms.foreignOk : t.atms.foreignMaybe, dot: ok ? "green" : "grey", rank: ok ? 0 : 1 };
 }
 
-export async function findNearby(mode: NearbyMode, lat: number, lon: number, t: T, signal?: AbortSignal): Promise<Place[]> {
+async function fromOverpass(mode: NearbyMode, lat: number, lon: number, signal?: AbortSignal): Promise<OsmEl[]> {
   const a = `(around:${RADIUS},${lat},${lon})`;
   const q = `[out:json][timeout:10];(${QUERY[mode](a)});out center 120;`;
   const r = await fetch(OVERPASS, { method: "POST", body: new URLSearchParams({ data: q }), signal });
   if (!r.ok) throw new Error(`overpass ${r.status}`);
-  const j: { elements: OsmEl[] } = await r.json();
+  return ((await r.json()) as { elements: OsmEl[] }).elements;
+}
+
+// The saved copy, only when the point is well inside one of its areas (otherwise the list would
+// miss places just outside the saved box).
+async function fromSnapshot(lat: number, lon: number): Promise<{ elements: OsmEl[]; fetched: string }> {
+  const snap = await loadSnapshot();
+  const inside = snap.areas.some((a) => distance(lat, lon, a.lat, a.lon) <= snap.radius_m - RADIUS / 2);
+  if (!inside) throw new Error("outside snapshot");
+  return { elements: snap.elements.filter((e) => e.lat != null && e.lon != null && distance(lat, lon, e.lat, e.lon) <= RADIUS), fetched: snap.fetched };
+}
+
+export async function stationPoint(key: string): Promise<{ lat: number; lon: number } | null> {
+  const snap = await loadSnapshot().catch(() => null);
+  return snap?.areas.find((a) => a.key === key) ?? null;
+}
+
+export async function findNearby(mode: NearbyMode, lat: number, lon: number, t: T, signal?: AbortSignal): Promise<{ places: Place[]; saved: string | null }> {
+  let elements: OsmEl[];
+  let saved: string | null = null;
+  try {
+    elements = await fromOverpass(mode, lat, lon, signal);
+  } catch (err) {
+    const snap = await fromSnapshot(lat, lon).catch(() => null);
+    if (!snap) throw err;
+    elements = snap.elements;
+    saved = snap.fetched;
+  }
   const places: Place[] = [];
-  for (const e of j.elements) {
+  for (const e of elements) {
     const p = e.lat != null && e.lon != null ? { lat: e.lat, lon: e.lon } : e.center;
     if (!p) continue;
     const row = toPlace(mode, e, t);
@@ -89,7 +124,7 @@ export async function findNearby(mode: NearbyMode, lat: number, lon: number, t: 
   // Bins keep pure distance order (a store next door beats a bin 500 m away). Toilets and ATMs
   // list the real thing first, then fallbacks.
   places.sort((x, y) => (mode === "trash" ? 0 : x.rank - y.rank) || x.m - y.m);
-  return places.slice(0, 6);
+  return { places: places.slice(0, 6), saved };
 }
 
 export function Nearby({ mode }: { mode: NearbyMode }) {
@@ -97,23 +132,27 @@ export function Nearby({ mode }: { mode: NearbyMode }) {
   const [st, setSt] = useState<State>({ s: "idle" });
   const text = mode === "trash" ? t.bins : mode === "toilet" ? t.toilets : t.atms;
 
-  function run() {
+  async function search(lat: number, lon: number) {
+    setSt({ s: "loading" });
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 8000);
+    try {
+      setSt({ s: "done", ...(await findNearby(mode, lat, lon, t, ctl.signal)) });
+    } catch {
+      setSt({ s: "error", msg: "errData" });
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function run() {
+    const near = new URLSearchParams(window.location.search).get("near");
+    const at = near ? await stationPoint(near) : null;
+    if (at) return search(at.lat, at.lon);
     if (!("geolocation" in navigator)) return setSt({ s: "error", msg: "errNoGeo" });
     setSt({ s: "locating" });
     navigator.geolocation.getCurrentPosition(
-      async (pos) => {
-        setSt({ s: "loading" });
-        const ctl = new AbortController();
-        const timer = setTimeout(() => ctl.abort(), 12000);
-        try {
-          const places = await findNearby(mode, pos.coords.latitude, pos.coords.longitude, t, ctl.signal);
-          setSt({ s: "done", places });
-        } catch {
-          setSt({ s: "error", msg: "errData" });
-        } finally {
-          clearTimeout(timer);
-        }
-      },
+      (pos) => void search(pos.coords.latitude, pos.coords.longitude),
       () => setSt({ s: "error", msg: "errOff" }),
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 },
     );
@@ -170,6 +209,9 @@ export function Nearby({ mode }: { mode: NearbyMode }) {
         )
       ) : null}
 
+      {st.s === "done" && st.saved ? (
+        <p className="border-t border-stone-100 bg-amber-50 px-4 py-2 text-[12px] text-amber-900">{fmt(t.bins.saved, { date: st.saved })}</p>
+      ) : null}
       <p className="border-t border-stone-100 bg-stone-50 px-4 py-2 text-[11px] text-stone-500">
         {t.bins.credit}
       </p>

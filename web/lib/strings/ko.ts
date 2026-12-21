@@ -153,6 +153,7 @@ export const ko: UiStrings = {
     dir: { N: "북", NE: "북동", E: "동", SE: "남동", S: "남", SW: "남서", W: "서", NW: "북서" },
     walk: "{dir} · {min}분",
     none: "{radius}m 이내에 지도에 등록된 곳이 없습니다. 역에서 찾아보거나 아래 지도 버튼을 사용하세요.",
+    saved: "지도 서버가 혼잡해서 {date}에 저장한 지도 데이터로 보여 줘요.",
     credit: "지도 데이터 © OpenStreetMap 기여자 · 누락이 있을 수 있습니다 · 위치 정보는 이 검색에만 사용됩니다",
   },
   toilets: {

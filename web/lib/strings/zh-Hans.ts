@@ -153,6 +153,7 @@ export const zhHans: UiStrings = {
     dir: { N: "北", NE: "东北", E: "东", SE: "东南", S: "南", SW: "西南", W: "西", NW: "西北" },
     walk: "{dir} · {min}分钟",
     none: "{radius}米内没有标注的地点。试试去车站，或使用下方的地图按钮。",
+    saved: "地图服务器繁忙，此列表使用 {date} 保存的地图数据。",
     credit: "地图数据 © OpenStreetMap 贡献者 · 可能不完整 · 你的位置仅用于本次搜索",
   },
   toilets: {

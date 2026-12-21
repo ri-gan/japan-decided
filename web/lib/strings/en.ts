@@ -153,6 +153,7 @@ export const en = {
     dir: { N: "N", NE: "NE", E: "E", SE: "SE", S: "S", SW: "SW", W: "W", NW: "NW" },
     walk: "{dir} · {min} min",
     none: "Nothing mapped within {radius} m. Try a station, or use the map button below.",
+    saved: "The map server is busy, so this list uses map data saved on {date}.",
     credit: "Map data © OpenStreetMap contributors · may be incomplete · your location is used only for this search",
   },
   toilets: {

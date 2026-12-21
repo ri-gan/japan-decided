@@ -153,6 +153,7 @@ export const ja: UiStrings = {
     dir: { N: "北", NE: "北東", E: "東", SE: "南東", S: "南", SW: "南西", W: "西", NW: "北西" },
     walk: "{dir}・{min}分",
     none: "{radius} m 以内に登録された場所がありません。駅を探すか、下の地図ボタンを使ってください。",
+    saved: "地図のサーバーが混んでいるため、{date} に保存した地図データで表示しています。",
     credit: "地図データ © OpenStreetMap contributors・不完全な場合があります・位置情報はこの検索だけに使います",
   },
   toilets: {
