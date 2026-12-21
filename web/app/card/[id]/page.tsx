@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { catalog, catalogById } from "@/lib/catalog";
 import { Card, ItemRow } from "../../components/Card";
 import { ArrowLeft } from "../../components/Icons";
+import { ResultNudge } from "../../components/TimeNudge";
 
 export function generateStaticParams() {
   return catalog.map((c) => ({ id: c.id }));
@@ -13,7 +14,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/card/[id]">): Promise<Metadata> {
   const { id } = await params;
   const item = catalogById.get(id);
-  return item ? { title: `${item.title} · Japan, decided.`, description: item.first_step } : {};
+  return item ? { title: `${item.title} · Komatta`, description: item.first_step } : {};
 }
 
 export default function CardPage({ params }: PageProps<"/card/[id]">) {
@@ -36,7 +37,8 @@ async function CardBody({ params }: { params: PageProps<"/card/[id]">["params"] 
   const related = catalog.filter((c) => c.category === item.category && c.id !== item.id).slice(0, 4);
   return (
     <>
-      <div className="mt-4">
+      <div className="mt-4 flex flex-col gap-3">
+        <ResultNudge id={item.id} />
         <Card item={item} h1 />
       </div>
       {related.length ? (

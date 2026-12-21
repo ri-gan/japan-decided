@@ -6,9 +6,13 @@ import type { CatalogItem, Engine, Urgency } from "@/lib/types";
 import { CATEGORY_LABEL, CONSTRAINT_LABEL, PHONE, URGENCY_LABEL } from "@/lib/constants";
 import { ALLERGENS, DIETS, SHOW_EN, buildAllergy, buildDiet, buildTaxi, type Built } from "@/lib/phrases";
 import { hue } from "@/lib/theme";
+import { catalogById } from "@/lib/catalog";
+import { PLAN_B, SIGNS } from "@/lib/signs";
+import { NEXT_STEPS } from "@/lib/next";
 import { speak, SPEAK_MSG, useStore } from "@/lib/client";
 import { ArrowRight, Bookmark, CATEGORY_ICON, Expand, External, Phone, Share, Speaker } from "./Icons";
 import { ShowSheet } from "./ShowSheet";
+import { NearbyBins } from "./NearbyBins";
 
 const KIND = { use: "Use this", show: "Show this", call: "Call now" } as const;
 
@@ -62,7 +66,10 @@ export function Card({ item, say, meta, onNotThis, h1 }: { item: CatalogItem; sa
   const callKind = item.id === "call_110" ? "call_110" : "call_119";
   const Icon = CATEGORY_ICON[item.category] ?? CATEGORY_ICON.none;
   const h = hue(item.category);
-  const [built, setBuilt] = useState<Built | null>(null);
+  const [taxiBuilt, setBuilt] = useState<Built | null>(null);
+  const { profile } = useStore();
+  // Allergy and diet come from "My cards" so they are remembered; the taxi destination is per ride.
+  const built = item.id === "allergy" ? buildAllergy(profile.allergies, profile.severe) : item.id === "diet" ? (profile.diet ? buildDiet(profile.diet) : null) : taxiBuilt;
   const [notice, setNotice] = useState<string | null>(null);
   const ja = built?.ja ?? item.show_ja;
   const en = built?.en ?? SHOW_EN[item.id];
@@ -150,6 +157,19 @@ export function Card({ item, say, meta, onNotThis, h1 }: { item: CatalogItem; sa
             <span className="tnum flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-sm font-bold text-white">1</span>
             <p className="pt-0.5 text-[16px] leading-relaxed font-medium text-ink">{item.first_step}</p>
           </div>
+          {NEXT_STEPS[item.id] ? (
+            <>
+              <p className="mt-4 text-[11px] font-semibold tracking-wide text-stone-500 uppercase">Then</p>
+              <ol className="mt-1.5 space-y-2">
+                {NEXT_STEPS[item.id].map((s, i) => (
+                  <li key={s} className="flex gap-3">
+                    <span className="tnum flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-bold text-stone-600 ring-1 ring-stone-300">{i + 2}</span>
+                    <p className="pt-0.5 text-[15px] leading-relaxed text-stone-700">{s}</p>
+                  </li>
+                ))}
+              </ol>
+            </>
+          ) : null}
         </div>
 
         {ja ? (
@@ -179,6 +199,10 @@ export function Card({ item, say, meta, onNotThis, h1 }: { item: CatalogItem; sa
           </div>
         ) : null}
 
+        {item.id === "trash" ? <NearbyBins /> : null}
+
+        {SIGNS[item.id] ? <SignTable id={item.id} /> : null}
+
         {["taxfree_refund", "taxfree_airport", "departure_tax"].includes(item.id) ? (
           <Link href="/leaving" className="mt-5 flex items-center justify-between rounded-2xl bg-stone-50 px-4 py-3 text-sm font-semibold text-ink ring-1 ring-stone-200 active:bg-stone-100">
             <span>Leaving Japan checklist + 90-day tracker</span>
@@ -199,13 +223,30 @@ export function Card({ item, say, meta, onNotThis, h1 }: { item: CatalogItem; sa
           ) : item.url ? (
             <a href={item.url} target="_blank" rel="noopener noreferrer" className={`flex w-full items-center justify-between gap-3 rounded-2xl ${h.cta} px-5 py-4 text-white active:brightness-95`}>
               <span className="min-w-0">
-                <span className="block text-[11px] font-semibold tracking-wide text-white/75 uppercase">Official site</span>
+                <span className="block text-[11px] font-semibold tracking-wide text-white/75 uppercase">{item.source.includes("App Store") ? "Get the app · free" : MAP_SOURCES.has(item.source) ? "Open map" : "Official site"}</span>
                 <span className="block truncate font-semibold">{item.source}</span>
               </span>
               <External size={18} className="shrink-0" />
             </a>
           ) : null}
         </div>
+
+        {item.alt_url ? (
+          <a href={item.alt_url} target="_blank" rel="noopener noreferrer" className="mt-2 flex items-center justify-between rounded-2xl px-5 py-3 text-sm font-semibold text-ink ring-1 ring-stone-200 active:bg-stone-50">
+            <span>Or open {item.alt_source}</span>
+            <External size={16} className="shrink-0 text-stone-500" />
+          </a>
+        ) : null}
+
+        {PLAN_B[item.id] && catalogById.get(PLAN_B[item.id].to) ? (
+          <Link href={`/card/${PLAN_B[item.id].to}`} className="mt-3 flex items-center justify-between gap-3 rounded-2xl px-4 py-3 text-sm ring-1 ring-stone-200 active:bg-stone-50">
+            <span className="min-w-0">
+              <span className="block text-[11px] font-semibold tracking-wide text-stone-400 uppercase">If that doesn&apos;t work</span>
+              <span className="block font-semibold text-ink">{PLAN_B[item.id].text}</span>
+            </span>
+            <ArrowRight size={15} className="shrink-0 text-stone-500" />
+          </Link>
+        ) : null}
       </div>
 
       <footer className="flex items-center justify-between gap-3 border-t border-stone-100 px-5 py-3 text-xs text-stone-500">
@@ -235,22 +276,40 @@ export function Card({ item, say, meta, onNotThis, h1 }: { item: CatalogItem; sa
   );
 }
 
+const MAP_SOURCES = new Set(["Google Maps", "Coin Locker Navi"]);
+
+// Decodes the Japanese the traveller will see on the spot (panel buttons, bin labels).
+function SignTable({ id }: { id: string }) {
+  const t = SIGNS[id];
+  return (
+    <section className="mt-5">
+      <Overline className="text-stone-400">What the signs say · {t.title}</Overline>
+      <dl className="mt-2 divide-y divide-stone-100 overflow-hidden rounded-2xl ring-1 ring-stone-200">
+        {t.rows.map((r) => (
+          <div key={r.ja} className={`grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-3 px-4 py-2.5 ${r.warn ? "bg-red-50" : "bg-white"}`}>
+            <dt lang="ja" className="text-[17px] font-bold text-ink">{r.ja}</dt>
+            <dd className={`text-sm ${r.warn ? "font-semibold text-red-700" : "text-stone-600"}`}>{r.en}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
 // Lets the traveller fill in the blank in the Japanese: which allergen, which diet, where to go.
 function Builder({ id, onChange }: { id: string; onChange: (b: Built | null) => void }) {
-  const [picked, setPicked] = useState<string[]>([]);
-  const [severe, setSevere] = useState(false);
-  const [diet, setDiet] = useState("vegetarian");
+  const { profile, setProfile } = useStore();
   const [dest, setDest] = useState("");
+  const setDestAndBuild = (v: string) => {
+    setDest(v);
+    onChange(buildTaxi(v));
+  };
 
   if (id === "allergy") {
-    const update = (ids: string[], sev: boolean) => {
-      setPicked(ids);
-      setSevere(sev);
-      onChange(buildAllergy(ids, sev));
-    };
+    const picked = profile.allergies;
     return (
       <div className="px-4 pt-2">
-        <p className="text-xs font-semibold text-stone-600">Tap what you can&apos;t eat — the Japanese updates:</p>
+        <p className="text-xs font-semibold text-stone-600">Tap what you can&apos;t eat. The Japanese updates and is remembered:</p>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {ALLERGENS.map((a) => {
             const on = picked.includes(a.id);
@@ -259,7 +318,7 @@ function Builder({ id, onChange }: { id: string; onChange: (b: Built | null) => 
                 key={a.id}
                 type="button"
                 aria-pressed={on}
-                onClick={() => update(on ? picked.filter((x) => x !== a.id) : [...picked, a.id], severe)}
+                onClick={() => setProfile({ allergies: on ? picked.filter((x) => x !== a.id) : [...picked, a.id] })}
                 className={`rounded-full px-3 py-1.5 text-xs font-semibold ring-1 transition ${on ? "bg-ink text-white ring-ink" : "bg-white text-stone-700 ring-amber-200"}`}
               >
                 {a.en}
@@ -268,7 +327,7 @@ function Builder({ id, onChange }: { id: string; onChange: (b: Built | null) => 
           })}
         </div>
         <label className="mt-2.5 flex items-center gap-2 text-xs font-semibold text-stone-700">
-          <input type="checkbox" checked={severe} onChange={(e) => update(picked, e.target.checked)} className="h-4 w-4 accent-shu" />
+          <input type="checkbox" checked={profile.severe} onChange={(e) => setProfile({ severe: e.target.checked })} className="h-4 w-4 accent-shu" />
           Severe — even a trace is dangerous
         </label>
       </div>
@@ -282,12 +341,9 @@ function Builder({ id, onChange }: { id: string; onChange: (b: Built | null) => 
             key={d.id}
             type="button"
             role="radio"
-            aria-checked={diet === d.id}
-            onClick={() => {
-              setDiet(d.id);
-              onChange(buildDiet(d.id));
-            }}
-            className={`flex-1 rounded-full px-3 py-1.5 text-xs font-semibold capitalize ring-1 ${diet === d.id ? "bg-ink text-white ring-ink" : "bg-white text-stone-700 ring-amber-200"}`}
+            aria-checked={profile.diet === d.id}
+            onClick={() => setProfile({ diet: profile.diet === d.id ? null : d.id })}
+            className={`flex-1 rounded-full px-3 py-1.5 text-xs font-semibold capitalize ring-1 ${profile.diet === d.id ? "bg-ink text-white ring-ink" : "bg-white text-stone-700 ring-amber-200"}`}
           >
             {d.id}
           </button>
@@ -296,21 +352,31 @@ function Builder({ id, onChange }: { id: string; onChange: (b: Built | null) => 
     );
   }
   if (id === "taxi") {
+    const canSave = dest.trim() && dest.trim() !== profile.hotel;
     return (
       <div className="px-4 pt-2">
         <label htmlFor="taxi-dest" className="text-xs font-semibold text-stone-600">
-          Paste your hotel&apos;s name or address (Japanese works best):
+          Paste where you&apos;re going (Japanese works best):
         </label>
         <input
           id="taxi-dest"
           value={dest}
-          onChange={(e) => {
-            setDest(e.target.value);
-            onChange(buildTaxi(e.target.value));
-          }}
+          onChange={(e) => setDestAndBuild(e.target.value)}
           placeholder="e.g. 東京都台東区浅草2-3-1"
           className="mt-1.5 w-full rounded-xl bg-white px-3 py-2.5 text-base ring-1 ring-amber-200 outline-none focus:ring-2 focus:ring-ai"
         />
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {profile.hotel && dest !== profile.hotel ? (
+            <button type="button" onClick={() => setDestAndBuild(profile.hotel)} className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-ink ring-1 ring-amber-200">
+              To my hotel
+            </button>
+          ) : null}
+          {canSave ? (
+            <button type="button" onClick={() => setProfile({ hotel: dest.trim() })} className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 ring-1 ring-amber-200">
+              Save as my hotel
+            </button>
+          ) : null}
+        </div>
       </div>
     );
   }

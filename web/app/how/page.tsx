@@ -98,9 +98,27 @@ export default function HowPage() {
         See before / after on real messages <ArrowRight size={18} />
       </Link>
 
+      <h2 className="mt-10 text-xl font-semibold text-ink">After the link</h2>
+      <p className="mt-2 text-[15px] text-stone-700">33 of 40 cards open an official or dedicated service directly. Then the card keeps helping on the spot:</p>
+      <ul className="mt-3 divide-y divide-stone-100 overflow-hidden rounded-2xl bg-white text-[15px] ring-1 ring-stone-200">
+        {[
+          ["What happens next", "The steps after the first one, on 25 cards"],
+          ["What the signs say", "Toilet panel, bin labels, lockers, ticket machines: 28 words decoded"],
+          ["If that doesn't work", "The next verified card, one tap away"],
+          ["Right now", "Late at night: last train, taxi, the 24h hotline"],
+          ["My cards", "Hotel address, allergies, diet: fill in once, show in one tap"],
+          ["Bins near me", "Mapped bins and convenience stores by distance (OpenStreetMap)"],
+        ].map(([t, d]) => (
+          <li key={t} className="px-4 py-3">
+            <span className="block font-semibold text-ink">{t}</span>
+            <span className="block text-[13px] text-stone-600">{d}</span>
+          </li>
+        ))}
+      </ul>
+
       <h2 className="mt-10 text-xl font-semibold text-ink">Privacy</h2>
       <p className="mt-2 text-[15px] text-stone-700">
-        Only your message and your local time are sent to the router, which can run on the same machine. No location, no account. Saved cards and recent questions stay in your browser.
+        Only your message and your local time are sent to the router, which can run on the same machine. No account. Your location is used only when you tap &quot;Bins near me&quot;, for that one OpenStreetMap search. My cards, saved cards and recent questions stay in your browser.
       </p>
     </main>
   );

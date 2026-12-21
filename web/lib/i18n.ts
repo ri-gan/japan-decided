@@ -1,6 +1,6 @@
 // UI language for the app's own chrome (navigation, home, SOS). Catalog cards stay in English:
-// their wording is checked against the official English pages. Translations below need a
-// native-speaker review before a public launch.
+// their wording is checked against the official English pages. Translations were self-reviewed
+// (2026-12-20); a native-speaker check is still recommended before a public launch.
 export type Lang = "en" | "zh-Hans" | "zh-Hant" | "ko";
 export const LANGS: { id: Lang; label: string }[] = [
   { id: "en", label: "English" },
@@ -27,6 +27,11 @@ const en = {
   showNearby: "Show people nearby",
   fullScreen: "Full screen",
   play: "Play",
+  rightNow: "Right now",
+  demoTitle: "Demo mode.",
+  demoBody: "This public site answers with the trained model's recorded answers and a simple matcher. The model itself runs on a laptop at the demo.",
+  howLink: "How it works →",
+  liveAI: "Live AI: the trained router is answering",
 };
 type Dict = typeof en;
 
@@ -50,6 +55,11 @@ const DICT: Record<Lang, Dict> = {
     showNearby: "出示给周围的人",
     fullScreen: "全屏",
     play: "播放",
+    rightNow: "现在",
+    demoTitle: "演示模式。",
+    demoBody: "本公开网站使用训练后模型的已记录回答和简单匹配来回复。模型本身在演示现场的笔记本电脑上运行。",
+    howLink: "了解原理 →",
+    liveAI: "实时 AI：训练后的模型正在回答",
   },
   "zh-Hant": {
     ask: "提問",
@@ -69,12 +79,17 @@ const DICT: Record<Lang, Dict> = {
     showNearby: "出示給周圍的人",
     fullScreen: "全螢幕",
     play: "播放",
+    rightNow: "現在",
+    demoTitle: "示範模式。",
+    demoBody: "本公開網站使用訓練後模型的已記錄回答與簡易比對來回覆。模型本身在展示現場的筆電上執行。",
+    howLink: "了解原理 →",
+    liveAI: "即時 AI：訓練後的模型正在回答",
   },
   ko: {
     ask: "질문",
     browse: "둘러보기",
     saved: "저장",
-    heroA: "일본에서 곤란하신가요?",
+    heroA: "일본에서 곤란한 일이 생겼나요?",
     heroB: "한 줄만 입력하세요.",
     heroSub: "문제를 해결할 공식 서비스 하나를 골라 드리고, 직원에게 보여줄 일본어도 함께 드립니다.",
     placeholder: "예: my card keeps getting declined",
@@ -83,11 +98,16 @@ const DICT: Record<Lang, Dict> = {
     byTopic: "주제별 보기",
     recent: "최근",
     emergency: "긴급",
-    emergencySub: "어느 전화로든 무료, 24시간.",
+    emergencySub: "어떤 전화로든 무료로 걸 수 있습니다. 24시간.",
     hotline: "24시간 · 영어, 중국어, 한국어",
     showNearby: "주변 사람에게 보여주기",
     fullScreen: "전체 화면",
     play: "재생",
+    rightNow: "지금",
+    demoTitle: "데모 모드입니다.",
+    demoBody: "이 공개 사이트는 학습된 모델이 미리 기록한 답변과 간단한 매칭으로 답합니다. 모델 자체는 발표 현장의 노트북에서 실행됩니다.",
+    howLink: "작동 방식 보기 →",
+    liveAI: "실시간 AI: 학습된 모델이 답하고 있습니다",
   },
 };
 
@@ -96,7 +116,7 @@ export const SOS_MEANING: Record<Lang, string[] | null> = {
   en: null,
   "zh-Hans": ["请叫救护车。", "请叫警察。", "请帮帮我。", "我不会说日语。有会说英语的人吗？", "请告诉我这里的地址。"],
   "zh-Hant": ["請叫救護車。", "請叫警察。", "請幫幫我。", "我不會說日語。有會說英語的人嗎？", "請告訴我這裡的地址。"],
-  ko: ["구급차를 불러 주세요.", "경찰을 불러 주세요.", "도와주세요.", "일본어를 못 합니다. 영어를 할 수 있는 분 계세요?", "여기 주소를 알려 주세요."],
+  ko: ["구급차를 불러 주세요.", "경찰을 불러 주세요.", "도와주세요.", "일본어를 못 합니다. 영어 하실 수 있는 분 계신가요?", "여기 주소를 알려 주세요."],
 };
 
 export function t(lang: Lang): Dict {

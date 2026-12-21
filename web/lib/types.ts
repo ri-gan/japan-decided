@@ -9,6 +9,9 @@ export type CatalogItem = {
   show_ja: string | null;
   url: string | null;
   source: string;
+  // optional second way in, e.g. Google Maps when the main link is an iPhone app
+  alt_url?: string | null;
+  alt_source?: string | null;
   checked_at: string;
   sponsored: boolean;
 };

@@ -16,3 +16,8 @@ web/.env.local
 docs/video/
 web/shots/
 web/video/
+docs/video/build/raw-*/
+docs/video/build/seg*.mp4
+docs/video/build/p*_*.png
+docs/video/build/*.txt
+docs/video/build/panels.json

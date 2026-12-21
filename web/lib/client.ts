@@ -8,9 +8,12 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 // ---------- localStorage store ----------
 type Recent = { q: string; item_id: string | null; at: number };
 export type Purchase = { id: string; shop: string; date: string }; // date: YYYY-MM-DD
-type State = { saved: string[]; recent: Recent[]; purchases: Purchase[]; done: string[]; lang: Lang };
+// "My cards": filled once, reused on the taxi, allergy and diet cards. Never leaves the phone.
+export type Profile = { hotel: string; allergies: string[]; severe: boolean; diet: string | null };
+export const EMPTY_PROFILE: Profile = { hotel: "", allergies: [], severe: false, diet: null };
+type State = { saved: string[]; recent: Recent[]; purchases: Purchase[]; done: string[]; lang: Lang; profile: Profile };
 const KEY = "jd:v1";
-const EMPTY: State = { saved: [], recent: [], purchases: [], done: [], lang: "en" };
+const EMPTY: State = { saved: [], recent: [], purchases: [], done: [], lang: "en", profile: EMPTY_PROFILE };
 let cache: State | null = null;
 const listeners = new Set<() => void>();
 
@@ -61,7 +64,11 @@ export function useStore() {
     write({ ...s, done: s.done.includes(id) ? s.done.filter((x) => x !== id) : [...s.done, id] });
   }, []);
   const setLang = useCallback((lang: Lang) => write({ ...read(), lang }), []);
-  return { ...state, setLang, toggleSaved, addRecent, clearRecent, addPurchase, removePurchase, toggleDone };
+  const setProfile = useCallback((patch: Partial<Profile>) => {
+    const s = read();
+    write({ ...s, profile: { ...EMPTY_PROFILE, ...s.profile, ...patch } });
+  }, []);
+  return { ...state, profile: { ...EMPTY_PROFILE, ...state.profile }, setLang, setProfile, toggleSaved, addRecent, clearRecent, addPurchase, removePurchase, toggleDone };
 }
 
 // ---------- speech out ----------

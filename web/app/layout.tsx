@@ -27,15 +27,15 @@ const site = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(site ? `https://${site}` : "http://localhost:3000"),
-  title: { default: "Japan, decided.", template: "%s · Japan, decided." },
+  title: { default: "Komatta", template: "%s · Komatta" },
   description: "Stuck in Japan? Type one line. Get the one official service that solves it, and Japanese to show staff.",
   openGraph: {
-    title: "Japan, decided.",
+    title: "Komatta",
     description: "Type one line. Get the one official service, Japanese to show staff, and an SOS screen that works offline.",
     type: "website",
   },
   twitter: { card: "summary_large_image" },
-  appleWebApp: { capable: true, title: "Japan, decided.", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Komatta", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
